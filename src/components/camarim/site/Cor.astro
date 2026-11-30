@@ -7,13 +7,13 @@ import BarraInclinada from '../../BarraInclinada.astro';
 import Botao from '../../Botao.astro';
 import Cracha from '../../Cracha.astro';
 import Faixa from '../../Faixa.astro';
-import { coresDoTema, dois, medidasDoTema, nivelTexto, paletas, temas, PALETAS, USOS } from '../../../../scripts/cores-temas.mjs';
+import { coresDoTema, dois, medidasDoTema, nivelTexto, paletas, temas, PALETAS, REGRA_INFORMATIVA, USOS } from '../../../../scripts/cores-temas.mjs';
 
 const blocos = paletas.map(({ id, temas }) => ({
   id, ...PALETAS[id], ancora: 'paleta-' + PALETAS[id].nome.toLowerCase(),
   linhas: temas.map(tema => { const cores = coresDoTema(tema); return { tema, cores, medidas: medidasDoTema(cores) }; }),
 }));
-const pares = blocos[0].linhas[0].medidas.map(({ cor, superficie, minimo }) => ({ par: cor + '/' + superficie, cor, superficie, minimo, uso: USOS[cor + '/' + superficie] }));
+const pares = blocos[0].linhas[0].medidas.map(({ cor, superficie, minimo, confere }) => ({ par: cor + '/' + superficie, cor, superficie, minimo, confere, uso: USOS[cor + '/' + superficie] }));
 const json = (cores: Record<string, string>) => JSON.stringify(cores);
 ---
 <Capitulo id="temas" abre={`São ${temas.length} temas em seis paletas, e cada um tem três cores de base e seis que a página calcula. Aqui você prova um tema nas peças, compara um uso entre os temas e confere a razão de contraste de cada par.`}>
@@ -89,7 +89,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
           <select data-paleta>{blocos.map(({ id, nome, linhas }) => <option value={id}>{nome} · {linhas.length} temas</option>)}</select>
         </label>
         <label><span class="etiqueta">Uso</span>
-          <select data-uso>{pares.map(({ par, uso, minimo }) => <option value={par} data-enfeite={minimo === 3 ? '' : undefined}>{uso}</option>)}</select>
+          <select data-uso>{pares.map(({ par, uso, minimo, confere }) => <option value={par} data-enfeite={minimo === 3 ? '' : undefined} data-informativo={confere === false ? REGRA_INFORMATIVA : undefined}>{uso}</option>)}</select>
         </label>
       </div>
       <p class="t-pequeno" data-regra></p>
@@ -137,21 +137,21 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
               <caption class="so-leitor">Contraste por tema e por par de cores da paleta {nome}</caption>
               <thead><tr>
                 <th scope="col" class="etiqueta">Tema</th>
-                {pares.map(({ par, cor, superficie, minimo, uso }) => (
+                {pares.map(({ par, cor, superficie, minimo, confere, uso }) => (
                   <th scope="col" data-par={par}>
                     <span class="uso">{uso}</span>
                     <code>--{cor}</code> sobre <code>--{superficie}</code>
-                    <span class="etiqueta">{minimo === 3 ? 'Enfeite · 3:1' : 'Leitura · 4,5:1'}</span>
+                    <span class="etiqueta">{confere === false ? REGRA_INFORMATIVA : minimo === 3 ? 'Enfeite · 3:1' : 'Leitura · 4,5:1'}</span>
                   </th>
                 ))}
               </tr></thead>
               <tbody>{linhas.map(({ tema, cores, medidas }) => (
                 <tr data-camarim-tema={tema.id}>
                   <th scope="row"><i class="mini" style={`background:${cores.fundo};border-color:${cores.texto};color:${cores.destaque}`} aria-hidden="true"></i>{tema.nome}</th>
-                  {medidas.map(({ cor, superficie, razao, minimo }) => {
+                  {medidas.map(({ cor, superficie, razao, minimo, confere }) => {
                     const [nivel, qualificacao] = nivelTexto(razao).split(' · ');
                     return (
-                      <td data-par={cor + '/' + superficie} data-uso={USOS[cor + '/' + superficie]} data-cumpre={razao >= minimo ? 'sim' : 'nao'}>
+                      <td data-par={cor + '/' + superficie} data-uso={USOS[cor + '/' + superficie]} data-cumpre={confere === false ? 'info' : razao >= minimo ? 'sim' : 'nao'}>
                         <i class:list={['par', { 'par-enfeite': minimo === 3 }]} style={`background:${cores[superficie]};color:${cores[cor]}`} aria-hidden="true"></i>
                         <strong>{dois(razao)}:1</strong>
                         <span class="nivel">{nivel}{qualificacao && <span class="so-leitor"> · {qualificacao}</span>}</span>

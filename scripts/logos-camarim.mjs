@@ -22,17 +22,20 @@ export default function logosCamarim() {
         let bytes = 0;
         let gerados = 0;
         for (const nome of arquivos) {
-          const svg = await readFile(join(pasta, nome));
+          const svg = await readFile(join(pasta, nome), 'utf8');
+          const medidas = svg.match(/viewBox="[^ ]+ [^ ]+ ([\d.]+) ([\d.]+)"/);
+          if (!medidas) throw new Error(`Não achei as medidas de ${nome}.`);
+          const eixo = Number(medidas[1]) >= Number(medidas[2]) ? 'width' : 'height';
           const base = nome.slice(0, -4);
           for (const tamanho of TAMANHOS) {
-            const chave = createHash('sha256').update(`png-v1|${sharp.versions.vips}|${base}|${tamanho}|`).update(svg).digest('hex');
+            const chave = createHash('sha256').update(`png-v2|${sharp.versions.vips}|${base}|${tamanho}|`).update(svg).digest('hex');
             const cache = join(CACHE, chave + '.png');
             const destino = join(pasta, `${base}-${tamanho}.png`);
             if (!(await stat(cache).catch((erro) => {
               if (erro.code !== 'ENOENT') throw erro;
             }))) {
-              // Renderiza o vetor direto na largura final, sem ampliar um bitmap intermediário.
-              const ajustado = svg.toString('utf8').replace(/<svg\b/, `<svg width="${tamanho}"`);
+              // Renderiza o vetor direto na medida final do lado maior.
+              const ajustado = svg.replace(/<svg\b/, `<svg ${eixo}="${tamanho}"`);
               const png = await sharp(Buffer.from(ajustado)).png().toBuffer();
               const temporario = cache + '.' + process.pid;
               await writeFile(temporario, png);

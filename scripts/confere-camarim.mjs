@@ -1,5 +1,5 @@
 // A página é um catálogo público pelo endereço direto, com exemplos inventados.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import { relative, join } from 'node:path';
 import { confereTabelas } from './confere-camarim-tabelas.mjs';
 import { temas } from './cores-temas.mjs';
@@ -24,6 +24,7 @@ const noCamarim = (href, base) => {
 };
 const atributo = (tag, nome) => tag.match(new RegExp(`\\s${nome}=(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'))?.slice(1).find((valor) => valor !== undefined);
 const normaliza = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const escapaRegExp = (texto) => texto.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
 const entidades = (texto) => texto.replace(/&(?:#(x[\da-f]+|\d+)|(nbsp|amp|quot|apos|lt|gt|dollar));/gi, (_, numero, nome) => {
   if (numero) {
     const codigo = numero[0].toLowerCase() === 'x' ? parseInt(numero.slice(1), 16) : Number(numero);
@@ -52,8 +53,45 @@ for (const nome of logos) {
   }
 }
 
+function conferePngs(html) {
+  const anunciadas = new Map();
+  for (const [versao] of html.matchAll(/<li\b[^>]*\sclass="versao"[^>]*>[\s\S]*?<\/li>/g)) {
+    const medidas = versao.match(/PNG\s+(\d+ × \d+) e (\d+ × \d+) px/);
+    if (!medidas) continue;
+    for (const [, nome, lado] of versao.matchAll(/\shref="\/marca\/([^"]+-(1000|3000)\.png)"/g)) {
+      anunciadas.set(nome, medidas[lado === '1000' ? 1 : 2]);
+    }
+  }
+  for (const nome of downloads.filter((nome) => nome.endsWith('.png'))) {
+    const arquivo = join(dist, 'marca', nome);
+    if (!existsSync(arquivo)) {
+      problemas.push(`PNG ausente em ${arquivo}.`);
+      continue;
+    }
+    const cabecalho = Buffer.alloc(24);
+    const fd = openSync(arquivo, 'r');
+    try {
+      if (readSync(fd, cabecalho, 0, cabecalho.length, 0) !== cabecalho.length
+          || cabecalho.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
+          || cabecalho.toString('ascii', 12, 16) !== 'IHDR') {
+        problemas.push(`Cabeçalho PNG inválido em ${arquivo}.`);
+        continue;
+      }
+    } finally {
+      closeSync(fd);
+    }
+    const largura = cabecalho.readUInt32BE(16);
+    const altura = cabecalho.readUInt32BE(20);
+    const lado = Number(nome.match(/-(1000|3000)\.png$/)[1]);
+    const anuncio = anunciadas.get(nome);
+    if (Math.max(largura, altura) !== lado || `${largura} × ${altura}` !== anuncio) {
+      problemas.push(`${arquivo}: ${largura} × ${altura} px, lado maior esperado de ${lado} px, anúncio: ${anuncio ?? 'ausente'}.`);
+    }
+  }
+}
+
 // Um nome artístico pode ser também uma cor. Libere só o nome completo de cada tema.
-const coresComNome = new RegExp(`\\b(?:${temas.map(({ nome }) => normaliza(nome)).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
+const coresComNome = new RegExp(`\\b(?:${temas.map(({ nome }) => normaliza(nome)).sort((a, b) => b.length - a.length).map(escapaRegExp).join('|')})\\b`, 'g');
 const atracoes = JSON.parse(ler('src/data/atracoes.json'));
 const nomes = [
   ...readdirSync('src/content/pessoas').filter((nome) => nome.endsWith('.md'))
@@ -98,6 +136,7 @@ for (const arquivo of listarHtml(dist)) {
   problemas.push(...confereTabelas(html).map((problema) => `${caminho} · ${problema}`));
 
   if (caminho === '/camarim') {
+    conferePngs(html);
     for (const id of ['indice', 'marca', 'site', 'logo', 'cores-da-marca', 'a-definir', 'temas', 'tipo', 'espaco', 'movimento', 'pecas']) {
       if (!html.includes(`id="${id}"`)) problemas.push(`Falta a âncora #${id}.`);
     }

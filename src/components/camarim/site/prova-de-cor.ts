@@ -49,7 +49,9 @@ export function iniciarProva(raiz: HTMLElement) {
       razao.textContent = medida.querySelector('strong')!.textContent;
       const nivel = document.createElement('small');
       const niveis = [...medida.querySelectorAll<HTMLElement>(':scope > .nivel')].map(n => n.textContent!.trim());
-      nivel.textContent = niveis.join(' · ') + (medida.dataset.cumpre === 'sim' ? '. Dentro da regra.' : '. Abaixo da regra do site.');
+      const regra = medida.dataset.cumpre === 'info' ? th.querySelector('.etiqueta')!.textContent!.trim()
+        : medida.dataset.cumpre === 'sim' ? 'Dentro da regra' : 'Abaixo da regra do site';
+      nivel.textContent = `${niveis.join(' · ')}. ${regra}.`;
       li.append(amostra(cores, par, enfeite), nome, razao, nivel);
       return li;
     }));
@@ -68,11 +70,13 @@ export function iniciarComparacao(raiz: HTMLElement, prova: HTMLElement) {
 
   function mostrar() {
     const par = uso.value;
-    const enfeite = uso.selectedOptions[0].hasAttribute('data-enfeite');
-    raiz.querySelector('[data-regra]')!.textContent = enfeite
+    const opcao = uso.selectedOptions[0];
+    const enfeite = opcao.hasAttribute('data-enfeite');
+    const informativo = opcao.dataset.informativo;
+    raiz.querySelector('[data-regra]')!.textContent = informativo ? `${informativo}.` : enfeite
       ? 'Enfeite: a regra do site pede 3:1.'
       : 'Leitura: a regra do site pede 4,5:1.';
-    const grupos = { sim: [] as HTMLLIElement[], nao: [] as HTMLLIElement[] };
+    const grupos = { sim: [] as HTMLLIElement[], nao: [] as HTMLLIElement[], info: [] as HTMLLIElement[] };
     for (const tema of temasDa(prova, paleta.value)) {
       const medida = celula(tema.value, par)!;
       const li = document.createElement('li');
@@ -82,9 +86,13 @@ export function iniciarComparacao(raiz: HTMLElement, prova: HTMLElement) {
       const razao = document.createElement('span');
       razao.textContent = `${medida.querySelector('strong')!.textContent} · ${medida.querySelector('.nivel')!.textContent!.trim()}`;
       li.append(amostra(JSON.parse(tema.dataset.cores!), par, enfeite), nome, razao);
-      grupos[medida.dataset.cumpre === 'sim' ? 'sim' : 'nao'].push(li);
+      const estado = medida.dataset.cumpre;
+      if (estado === 'sim' || estado === 'nao' || estado === 'info') grupos[estado].push(li);
     }
-    for (const [bloco, itens, rotulo] of [[dentro, grupos.sim, 'Dentro da regra'], [abaixo, grupos.nao, 'Abaixo da regra']] as const) {
+    for (const [bloco, itens, rotulo] of [
+      [dentro, informativo ? grupos.info : grupos.sim, informativo ? 'Informativo' : 'Dentro da regra'],
+      [abaixo, grupos.nao, 'Abaixo da regra'],
+    ] as const) {
       bloco.hidden = itens.length === 0;
       bloco.querySelector('[data-conta]')!.textContent = `${rotulo} · ${itens.length}`;
       bloco.querySelector('ul')!.replaceChildren(...itens);

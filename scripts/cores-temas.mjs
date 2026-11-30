@@ -38,7 +38,7 @@ const pares = [
   ['enfeite', 'texto', 3],
   ['sobre-vivo', 'vivo', 4.5],
   ['vivo-detalhe', 'vivo', 3],
-  // Foco padrão em menu e rodapé, e furo dos crachás de material vivo.
+  // Contorno de foco global sobre superfícies invertidas e furo do crachá vivo.
   // Entram no inventário. A trava mantém os mesmos pares da conferência original.
   ['destaque', 'texto', 3, false],
   ['fundo', 'vivo', 3, false],
@@ -92,9 +92,11 @@ export const USOS = {
   'enfeite/texto': 'Arroba da faixa',
   'sobre-vivo/vivo': 'Texto no crachá vivo',
   'vivo-detalhe/vivo': 'Detalhe do crachá vivo',
-  'destaque/texto': 'Foco no menu e no rodapé',
+  'destaque/texto': 'Contorno de foco em superfícies invertidas',
   'fundo/vivo': 'Furo do crachá vivo',
 };
+
+export const REGRA_INFORMATIVA = 'Informativo, a regra do site não trava este par';
 
 // Onde cada paleta aparece e como a página escolhe o tema.
 /** @type {Record<string, { nome: string, onde: string }>} */
