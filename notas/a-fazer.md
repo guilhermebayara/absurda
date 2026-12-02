@@ -18,20 +18,6 @@ Como usar:
 
 ## A construir
 
-- **WIG: conteúdo do documento do Rafa (Gui, 2 dez 2026).** Fonte: Google Doc "Página da WIG no site da
-  @bsurda: o que precisamos de você" (Drive, `10_site/3_Projetos/wig`), partes 1 e 5.
-  - **WIGokê:** a série existe em `src/data/wig-eventos.json` sem nenhuma edição. Acrescentar 26 a
-    28/06/2026, WIGôke no Festival da Luz (Charlotte Drag e Mannu Mallibu), e 21/11/2026, na Casa
-    Floreana (Charlotte Drag).
-  - **Oficina Drag:** projeto pequeno novo, uma edição, 23 e 24/07/2025, Funarte, com Charlotte Drag,
-    Aria Dreamz, Mira MiuMiu e Nickary Aycker. Entra depois do WIGokê na ordem do Rafa.
-  - **Mariconight fica de fora** até a Charlotte dizer se é da WIG ou só dela (15 edições no doc).
-  - **Contato da WIG na página da WIG:** só o e-mail wigeventos@gmail.com, como texto. O WhatsApp do
-    Rafa fica fora por ora (Gui, 2 dez 2026): ele reforça com o Rafa que o dado é público. Não vale para o
-    resto do site (ver `notas/decisoes.md`, 2 dez 2026).
-  - Conferir com o Rafa se as datas de 19 a 24/11/2026 (Tela Tuck de 24/11) aconteceram: o doc é de 23/11.
-  - Loja de merch (umapenca.com/wigevents) só entra se o Gui pedir.
-
 Não fazer agora: **e-mail de contato.** O Gui pausou; ainda decide quais formas de contato o site
 oferece. Não acrescentar e-mail nem o pix do trio ao site.
 
@@ -53,6 +39,8 @@ resposta chegar lá, o item vira trabalho:
   Bayara" preenchido. Montar numa branch de teste primeiro.
   A lista de sets sai da aba "Sets do Gui" da planilha, que já tem a IHR especial Rock in Rio
   (06/07/2017, Studio Bar).
+- **WIG: WhatsApp de produção.** O Gui confirma com o Rafa se o número é público.
+- **WIG: loja de merch.** Só entra se o Gui pedir.
 
 ## Esperando outras pessoas
 
@@ -61,6 +49,9 @@ resposta chegar lá, o item vira trabalho:
   parceiros), edições com a @bsurda, eventos antes de 2023, e a leitura da Charlotte (crédito do
   CHRONUS, "filha da patroa" para a Joanna, balé). Documento no Drive: `10_site/3_Projetos/wig/Página da WIG no
   site da @bsurda: o que precisamos de você`.
+- **WIG: Mariconight.** Espera a Charlotte dizer se é da WIG ou só dela (15 edições no doc).
+- **WIG: datas de 19 a 24/11/2026.** Conferir com o Rafa se aconteceram, incluindo o Tela Tuck
+  de 24/11. O documento é de 23/11.
 - **WIG: fotos novas do elenco (2027).** Quando chegarem, tirar o adesivo "New Girl" da Guta (campo
   `adesivo` em `src/data/wig.json`) e rever o crédito das fotos.
 - **WIG: crachás do balé.** Se a Charlotte quiser.
