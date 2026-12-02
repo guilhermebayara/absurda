@@ -467,3 +467,22 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   sessões separadas, só de leitura. Por quê: o relatório genérico de uma skill de crítica errou em
   pontos que já eram decisão ou já estavam resolvidos; com as decisões fechadas à vista da sessão, ela
   critica o que está aberto. (CLAUDE.md, "Crítica de design e QA de design"; `notas/critica.md`.)
+
+- **2026-12-02, contato da WIG na página da WIG.** O e-mail da WIG, dado pelo Rafa, entra na página da WIG;
+  o WhatsApp de produção fica fora por ora, até o Gui reforçar com o Rafa que o dado é público. Escolha do Gui, que também disse que "contato só pelo Instagram" não é
+  regra fixa: é uma pausa. A seção "Contato" do CLAUDE.md segue valendo para o resto do site até o Gui
+  decidir o contato da @bsurda. Por quê: a WIG tem produção própria e o Rafa deu os dois para essa
+  finalidade. (`notas/a-fazer.md`, "WIG: conteúdo do documento do Rafa".)
+- **2026-12-02, o que entra da parte 5 do documento da WIG.** Entram o WIGokê com as duas datas e a Oficina
+  Drag. A Mariconight fica de fora até a Charlotte dizer se é da WIG. Por quê: o Rafa a listou na parte 5,
+  mas ela não está na lista de projetos que ele mesmo ordenou.
+
+- **2026-12-02, quatro textos pequenos.** Amorzinho: sai o selo "em elaboração" e @festaamorzinho vira link.
+  Parcerias: sai a nota "Registro em construção. (a confirmar)". PFVR: foram cinco edições, não seis.
+  Barbara Deister e Gabriel Cadete ficam sem Instagram até responderem. Por quê: a festa já foi lançada, a
+  nota expunha bastidor e o texto contradizia a lista. (Linear GUI-126.)
+- **2026-12-02, acessibilidade, três escolhas do QA da ABS-8.** O contorno de foco por Tab passa a usar a
+  cor do texto do tema. A roda vertical do mouse anda a fila de anos da Agenda quando o cursor está sobre
+  ela. Letreiros e parede da Home ficam sem botão de pausa, por serem enfeite que já para com movimento
+  reduzido e fora da tela. Por quê: o contorno em `--destaque` chegou a 1,05:1; os outros dois mantêm o
+  desenho. (Linear GUI-131; sessão ABS-10.)
