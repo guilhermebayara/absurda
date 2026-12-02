@@ -192,8 +192,9 @@ tem cota mensal de minutos.
   `confere:barra`, `confere:pilha`, `confere:contraste` e `confere:foco`). Não roda em push nem em PR. A conversa
   dispara na `homologa` antes de cada rodada para a `main` (ver "Levar para a `main`"); uma sessão
   pode disparar na própria branch quando o prompt pedir. Disparo novo na mesma branch cancela o
-  anterior, os navegadores ficam no cache (versão do Playwright na chave) e o trabalho tem
-  `timeout-minutes`.
+  anterior, os navegadores são restaurados no início e guardados no cache logo depois da
+  instalação, antes dos testes (versão do Playwright na chave), e o trabalho tem `timeout-minutes`
+  com folga para a rodada sem cache.
 - **Na máquina:** a sessão roda o build e as seis de navegador antes de cada push.
 - **Os outros fluxos:** `alarme-arquivo.yml` (cada push na `main`) e `escalacoes.yml` ficam como
   estavam (o alarme ganhou `timeout-minutes` e `paths-ignore` de documentação em 23 nov 2026, e
