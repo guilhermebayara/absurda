@@ -486,3 +486,9 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   ela. Letreiros e parede da Home ficam sem botão de pausa, por serem enfeite que já para com movimento
   reduzido e fora da tela. Por quê: o contorno em `--destaque` chegou a 1,05:1; os outros dois mantêm o
   desenho. (Linear GUI-131; sessão ABS-10.)
+- **2026-12-02, família de ícones da @bsurda (Gui).** Uns 50 ícones próprios, para o site, o Bastidores e
+  os projetos futuros, com casa no repositório absurda e capítulo na parte Marca do `/camarim`. Nascem da
+  lógica de construção da logo e do universo de festa da marca, sem uso literal de pedaço da logo. O
+  conceito vem em duas propostas (traço e cheio) e para até o Gui escolher. A regra "sem ícone de rede"
+  da página de pessoa pode ser revista depois da família. Por quê: o site tem ícones soltos desenhados
+  um a um, e o Bastidores precisa da mesma língua. (`notas/briefs/icones.md`; Linear GUI-202.)
