@@ -41,6 +41,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <noscript><style is:inline>@media (max-width: 860px) { .topo.topo { display: none; } }</style></noscript>
     <title>{tituloPagina}</title>
     <meta name="description" content={descricao} />
     {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonico} />}
@@ -194,6 +195,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
     </header>
 
     <MenuCelular caminho={caminho} />
+    <noscript><MenuCelular caminho={caminho} estatico /></noscript>
 
     <main id="conteudo">
       <slot />
