@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round">
-  <path d="M4 11L20 11L20 13L3 13ZM12.61 3.82A10.5 10.5 0 0 1 21.53 12L19.47 12A8.5 8.5 0 0 0 13.75 6.1ZM21.53 12A10.5 10.5 0 0 1 12.61 20.18L13.75 17.9A8.5 8.5 0 0 0 19.47 12Z" fill="currentColor" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" fill-rule="evenodd">
+  <path d="M4 11L18.6 11L19.6 13L3 13Z"/>
+  <path d="M14.38 5L16.62 5L20.62 13L18.38 13Z"/>
+  <path d="M14.38 19L16.62 19L18.12 16L15.88 16Z"/>
 </svg>

@@ -50,37 +50,36 @@ if (temas.some((t) => t.pares.some((p) => p.razao < 3))) throw new Error('Um par
 const PROPOSTAS = [
   {
     id: 'traco', letra: 'A', nome: 'Traço',
-    resumo: 'O ícone é desenhado com a linha do anel do @: curva de círculo, cortada onde a logo corta.',
+    resumo: 'Cada ícone é uma letra a mais do alfabeto da logo, com o mesmo peso de linha.',
     daLogo: [
-      'O anel. O @ é o maior símbolo, então a forma parte do círculo: a lente da câmera, a cabeça do alfinete, o corpo da pessoa, a ponta da seta e o link externo são anéis ou pedaços de anel.',
-      'O anel que não fecha. Onde o desenho permite, a curva fica aberta, como a do @.',
-      'O corte. A ponta da curva não acaba reta: quem corta é a diagonal do A (2 para 1, nas duas direções) ou a linha horizontal, como no desenho de construção da marca.',
-      'A espessura. O anel do @ tem 1/12 do diâmetro (12,71 em 152,47). Na grade de 24, dá a linha de 2.',
-      'A reta só aparece onde a logo também é reta: haste, o X das diagonais do A e a barra do ingresso.',
+      'O peso. A haste da marca tem 1/10 da altura da letra (13,52 em 132,4). O ícone tem 20 de altura e linha de 2.',
+      'O anel e o bojo. A lente, a cabeça, o alfinete e o link externo são o anel do @; a data é o U; a despesa é o S da marca com a haste do cifrão.',
+      'A forma que o olho completa. Na marca, a haste do U, do D e do R para no meio e o último A tem uma perna inteira e só o pé da outra. Aqui a seta tem uma farpa inteira e o pé da outra, o X e o mais têm uma peça em dois pedaços, a pessoa tem um ombro só, o Instagram abre onde o @ abre.',
+      'O corte. Ponta de curva é cortada pela diagonal do A (2 para 1) ou pela horizontal; ponta de reta, pela horizontal ou pela diagonal.',
+      'A peça solta. O visor da câmera, a barra da data e a ponta do lápis ficam separados por um vão, como as peças das letras.',
     ],
     grade: [
-      'Base de 24 x 24, área viva de 20 x 20 (respiro de 2).',
-      'Linha de 2. Canto é arco de raio generoso (3,5 nos corpos), nunca quina.',
-      'Vão do anel entre 2,5 e 3,5, com um corte na diagonal e outro na horizontal.',
-      'Ponto e marca pequena entram cheios (o dia na data, o miolo do alfinete).',
-      'Ótico: círculo encosta na área viva; ponta de seta passa até 0,5.',
+      'Base de 24 x 24. Altura do glifo de 20 (de 2 a 22), como a altura da letra.',
+      'Linha de 2. Curva é sempre arco de círculo; não existe canto arredondado pequeno.',
+      'Vão entre peças de 1,2 a 1,8.',
+      'Diagonal só em 2 para 1; a de 45° aparece uma vez, na seta do link externo (é a diagonal do quadrado na construção do @).',
+      'Ótico: o anel encosta na área viva; pé cortado na horizontal assenta na linha de base.',
     ],
   },
   {
     id: 'cheio', letra: 'B', nome: 'Cheio',
-    resumo: 'O ícone é uma peça redonda e sólida, fatiada pelos mesmos cortes.',
+    resumo: 'O mesmo alfabeto em massa: peças sólidas, fatiadas pelos cortes da marca.',
     daLogo: [
-      'O anel vira massa: disco, gota, meio disco. O mais e o fechar moram dentro do disco, como o mais da Agenda mora dentro do anel.',
-      'A letra em pedaços. Na logo, B, S, U, R, D e A são peças com vão entre elas. Aqui a seta é a haste e o bojo do D, o ingresso e o lápis ganham uma fatia.',
-      'O corte na diagonal do A (2 para 1) ou na horizontal, igual ao traço.',
-      'O anel que não fecha aparece no link externo: a seta sai pelo vão.',
-      'O peso. O anel e as hastes da logo são pesados para o tamanho, e a peça cheia guarda esse peso em 16 px.',
+      'As mesmas letras, cheias: o anel vira disco, o U vira bojo sólido, a perna do A vira cunha.',
+      'A fatia. Onde o traço deixa um vão entre peças, o cheio corta a massa com uma fatia na diagonal do A ou na horizontal.',
+      'A forma que o olho completa: a seta em duas cunhas, o X com uma perna em dois pés, a pessoa com um pedaço do ombro solto, o alfinete com a ponta solta.',
+      'O peso da marca em tamanho pequeno: a massa segura a leitura em 16 px.',
     ],
     grade: [
-      'Base de 24 x 24, área viva de 20 x 20; peça retangular pode ir a 21.',
-      'Canto em arco de raio 3,5. Barra de 4. Detalhe vazado de 2 a 3.',
-      'Fatia entre peças de 1,6 a 1,8, na diagonal do A ou reta.',
-      'Ótico: a fatia nunca fica abaixo de 1 px em 16 px; o disco encosta na área viva.',
+      'Base de 24 x 24, glifo de 20 de altura; peça larga pode ir a 21.',
+      'Barra de 4. Detalhe vazado de 2 a 3.',
+      'Fatia de 1,4 a 1,8.',
+      'Diagonal só em 2 para 1, com a mesma exceção do link externo.',
     ],
   },
 ];
@@ -102,15 +101,15 @@ const colunas = [
     <div class="ic-origem">
       <Arroba class="ic-arroba" titulo="O @ da @bsurda" />
       <div>
-        <p class="t-apoio">As duas propostas leem a mesma coisa na logo e no desenho de construção dela. Segunda rodada, depois do retorno do Gui: a primeira saiu reta demais.</p>
+        <p class="t-apoio">As duas propostas leem a mesma coisa na logo e no desenho de construção dela. Terceira rodada, do zero, depois do retorno do Gui: as duas primeiras eram ícones comuns com o corte aplicado por cima.</p>
         <ul class="ic-lista">
-          <li><strong>O anel primeiro.</strong> O @ é o maior símbolo da @bsurda, e a marca é feita de curva: o anel, os bojos do B, do R e do D, o S, o U. O ícone parte do círculo.</li>
-          <li><strong>Curva cortada.</strong> A curva não fecha nem acaba em ponta reta. Quem corta é a diagonal do A, nas duas direções, ou uma linha horizontal.</li>
-          <li><strong>Uma inclinação só.</strong> As pernas do A sobem 2 para cada 1 de lado (63,4°). Todo corte inclinado usa essa medida.</li>
-          <li><strong>Em pedaços.</strong> As letras são peças com vão entre elas. O ícone pode ser duas peças.</li>
-          <li><strong>Sem frescura.</strong> Forma redonda, direta e de bom humor, sem enfeite. O que é reto na logo (haste, pernas do A) continua reto.</li>
+          <li><strong>Um alfabeto.</strong> O ícone é desenhado como se fosse mais uma letra da marca: mesma altura, mesmo peso, mesmas linhas de construção.</li>
+          <li><strong>Anel e bojo.</strong> A curva é sempre um pedaço de círculo grande, como o anel do @ e os bojos do B, do S, do U, do R e do D.</li>
+          <li><strong>O olho completa.</strong> A marca tira pedaço: haste que para no meio, anel que não fecha, o último A com uma perna e um pé. O ícone também.</li>
+          <li><strong>Cortes da construção.</strong> Quem corta é a diagonal do A, que sobe 2 para cada 1 de lado (63,4°), nas duas direções, ou uma linha horizontal.</li>
+          <li><strong>Sem frescura.</strong> Poucas peças, direto, com um desvio de bom humor: o ombro que falta, o cifrão feito do S.</li>
         </ul>
-        <p class="ic-nota">A barra inclinada entra uma vez, no ingresso: é o picote do canhoto.</p>
+        <p class="ic-nota">A barra inclinada entra uma vez, no ingresso: é o picote do canhoto. A despesa aqui é o cifrão; no Bastidores ela pede um sinal ao lado (menos, mais, igual) para separar despesa, recebido e saldo.</p>
       </div>
     </div>
   </section>

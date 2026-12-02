@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" fill-rule="evenodd">
-  <path d="M2 9V8A3.5 3.5 0 0 1 5.5 4.5H6.5V2H9V4.5H15V2H17.5V4.5H18.5A3.5 3.5 0 0 1 22 8V9ZM2 10.7H22V18.5A3.5 3.5 0 0 1 18.5 22H5.5A3.5 3.5 0 0 1 2 18.5ZM6.1 16a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z"/>
+  <path d="M2 4.5L22 4.5L22 8L2 8Z"/>
+  <path d="M6.5 2L9 2L9 4.5L6.5 4.5Z"/>
+  <path d="M15 2L17.5 2L17.5 4.5L15 4.5Z"/>
+  <path d="M2 9.7H22V16A6 6 0 0 1 16 22H8A6 6 0 0 1 2 16ZM6 12.5L10 12.5L10 16.5L6 16.5Z"/>
 </svg>
