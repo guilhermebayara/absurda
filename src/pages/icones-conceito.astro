@@ -50,38 +50,37 @@ if (temas.some((t) => t.pares.some((p) => p.razao < 3))) throw new Error('Um par
 const PROPOSTAS = [
   {
     id: 'traco', letra: 'A', nome: 'Traço',
-    resumo: 'O ícone é desenhado com a mesma linha que desenha o anel do @.',
+    resumo: 'O ícone é desenhado com a linha do anel do @: curva de círculo, cortada onde a logo corta.',
     daLogo: [
-      'A espessura: o anel do @ tem 1/12 do diâmetro (12,71 em 152,47). Na grade de 24, dá a linha de 2.',
-      'A inclinação única de 2 para 1 (63,4°), a das pernas do A. Toda diagonal segue essa medida: a ponta da seta, o X, a ponta do alfinete, o lápis.',
-      'O pé cortado na horizontal: a diagonal termina reta no chão, como as pernas do A, e não perpendicular ao traço.',
-      'Quina viva e arco de círculo: as letras juntam em vértice, sem canto arredondado, e toda curva é um pedaço de círculo.',
-      'O A sem travessa (o delta): é o corpo da pessoa, a ponta da seta e a marca dentro do alfinete.',
+      'O anel. O @ é o maior símbolo, então a forma parte do círculo: a lente da câmera, a cabeça do alfinete, o corpo da pessoa, a ponta da seta e o link externo são anéis ou pedaços de anel.',
+      'O anel que não fecha. Onde o desenho permite, a curva fica aberta, como a do @.',
+      'O corte. A ponta da curva não acaba reta: quem corta é a diagonal do A (2 para 1, nas duas direções) ou a linha horizontal, como no desenho de construção da marca.',
+      'A espessura. O anel do @ tem 1/12 do diâmetro (12,71 em 152,47). Na grade de 24, dá a linha de 2.',
+      'A reta só aparece onde a logo também é reta: haste, o X das diagonais do A e a barra do ingresso.',
     ],
     grade: [
       'Base de 24 x 24, área viva de 20 x 20 (respiro de 2).',
-      'Linha de 2, terminal reto, junta em quina.',
-      'Ponto e marca pequena entram cheios (o dia na data, o delta do alfinete).',
-      'Ótico: círculo encosta na área viva; ponta em quina pode passar até 0,25.',
-      'Canto arredondado só no Instagram, para a marca dele continuar reconhecível.',
+      'Linha de 2. Canto é arco de raio generoso (3,5 nos corpos), nunca quina.',
+      'Vão do anel entre 2,5 e 3,5, com um corte na diagonal e outro na horizontal.',
+      'Ponto e marca pequena entram cheios (o dia na data, o miolo do alfinete).',
+      'Ótico: círculo encosta na área viva; ponta de seta passa até 0,5.',
     ],
   },
   {
     id: 'cheio', letra: 'B', nome: 'Cheio',
-    resumo: 'O ícone é uma peça sólida, quebrada em pedaços como as letras da logo.',
+    resumo: 'O ícone é uma peça redonda e sólida, fatiada pelos mesmos cortes.',
     daLogo: [
-      'A letra em pedaços: na logo, B, S, U, R, D e A são peças separadas por um vão. Aqui a seta solta a ponta, o mais solta os braços, o X, o ingresso e o lápis ganham um corte.',
-      'O corte na inclinação de 2 para 1 (63,4°), a mesma das pernas do A e dos cortes das letras.',
-      'O delta cheio: o A sem travessa vira massa. É o corpo da pessoa, a ponta da seta e o vazado do alfinete.',
-      'Quina viva e arco de círculo, como no traço.',
-      'A massa: o anel e as hastes da logo são pesados para o tamanho; a peça cheia guarda esse peso em tamanho pequeno.',
+      'O anel vira massa: disco, gota, meio disco. O mais e o fechar moram dentro do disco, como o mais da Agenda mora dentro do anel.',
+      'A letra em pedaços. Na logo, B, S, U, R, D e A são peças com vão entre elas. Aqui a seta é a haste e o bojo do D, o ingresso e o lápis ganham uma fatia.',
+      'O corte na diagonal do A (2 para 1) ou na horizontal, igual ao traço.',
+      'O anel que não fecha aparece no link externo: a seta sai pelo vão.',
+      'O peso. O anel e as hastes da logo são pesados para o tamanho, e a peça cheia guarda esse peso em 16 px.',
     ],
     grade: [
       'Base de 24 x 24, área viva de 20 x 20; peça retangular pode ir a 21.',
-      'Barra de 4. Detalhe vazado de 2 (linhas da nota, lente).',
-      'Vão entre peças de 1,6 a 1,8, sempre reto ou em 2 para 1.',
-      'Ótico: o vão nunca fica abaixo de 1 px em 16 px; o círculo encosta na área viva.',
-      'Canto arredondado só no Instagram.',
+      'Canto em arco de raio 3,5. Barra de 4. Detalhe vazado de 2 a 3.',
+      'Fatia entre peças de 1,6 a 1,8, na diagonal do A ou reta.',
+      'Ótico: a fatia nunca fica abaixo de 1 px em 16 px; o disco encosta na área viva.',
     ],
   },
 ];
@@ -103,13 +102,13 @@ const colunas = [
     <div class="ic-origem">
       <Arroba class="ic-arroba" titulo="O @ da @bsurda" />
       <div>
-        <p class="t-apoio">As duas propostas leem a mesma coisa na logo. Nenhuma usa um pedaço dela: usam as regras.</p>
+        <p class="t-apoio">As duas propostas leem a mesma coisa na logo e no desenho de construção dela. Segunda rodada, depois do retorno do Gui: a primeira saiu reta demais.</p>
         <ul class="ic-lista">
-          <li><strong>Uma inclinação só.</strong> As pernas do A, a perna do R e os cortes das letras sobem 2 para cada 1 de lado (63,4°).</li>
-          <li><strong>Reta, quina e círculo.</strong> Haste reta, vértice vivo e curva que é sempre arco de círculo. Nada de canto arredondado.</li>
-          <li><strong>Terminal reto.</strong> A diagonal acaba cortada na horizontal, no chão da letra.</li>
-          <li><strong>O A sem travessa.</strong> Um delta aberto embaixo, que vira ponta, corpo e marca.</li>
-          <li><strong>Forma em pedaços.</strong> O anel não fecha e as letras são peças com vão entre elas.</li>
+          <li><strong>O anel primeiro.</strong> O @ é o maior símbolo da @bsurda, e a marca é feita de curva: o anel, os bojos do B, do R e do D, o S, o U. O ícone parte do círculo.</li>
+          <li><strong>Curva cortada.</strong> A curva não fecha nem acaba em ponta reta. Quem corta é a diagonal do A, nas duas direções, ou uma linha horizontal.</li>
+          <li><strong>Uma inclinação só.</strong> As pernas do A sobem 2 para cada 1 de lado (63,4°). Todo corte inclinado usa essa medida.</li>
+          <li><strong>Em pedaços.</strong> As letras são peças com vão entre elas. O ícone pode ser duas peças.</li>
+          <li><strong>Sem frescura.</strong> Forma redonda, direta e de bom humor, sem enfeite. O que é reto na logo (haste, pernas do A) continua reto.</li>
         </ul>
         <p class="ic-nota">A barra inclinada entra uma vez, no ingresso: é o picote do canhoto.</p>
       </div>
@@ -151,7 +150,7 @@ const colunas = [
 
   <section class="secao" id="contexto">
     <h2 class="titulo-secao">03 Em contexto</h2>
-    <p class="t-apoio">Réplicas simplificadas de quatro peças do site, com o ícone de hoje e o de cada proposta. As peças de verdade não mudaram.</p>
+    <p class="t-apoio">Réplicas simplificadas de quatro peças do site, com o ícone de hoje e o de cada proposta. As peças de verdade não mudaram. Na pulseira, o link externo novo entra sem o anel do botão em volta, porque já traz o seu.</p>
     {temas.map((tema) => (
       <div class="ic-palco ic-contexto" style={tema.estilo}>
         <p class="ic-tema">Tema {tema.claro ? 'claro' : 'escuro'}: {tema.nome}</p>
@@ -170,7 +169,9 @@ const colunas = [
                 </div>
               </div>
               <div class="ic-peca">
-                <div class="ic-pulseira"><span class="ic-pulseira-cola"></span><strong>Fulana</strong><span class="ic-pulseira-area">Luz</span><span class="ic-anel ic-anel-pulseira">{<Fragment set:html={anel} />}<span class="ic-miolo"><Fragment set:html={c.externo} /></span></span></div>
+                <div class="ic-pulseira"><span class="ic-pulseira-cola"></span><strong>Fulana</strong><span class="ic-pulseira-area">Luz</span>{c.id === 'hoje'
+                  ? <span class="ic-anel ic-anel-pulseira">{<Fragment set:html={anel} />}<span class="ic-miolo"><Fragment set:html={c.externo} /></span></span>
+                  : <span class="ic-solto"><Fragment set:html={c.externo} /></span>}</div>
               </div>
               <div class="ic-peca">
                 <div class="ic-foto"><span class="ic-credito"><span class="ic-credito-simbolo"><Fragment set:html={c.camera} /></span><span class="ic-credito-texto">foto Fulana</span></span></div>
@@ -263,6 +264,7 @@ const colunas = [
   .ic-pulseira strong { padding: 0 0.6rem; font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; }
   .ic-pulseira-area { flex: 1; min-width: 0; overflow: hidden; font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
   .ic-anel-pulseira { width: 2rem; height: 2rem; margin: 0 0.5rem; }
+  .ic-solto { flex: none; width: 2rem; height: 2rem; margin: 0 0.5rem; }
 
   .ic-foto { position: relative; aspect-ratio: 16 / 9; border-radius: 0.5rem; background: var(--vivo); }
   .ic-credito { position: absolute; left: 0.6rem; bottom: 0.6rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem 0.3rem 0.4rem; border-radius: 99px; background: var(--texto); }
