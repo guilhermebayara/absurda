@@ -45,6 +45,8 @@ const { caminho, id = 'menu-celular' } = Astro.props;
   .menu nav a[aria-current='page'] { padding-left: 0.42em; }
   .menu nav a[aria-current='page']::before { content: ''; position: absolute; left: 0.06em; top: 0.2em; bottom: 0.22em; width: 0.17em; background: var(--enfeite); transform: skewX(26.5deg); }
   .menu[open] nav a { animation: menu-sobe 0.7s cubic-bezier(0.62, 0.05, 0.01, 0.99) both; animation-delay: calc(var(--i, 0) * 55ms + 80ms); }
+  .menu :focus-visible { outline-color: var(--fundo); }
+  .menu[open] nav a:focus-visible { outline-offset: -3px; animation: none; }
   @keyframes menu-sobe { from { transform: translateY(105%); } }
   .menu-fora { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding-top: 1.25rem; border-top: 1.5px solid color-mix(in srgb, var(--fundo) 30%, transparent); }
   .menu-fora a { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; text-decoration: none; }

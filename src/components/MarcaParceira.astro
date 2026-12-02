@@ -26,5 +26,6 @@ const { nome, papel, logo, texto, url, destino, indice } = Astro.props;
   .marca-texto { max-width: 26em; margin-top: var(--e-2); font-size: 1.0625rem; line-height: 1.4; }
   .marca-link { margin-top: var(--e-3); padding-top: 0.9rem; border-top: 2px solid var(--m-texto); font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; }
   .marca-link a { text-decoration: none; }
+  .marca-link a:focus-visible { outline-color: var(--m-texto); }
   .marca-link a:hover, .marca-link a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 </style>

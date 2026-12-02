@@ -170,6 +170,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
 
   <Fragment slot="regras">
     <li>Texto pequeno na cor de destaque usa <code>--destaque-texto</code>, e texto secundário usa <code>--suave</code>. O script de <code>Base.astro</code> ajusta os dois só onde seria preciso.</li>
+    <li>O contorno de foco por Tab tem contraste mínimo de 3:1. Usa <code>--texto</code> sobre o fundo da página, <code>--fundo</code> sobre superfície invertida e <code>--sobre-vivo</code> sobre superfície viva.</li>
     <li>Etiqueta ou adesivo sólido com texto usa o par <code>--vivo</code> e <code>--sobre-vivo</code>, nunca <code>--destaque</code> com texto na cor do fundo.</li>
     <li>Não corrija o contraste de um enfeite. O efeito dele depende dessa ousadia.</li>
     <li>Tema novo entra numa paleta de <code>temas.ts</code>, com o nome no comentário da linha. O <code>confere:temas</code> e esta página leem de lá.</li>

@@ -54,6 +54,7 @@ const partes = [
   .parte-capitulos { align-self: end; margin-top: var(--e-2); border-top: 2px solid currentColor; }
   .parte-capitulos a { display: grid; grid-template-columns: 2.75rem 1fr; align-items: baseline; padding-block: 0.7rem; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); font-size: clamp(1.125rem, 1.75vw, 1.75rem); font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
   .parte-capitulos a:hover, .parte-capitulos a:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
-  .parte :focus-visible { outline-color: currentColor; }
+  .parte-marca :focus-visible { outline-color: var(--sobre-vivo); }
+  .parte-site :focus-visible { outline-color: var(--fundo); }
   @media (max-width: 760px) { .indice > ol { grid-template-columns: minmax(0, 1fr); } }
 </style>

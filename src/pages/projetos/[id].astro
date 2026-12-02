@@ -423,7 +423,7 @@ const anoDaSaida = saidaDoTrio ? new Date(proximoTrio()).getUTCFullYear() : null
   .por-ano button > span:not(.so-leitor) { font-size: clamp(0.5625rem, 0.95vw, 0.8125rem); font-weight: 700; font-variant-numeric: tabular-nums; }
   .por-ano button[aria-pressed='true'] strong, .por-ano button:hover strong { background: var(--vivo); color: var(--sobre-vivo); }
   .por-ano button[aria-pressed='true'] > span:not(.so-leitor) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-  .por-ano button:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; border-radius: 0.5rem; }
+  .por-ano button:focus-visible { outline: 2px solid var(--texto); outline-offset: 0; border-radius: 0.5rem; }
   .conta-ano { margin-top: var(--e-4); }
   .conta-titulo { display: flex; align-items: baseline; gap: var(--e-3); font-size: var(--t-5); font-weight: 800; line-height: 0.85; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
   .conta-titulo span { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; }
