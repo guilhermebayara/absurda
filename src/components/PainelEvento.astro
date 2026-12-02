@@ -10,8 +10,8 @@ import { atributo } from '../lib/temas';
 import Botao from './Botao.astro';
 import Arroba from './marca/Arroba.astro';
 import { foto } from '../lib/imagens';
-interface Props { evento: Evento; destaque?: boolean; trocaTema?: boolean }
-const { evento, destaque = false, trocaTema = true } = Astro.props;
+interface Props { tituloComo?: 'h2' | 'h5'; evento: Evento; destaque?: boolean; trocaTema?: boolean }
+const { tituloComo: Titulo = 'h2', evento, destaque = false, trocaTema = true } = Astro.props;
 const d = partesDaData(evento.data);
 const emPe = (evento.proporcao ?? 1.78) < 1;
 // Nomes longos usam um corpo menor para não tomar o bloco inteiro.
@@ -32,7 +32,7 @@ const plataformas = { shotgun: 'Ingressos na Shotgun', sympla: 'Ingressos na Sym
     <div class="ev-texto" data-anima="surge">
       <div class="ev-bloco">
         {destaque && <p class="ev-selo" data-comeco={comeco} data-termino={termino}><Arroba /><span>{Date.now() >= comeco ? 'Acontecendo agora' : 'Próximo evento'}</span></p>}
-        <h2 class={`ev-nome ev-nome-${tamanho}`}>{evento.nome}</h2>
+        <Titulo class={`ev-nome ev-nome-${tamanho}`}>{evento.nome}</Titulo>
         <p class="ev-quando"><span class="so-leitor">Data: </span>{d.semana.slice(0, 3)}, {d.dia} {d.mes}, {d.hora}</p>
         {evento.local && (
           <p class="ev-local">
@@ -90,7 +90,7 @@ const plataformas = { shotgun: 'Ingressos na Shotgun', sympla: 'Ingressos na Sym
   .ev-selo[hidden] { display: none; }
   .ev-selo :global(svg) { flex: none; width: 1.5em; height: auto; }
 
-  .ev-nome { margin-left: -0.045em; font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+  .ev-nome { margin: 0 0 0 -0.045em; font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
   .ev-nome-curto { font-size: clamp(3rem, 8.4vw, 9rem); }
   .ev-nome-medio { font-size: clamp(2.5rem, 5.8vw, 6.25rem); }
   .ev-nome-longo { font-size: clamp(2rem, 4.1vw, 4.5rem); line-height: 0.92; }

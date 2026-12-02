@@ -12,7 +12,7 @@ const { titulo, arquivos, uso, id } = Astro.props;
 ---
 <article class="amostra" id={id} data-pecas={arquivos.join(' ')}>
   <div class="ficha">
-    <h5>{titulo}</h5>
+    <h4>{titulo}</h4>
     <p>{uso}</p>
     <ul class="t-pequeno" aria-label="Onde mora">
       {arquivos.map(arquivo => <li><code>src/components/{arquivo}.astro</code></li>)}
@@ -23,7 +23,7 @@ const { titulo, arquivos, uso, id } = Astro.props;
 <style>
   .amostra { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr); gap: var(--e-2) var(--e-4); padding-block: var(--e-3); border-top: 1px solid var(--linha); scroll-margin-top: var(--e-3); }
   .ficha { display: grid; align-content: start; gap: var(--e-1); }
-  h5 { margin: 0; font-size: var(--t-3); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+  h4 { margin: 0; font-size: var(--t-3); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
   .ficha p { max-width: 24em; }
   .ficha ul { display: grid; gap: 0.15rem; margin-top: var(--e-1); }
   code { overflow-wrap: anywhere; }

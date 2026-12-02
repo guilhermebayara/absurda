@@ -13,18 +13,19 @@ const creditoSessao = `foto ${wig.creditos.foto} · retoques ${wig.creditos.reto
 const creditoDe = (p: (typeof wig.elenco)[number]) =>
   !('foraDaSessao' in p && p.foraDaSessao) && p.papel !== 'bastidores' ? creditoSessao : undefined;
 interface Props {
+  tituloComo?: 'h2' | 'h5';
   pessoas?: ComponentProps<typeof CrachaWig>[];
   idTitulo?: string;
 }
 
-const { pessoas = wig.elenco.map((p) => ({
+const { tituloComo: Titulo = 'h2', pessoas = wig.elenco.map((p) => ({
   id: p.id, nome: p.nome, epiteto: p.epiteto, rotulo: p.rotulo, adesivo: p.adesivo,
   foto: p.foto, href: p.pagina ?? p.instagram, externo: !p.pagina,
   papel: p.papel as 'casting' | 'bastidores' | 'direcao', selo: p.selo, credito: creditoDe(p),
 })), idTitulo = 't-elenco' } = Astro.props;
 ---
 <section class="secao elenco" aria-labelledby={idTitulo}>
-  <h2 id={idTitulo} class="titulo-secao" data-anima="sobe">Quem faz a WIG</h2>
+  <Titulo id={idTitulo} class="titulo-secao" data-anima="sobe">Quem faz a WIG</Titulo>
   <ul class="elenco-grade">
     {pessoas.map((p, i) => (
       <li class:list={{ patroa: p.papel === 'direcao' }} data-anima="surge" style={`--i:${i}`}>
@@ -35,6 +36,7 @@ const { pessoas = wig.elenco.map((p) => ({
 </section>
 
 <style>
+  .titulo-secao { margin-top: 0; }
   /* Tela média: grade simples de três colunas. A composição solta vem na tela larga, a fileira
      de arrastar no celular. A inclinação fica no crachá, e não no item da lista, porque o item
      já usa transform na animação de entrada (mesma regra da Equipe). */

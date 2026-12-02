@@ -16,11 +16,12 @@ const dia = (e: Ev) => `${e.data.slice(8, 10)}${e.ate ? ` a ${e.ate.slice(8, 10)
 // (a conta e a etiqueta "em breve" saem do mesmo corte).
 const aindaVai = (e: Ev) => !jaAcabou({ data: `${e.ate ?? e.data}T20:00:00-03:00` });
 interface Props {
+  tituloComo?: 'h2' | 'h5';
   series?: Serie[];
   datas?: Ev[];
   idTitulo?: string;
 }
-const { series = wig.series, datas = wig.eventos, idTitulo = 't-faz-wig' } = Astro.props;
+const { tituloComo: Titulo = 'h2', series = wig.series, datas = wig.eventos, idTitulo = 't-faz-wig' } = Astro.props;
 const projetos = series.map((s) => {
   const eventos = datas.filter((e) => e.serie === s.id).sort((a, b) => b.data.localeCompare(a.data));
   const anos = [...new Set(eventos.map((e) => e.data.slice(0, 4)))].sort();
@@ -30,14 +31,15 @@ const projetos = series.map((s) => {
 });
 ---
 <section class="secao faz-wig" aria-labelledby={idTitulo}>
-  <h2 id={idTitulo} class="titulo-secao" data-anima="sobe">O que a WIG faz</h2>
+  <Titulo id={idTitulo} class="titulo-secao" data-anima="sobe">O que a WIG faz</Titulo>
   <div class="faz-lista">
-    {projetos.map((s) => <ProjetoWig nome={s.nome} texto={s.texto} nota={s.nota} link={s.link}
+    {projetos.map((s) => <ProjetoWig tituloComo={Titulo === 'h5' ? 'h6' : 'h3'} nome={s.nome} texto={s.texto} nota={s.nota} link={s.link}
       resumoDatas={s.coproducao ? 'Datas' : `${s.feitos} ${s.palavra ?? 'edições'}`} periodo={s.periodo}
       datas={s.eventos.map((e) => ({ nome: e.nome, data: dia(e), local: e.local, url: e.url, breve: aindaVai(e) }))} />)}
   </div>
 </section>
 
 <style>
+  .titulo-secao { margin-top: 0; }
   .faz-lista { margin-top: var(--e-3); border-top: 2px solid var(--texto); }
 </style>

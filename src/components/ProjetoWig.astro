@@ -7,6 +7,7 @@ interface DataWig {
   breve?: boolean;
 }
 interface Props {
+  tituloComo?: 'h3' | 'h6';
   nome: string;
   texto: string;
   nota?: string;
@@ -15,10 +16,10 @@ interface Props {
   periodo?: string;
   datas: DataWig[];
 }
-const { nome, texto, nota, link, resumoDatas, periodo, datas } = Astro.props;
+const { tituloComo: Titulo = 'h3', nome, texto, nota, link, resumoDatas, periodo, datas } = Astro.props;
 ---
 <article class="faz" data-anima="surge">
-  <h3>{nome}</h3>
+  <Titulo class="faz-titulo">{nome}</Titulo>
   <div class="faz-corpo">
     <p class="faz-texto">{texto}</p>
     {nota && <p class="faz-nota">{nota}</p>}
@@ -43,7 +44,7 @@ const { nome, texto, nota, link, resumoDatas, periodo, datas } = Astro.props;
 <style>
   .faz { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e-2) var(--e-4); padding: var(--e-4) 0; border-bottom: 2px solid var(--texto); }
   /* O nome do projeto é o peso do bloco: enquanto não há foto, a tipografia faz o papel da imagem. */
-  .faz h3 { font-size: clamp(2.25rem, 5.4vw, 4.75rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.035em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+  .faz-titulo { margin: 0; font-size: clamp(2.25rem, 5.4vw, 4.75rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.035em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
   .faz-texto { font-size: var(--t-2, 1.25rem); line-height: 1.35; max-width: 32em; }
   .faz-nota { margin-top: 0.75rem; color: var(--suave); max-width: 32em; }
   .faz-link { margin-top: 0.75rem; font-weight: 700; }
