@@ -620,9 +620,9 @@ const premios = [
   .lineup-2 { gap: 0.2em 0; font-size: var(--t-4); line-height: 1; letter-spacing: -0.03em; }
   .lineup-3 { gap: 0.35em 0; font-size: clamp(0.9375rem, 1.35vw, 1.3125rem); line-height: 1.1; letter-spacing: 0.02em; color: var(--suave); }
   .casas-nota { margin: var(--e-2) var(--margem) 0; }
-  .improvaveis-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); margin-top: var(--e-5); }
-  .improvaveis-topo .titulo-secao { margin-bottom: 0; }
-  .improvaveis-setas { display: flex; gap: 0.6rem; }
+  .improvaveis-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); margin-top: var(--e-5); }
+  .improvaveis-topo .titulo-secao { min-width: 0; margin-bottom: 0; overflow-wrap: anywhere; }
+  .improvaveis-setas { display: flex; gap: 0.6rem; margin-inline-start: auto; }
   .improvaveis-setas button { width: 3rem; aspect-ratio: 1; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background 0.2s, color 0.2s; }
   .improvaveis-setas button:hover { background: var(--texto); color: var(--fundo); }
   .improvaveis-setas svg { width: 40%; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
