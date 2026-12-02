@@ -34,7 +34,7 @@ const projetos = series.map((s) => {
   <Titulo id={idTitulo} class="titulo-secao" data-anima="sobe">O que a WIG faz</Titulo>
   <div class="faz-lista">
     {projetos.map((s) => <ProjetoWig tituloComo={Titulo === 'h5' ? 'h6' : 'h3'} nome={s.nome} texto={s.texto} nota={s.nota} link={s.link}
-      resumoDatas={s.coproducao ? 'Datas' : `${s.feitos} ${s.palavra ?? 'edições'}`} periodo={s.periodo}
+      resumoDatas={s.coproducao ? 'Datas' : `${s.feitos} ${s.palavra ?? (s.feitos === 1 ? 'edição' : 'edições')}`} periodo={s.periodo}
       datas={s.eventos.map((e) => ({ nome: e.nome, data: dia(e), local: e.local, url: e.url, breve: aindaVai(e) }))} />)}
   </div>
 </section>

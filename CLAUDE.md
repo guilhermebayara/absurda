@@ -345,8 +345,10 @@ projetos vivos, da altura dos adormecidos e ao lado deles no desktop (nunca maio
   entra na foto da Parada de BH 2018 no Sobre (`foto Lugh`, via `Capa`). Nome novo no elenco precisa da
   curva em `wig-letras.json` (sem ela, o nome sai em fonte simples; Guta, Ramon e Nalla já têm).
 - **Ordem dos projetos** (do Rafa): WIG Brunch, WIG Party, Tela Tuck, CHRONUS, Chá com Charlotte,
-  Arraiá das Piranhas, WIGokê. Projeto sem data (Chá, WIGokê) sai só com o texto; sem `local` ou `url`, a linha
+  Arraiá das Piranhas, WIGokê, Oficina Drag. Projeto sem data (Chá) sai só com o texto; sem `local` ou `url`, a linha
   da data sai sem eles. Campos `convidadas`, `elenco`, `newFace`, `dj` e `obs` ficam no dado, sem layout.
+- **Contato da WIG (Gui, 2 dez 2026):** `wigeventos@gmail.com` entra como link `mailto:` na ficha de
+  `/projetos/wig`. O e-mail vale só nessa página. A seção "Contato" segue valendo para o resto do site.
 - **Coprodução na Agenda não se repete:** o Brunch de 11/07/2026 (Dacota Monteiro) está na Agenda e
   entra só na conta (`naAgenda` da série). A WIG Party aponta para a lista de edições da própria página.
 - **Futuro:** evento marcado para depois (corte de `jaAcabou`, noite do último dia) aparece na lista com

@@ -47,6 +47,11 @@
    "id": "wigoke",
    "nome": "WIGokê",
    "texto": "O karaokê da WIG, apresentado pela Charlotte. Aqui a pessoa solta a voz e ainda se entrega a uma performance completa, com direito a peruca."
+  },
+  {
+   "id": "oficina-drag",
+   "nome": "Oficina Drag",
+   "texto": "Teve oficina de drag na Funarte com Charlotte Drag, Aria Dreamz, Mira MiuMiu e Nickary Aycker."
   }
  ],
  "eventos": [
@@ -585,6 +590,38 @@
    "data": "2026-07-12",
    "local": "O Quinteiro Bar",
    "url": "https://www.sympla.com.br/evento/arraia-das-piranhas-3a-edicao/3481468"
+  },
+  {
+   "serie": "wigoke",
+   "nome": "WIGokê no Festival da Luz",
+   "data": "2026-06-26",
+   "ate": "2026-06-28",
+   "elenco": [
+    "Charlotte Drag",
+    "Mannu Mallibu"
+   ]
+  },
+  {
+   "serie": "wigoke",
+   "nome": "WIGokê",
+   "data": "2026-11-21",
+   "local": "Casa Floreana",
+   "elenco": [
+    "Charlotte Drag"
+   ]
+  },
+  {
+   "serie": "oficina-drag",
+   "nome": "Oficina Drag",
+   "data": "2025-07-23",
+   "ate": "2025-07-24",
+   "local": "Funarte",
+   "elenco": [
+    "Charlotte Drag",
+    "Aria Dreamz",
+    "Mira MiuMiu",
+    "Nickary Aycker"
+   ]
   }
  ]
 }
