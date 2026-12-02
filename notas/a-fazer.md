@@ -26,9 +26,9 @@ Como usar:
   - **Oficina Drag:** projeto pequeno novo, uma edição, 23 e 24/07/2025, Funarte, com Charlotte Drag,
     Aria Dreamz, Mira MiuMiu e Nickary Aycker. Entra depois do WIGokê na ordem do Rafa.
   - **Mariconight fica de fora** até a Charlotte dizer se é da WIG ou só dela (15 edições no doc).
-  - **Contato da WIG na página da WIG:** WhatsApp de produção 31 99281 3575 e e-mail
-    wigeventos@gmail.com, os dois que o Rafa deu para isso. O Gui confirmou que entram. Não valem para o
-    resto do site (ver `notas/decisoes.md`, 2 dez 2026). Mostrar como texto de contato, sem formulário.
+  - **Contato da WIG na página da WIG:** só o e-mail wigeventos@gmail.com, como texto. O WhatsApp do
+    Rafa fica fora por ora (Gui, 2 dez 2026): ele reforça com o Rafa que o dado é público. Não vale para o
+    resto do site (ver `notas/decisoes.md`, 2 dez 2026).
   - Conferir com o Rafa se as datas de 19 a 24/11/2026 (Tela Tuck de 24/11) aconteceram: o doc é de 23/11.
   - Loja de merch (umapenca.com/wigevents) só entra se o Gui pedir.
 
