@@ -8,7 +8,7 @@ import { icones, svg } from '../src/components/icones-conceito/familia.mjs';
 const raiz = 'notas/icones-conceito';
 rmSync(raiz, { recursive: true, force: true });
 let total = 0;
-for (const proposta of /** @type {const} */ (['a', 'b'])) {
+for (const proposta of /** @type {const} */ (['a', 'b', 'c'])) {
   for (const versao of /** @type {const} */ (['traco', 'cheio'])) {
     const pasta = join(raiz, proposta, versao);
     mkdirSync(pasta, { recursive: true });

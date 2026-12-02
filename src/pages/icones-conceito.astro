@@ -17,7 +17,9 @@ const telas = [
   { id: 'escuro', nome: 'Tema escuro', t: escuro },
 ];
 
-const propostas: { id: 'a' | 'b'; nome: string; frase: string; grade: [string, string][] }[] = [
+type Proposta = 'a' | 'b' | 'c';
+const angulos = amostra.filter((i) => i.c).map((i) => `${i.nome}: ${i.c!.angulo.replace(/\.$/, '')}`).join('. ') + '.';
+const propostas: { id: Proposta; nome: string; frase: string; grade: [string, string][] }[] = [
   {
     id: 'a', nome: 'A · contida',
     frase: 'O círculo do @ e a escrita, sem os cortes. Nenhuma peça a menos.',
@@ -37,6 +39,17 @@ const propostas: { id: 'a' | 'b'; nome: string; frase: string; grade: [string, s
       ['O corte', 'Uma fatia de 2 (medida na perpendicular) na diagonal de 2 para 1, como as guias que cortam as letras da logo, ou um terminal cortado nessa diagonal, como o S.'],
       ['Onde ele entra', 'Ingresso: o picote vira a fatia, o canhoto destacado. Câmera: a lente abre como o anel do @. Alfinete: fatia no lado esquerdo, perto da ponta. Data: fatia no cabeçalho. Seta, link externo e cifrão: terminais em 2:1.'],
       ['Onde não entra', 'Mais, fechar, pessoa e editar ficam como na A: um corte tiraria peça. Instagram segue o desenho da rede.'],
+    ],
+  },
+  {
+    id: 'c', nome: 'C · ousada',
+    frase: 'A lógica da logo, sem a literalidade: cada ícone tira um ângulo de uma parte de si e usa esse ângulo para se cortar e se abrir.',
+    grade: [
+      ['Traço e círculo', 'Os da A: 2 em 24, arcos de círculo, caixa de canto 4.'],
+      ['O ângulo', 'Como a marca tira os ângulos do @, cada ícone tira o seu de uma peça dele, e todo terminal e todo corte do ícone usam esse ângulo. O ângulo não precisa ser o da marca; precisa ser o mesmo dentro do ícone.'],
+      ['O gesto', 'Um por ícone, maior que o corte da B: a seta sai da caixa pelo próprio ângulo, o mais gira como cata-vento, a cabeça entra nos ombros, a folha do calendário dobra, o alfinete e a lente abrem como o anel do @, o lápis escreve.'],
+      ['De onde vem cada ângulo', angulos],
+      ['Onde não entra', 'Instagram segue o desenho da rede. O R$ fica como na A.'],
     ],
   },
 ];
@@ -68,16 +81,16 @@ const hoje = {
 const anel = '<svg class="ctx-arco" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" /></svg>';
 const porId = Object.fromEntries(icones.map((i) => [i.id, i]));
 let contador = 0;
-const ic = (id: string, p: 'a' | 'b', v: 'traco' | 'cheio', classe = '') =>
+const ic = (id: string, p: Proposta, v: 'traco' | 'cheio', classe = '') =>
   svg(porId[id], p, v, String(++contador), `aria-hidden="true" focusable="false"${classe ? ` class="${classe}"` : ''}`);
 const fotoCredito = foto('/sobre/pista-1.jpg', '(max-width: 720px) 80vw, 18rem');
 // Grade de pixel da prancheta: uma linha a cada unidade, e a área útil (2 a 22).
 const linhas = Array.from({ length: 25 }, (_, i) => i);
 ---
-<Base titulo="Ícones, conceito" descricao="Conceito da família de ícones da @bsurda, em duas propostas." tema={tema} temas={[tema]} semIndice>
+<Base titulo="Ícones, conceito" descricao="Conceito da família de ícones da @bsurda, em três propostas." tema={tema} temas={[tema]} semIndice>
   <header class="abre abre-cima">
     <h1 class="t-gigante">Ícones</h1>
-    <p class="t-apoio">Conceito da família de ícones da @bsurda (ABS-15). Duas propostas pela dose de marca, cada ícone em traço e em cheio. Página temporária, só desta prévia.</p>
+    <p class="t-apoio">Conceito da família de ícones da @bsurda (ABS-15). Três propostas pela dose de marca, cada ícone em traço e em cheio. Página temporária, só desta prévia.</p>
   </header>
 
   <section class="secao" aria-labelledby="da-logo">
@@ -91,7 +104,26 @@ const linhas = Array.from({ length: 25 }, (_, i) => i);
   </section>
 
   <section class="secao" aria-labelledby="propostas">
-    <h2 class="titulo-secao" id="propostas">As duas propostas</h2>
+    <h2 class="titulo-secao" id="propostas">As três propostas</h2>
+    <p class="t-apoio">Primeiro as três lado a lado, em 24 px. Depois cada uma com a conferência inteira.</p>
+    <div class="tela lado" style={`--t-fundo:${claro.fundo};--t-texto:${claro.texto}`}>
+      <div class="rola" tabindex="0" aria-label="As três propostas lado a lado, rola para o lado">
+        <table class="real comparar">
+          <thead>
+            <tr><th scope="col" rowspan="2">Ícone</th>{propostas.map((p) => <th scope="colgroup" colspan="2">{p.nome}</th>)}</tr>
+            <tr>{propostas.map(() => (<><th scope="col">Traço</th><th scope="col">Cheio</th></>))}</tr>
+          </thead>
+          <tbody>
+            {[...amostra, ...alternativas].map((i) => (
+              <tr>
+                <th scope="row">{i.nome}</th>
+                {propostas.map((p) => (<><td set:html={ic(i.id, p.id, 'traco', 'px24')} /><td set:html={ic(i.id, p.id, 'cheio', 'px24')} /></>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
     <div class="propostas">
       {propostas.map((p) => (
         <article class="proposta" aria-labelledby={'p-' + p.id}>
@@ -204,7 +236,7 @@ const linhas = Array.from({ length: 25 }, (_, i) => i);
 
   <section class="secao" aria-labelledby="contraste">
     <h2 class="titulo-secao" id="contraste">Contraste</h2>
-    <p class="t-apoio">Conta de <code>scripts/cores-temas.mjs</code>, a mesma do site. Ícone que carrega sentido sozinho pede 3:1. Vale igual para as duas propostas: a cor vem do tema (<code>currentColor</code>).</p>
+    <p class="t-apoio">Conta de <code>scripts/cores-temas.mjs</code>, a mesma do site. Ícone que carrega sentido sozinho pede 3:1. Vale igual para as três propostas: a cor vem do tema (<code>currentColor</code>).</p>
     <div class="rola" tabindex="0" aria-label="Tabela de contraste, rola para o lado">
       <table class="conta">
         <thead><tr><th scope="col">Tema</th>{usos.map((u) => <th scope="col">{u.nome}</th>)}</tr></thead>
@@ -220,16 +252,20 @@ const linhas = Array.from({ length: 25 }, (_, i) => i);
 
 <style>
   .lista-logo { display: grid; gap: var(--e-2); max-width: 46rem; margin-top: var(--e-3); padding-left: 1.4em; list-style: decimal; font-size: 1.0625rem; line-height: 1.45; }
-  .propostas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); }
-  @media (max-width: 960px) { .propostas { grid-template-columns: minmax(0, 1fr); } }
+  .propostas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3rem); margin-top: var(--e-4, 3rem); }
+  @media (max-width: 1199px) { .propostas { grid-template-columns: minmax(0, 1fr); } }
+  .lado { max-width: 52rem; }
+  .comparar { min-width: 34rem; }
+  .comparar thead th { text-align: center; }
+  .comparar td { text-align: center; }
   .proposta { min-width: 0; }
-  .proposta + .proposta { border-left: 1px solid var(--linha); padding-left: clamp(2rem, 4vw, 4rem); }
-  @media (max-width: 960px) { .proposta + .proposta { border-left: 0; padding-left: 0; border-top: 2px solid currentColor; padding-top: var(--e-4, 3rem); } }
+  .proposta + .proposta { border-left: 1px solid var(--linha); padding-left: clamp(2rem, 3vw, 3rem); }
+  @media (max-width: 1199px) { .proposta + .proposta { border-left: 0; padding-left: 0; border-top: 2px solid currentColor; padding-top: var(--e-4, 3rem); } }
   .proposta-nome { font-size: var(--t-3, 2rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
   .proposta-frase { margin-top: var(--e-2); font-size: 1.125rem; line-height: 1.4; }
-  .grade-texto { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: 0.6rem 1rem; margin-top: var(--e-3); font-size: 0.9375rem; line-height: 1.4; }
+  .grade-texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem 1rem; margin-top: var(--e-3); font-size: 0.9375rem; line-height: 1.4; }
   .grade-texto dt { font-weight: 800; text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.06em; padding-top: 0.15em; }
-  @media (max-width: 520px) { .grade-texto { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } .grade-texto dd { margin-bottom: 0.6rem; } }
+  .grade-texto dd { margin: 0 0 0.6rem; }
   .subtitulo { margin-top: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: var(--e-2); font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
   .nota { font-size: 0.9375rem; line-height: 1.4; margin-bottom: var(--e-2); }
 

@@ -71,10 +71,59 @@ const alfinete = `M12 ${n(cAlf + dAlf)}L${n(12 - tx)} ${n(cAlf + ty)}A5 5 0 1 1 
 // Cifrão: S de dois círculos de raio 3,5, terminais nas 3 e nas 9 horas.
 const sCifrao = (r, cy1, cy2, cx = 12) => `M${n(cx + r)} ${n(cy1)}A${r} ${r} 0 1 0 ${n(cx)} ${n(cy1 + r)}A${r} ${r} 0 1 1 ${n(cx - r)} ${n(cy2)}`;
 
+// ---------------------------------------------------------------------------------------------
+// Proposta C (pedido do Gui, depois de ver A e B): mais ousada. O ângulo não precisa ser o da
+// marca, só consistente dentro do ícone: como a marca tira os ângulos do @, cada ícone tira um
+// ângulo de uma parte de si e usa esse ângulo nos terminais e no corte que abre a forma. Segue a
+// lógica da logo (círculo, escrita, corte), não a literalidade.
+
+const BRANCO = 'fill="#fff" stroke="none"';
+const rad = (g) => (g * Math.PI) / 180;
+const pts = (lista) => lista.map(([x, y]) => `${n(x)},${n(y)}`).join(' ');
+
+/**
+ * Talho: tira (ou devolve, com `cor` branca) o lado `lado` de uma reta que passa por (px, py) no
+ * ângulo `graus` (y para baixo), numa caixa de raio r. É o terminal cortado no ângulo do ícone.
+ * @param {number} px @param {number} py @param {number} graus @param {-1|1} lado @param {number} [r] @param {string} [cor]
+ */
+export function talho(px, py, graus, lado, r = 3, cor = PRETO) {
+  const ux = Math.cos(rad(graus)), uy = Math.sin(rad(graus));
+  const nx = -uy * lado, ny = ux * lado;
+  return `<polygon ${cor} points="${pts([[px - ux * r, py - uy * r], [px + ux * r, py + uy * r], [px + ux * r + nx * r, py + uy * r + ny * r], [px - ux * r + nx * r, py - uy * r + ny * r]])}"/>`;
+}
+
+/** Faixa de meia largura `meia` em volta do segmento (x1, y1) a (x2, y2). @param {number} x1 @param {number} y1 @param {number} x2 @param {number} y2 @param {number} meia @param {string} [cor] */
+export function faixa(x1, y1, x2, y2, meia, cor = PRETO) {
+  const c = Math.hypot(x2 - x1, y2 - y1), nx = (-(y2 - y1) / c) * meia, ny = ((x2 - x1) / c) * meia;
+  return `<polygon ${cor} points="${pts([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]])}"/>`;
+}
+
+/** Cunha em volta de (cx, cy), do raio r1 ao r2, entre os ângulos g1 e g2. @param {number} cx @param {number} cy @param {number} r1 @param {number} r2 @param {number} g1 @param {number} g2 @param {string} [cor] */
+export function cunha(cx, cy, r1, r2, g1, g2, cor = PRETO) {
+  const p = (r, g) => [cx + r * Math.cos(rad(g)), cy + r * Math.sin(rad(g))];
+  return `<polygon ${cor} points="${pts([p(r1, g1), p(r2, g1), p(r2, (g1 + g2) / 2), p(r2, g2), p(r1, g2)])}"/>`;
+}
+
+/** Máscara de 24 x 24: branco tudo, depois o que vier (preto tira, branco devolve). @param {string} id @param {string} conteudo */
+const mascara = (id, conteudo) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g stroke-width="2">${conteudo}</g></mask>`;
+/** Grupo com máscara. @param {string} id @param {string} corpo @param {string} conteudo */
+const comMascara = (id, corpo, conteudo) => `${mascara(id, conteudo)}<g mask="url(#${id})">${corpo}</g>`;
+
+// Cata-vento do mais e do fechar: cada braço termina cortado a 45° (a diagonal do quadrado do
+// próprio mais), sempre do mesmo lado, girando. O fechar é o mesmo mais, girado 45°.
+const catavento = (ponta, cor = PRETO) => [0, 90, 180, 270].map((g) => `<g transform="rotate(${g} 12 12)">${talho(12, ponta, 45, -1, 3, cor)}</g>`).join('');
+const braco = (meio) => `M12 ${12 - meio}V${12 + meio}M${12 - meio} 12H${12 + meio}`;
+
+// Cifrão da C: o S em dois arcos, a barra de cima a baixo, e o S aberto onde a barra passa.
+const sAberto = (r, cy1, cy2) => `M${n(12 + r * Math.cos(rad(-30)))} ${n(cy1 + r * Math.sin(rad(-30)))}A${r} ${r} 0 1 0 12 ${cy1 + r}A${r} ${r} 0 1 1 ${n(12 + r * Math.cos(rad(150)))} ${n(cy2 + r * Math.sin(rad(150)))}`;
+
+// Ingresso da C: mordidas de raio 2 em cima e embaixo do picote (x = 15), e um furo de raio 1 no meio.
+const ING_C = 'M7 6H13A2 2 0 0 0 17 6A4 4 0 0 1 21 10V14A4 4 0 0 1 17 18A2 2 0 0 0 13 18H7A4 4 0 0 1 3 14V10A4 4 0 0 1 7 6Z';
+
 /**
  * @typedef {{ id: string, nome: string, guia: string, traco: string, cheio: string,
  *   furosCheio?: string, tracoB?: string, cheioB?: string, corteB?: string, semCorteNoCheio?: boolean, semFurosNaB?: boolean, notaB: string, alternativa?: boolean,
- *   leitura: string }} Icone
+ *   leitura: string, c?: { angulo: string, nota: string, leitura: string, traco: (u: string) => string, cheio: (u: string) => string } }} Icone
  */
 
 /** @type {Icone[]} */
@@ -195,12 +244,105 @@ export const icones = [
   },
 ];
 
+// O desenho da C de cada ícone: funções que recebem o id único das máscaras.
+const ALF_ABRE = 215; // onde o alfinete abre: em cima, à esquerda, pelo raio que sai do furo
+const pAlf = (r) => [12 + r * Math.cos(rad(ALF_ABRE)), 8 + r * Math.sin(rad(ALF_ABRE))];
+const LENTE = (r) => [12 + r * Math.cos(rad(-45)), 13 + r * Math.sin(rad(-45))];
+const DATA_C = 'M8 6H16A4 4 0 0 1 20 10V16L15 21H8A4 4 0 0 1 4 17V10A4 4 0 0 1 8 6Z';
+const LAPIS_C = 'M4 20L5 15L16 4L20 8L9 19Z';
+const sC = (r, cy1, cy2, g = 20) => `M${n(12 + r * Math.cos(rad(-g)))} ${n(cy1 - r * Math.sin(rad(g)))}A${r} ${r} 0 1 0 12 ${cy1 + r}A${r} ${r} 0 1 1 ${n(12 - r * Math.cos(rad(g)))} ${n(cy2 + r * Math.sin(rad(g)))}`;
+const pontasS = (r, cy1, cy2, cor = PRETO, g = 20, x = 12 + r * Math.cos(rad(g)) - 0.3) => `${talho(x, cy1 - r * Math.sin(rad(g)), 90, -1, 3, cor)}${talho(24 - x, cy2 + r * Math.sin(rad(g)), 90, 1, 3, cor)}`;
+
+/** @type {Record<string, { angulo: string, nota: string, leitura: string, traco: (u: string) => string, cheio: (u: string) => string }>} */
+const C = {
+  seta: {
+    angulo: '45°, das farpas da ponta.',
+    nota: 'Tudo termina em 45°: a cauda cortada em diagonal e as farpas, que já são 45°.',
+    leitura: 'seta, ir',
+    traco: (u) => comMascara(`c-${u}`, '<path d="M1 12H18"/><path d="M12 5L19 12L12 19"/>', talho(3, 12, -45, -1)),
+    cheio: (u) => comMascara(`c-${u}`, `<path d="M1 12H13"/><path ${PT} d="M12 5L19 12L12 19Z"/>`, talho(3, 12, -45, -1)),
+  },
+  externo: {
+    angulo: '45°, da seta.',
+    nota: 'A seta sai da caixa por um corte do próprio ângulo dela: o canto da caixa some na passagem. Pontas e cauda em 45°.',
+    leitura: 'abrir fora, link externo',
+    traco: (u) => comMascara(`c-${u}`, `<path d="${caixa(3, 7, 17, 21)}"/>`, faixa(8.6, 15.4, 22, 2, 3)) +
+      `<path d="M10 14L20.5 3.5"/><polygon ${P} points="13,4 15,2 22,2 22,9 20,11 20,4"/>`,
+    cheio: (u) => comMascara(`c-${u}`, `<path ${PT} d="${caixa(3, 7, 17, 21)}"/>`, faixa(8.6, 15.4, 22, 2, 3)) +
+      `<path d="M10 14L17 7"/><polygon ${P} points="13,4 15,2 22,2 22,9 20,11"/>`,
+  },
+  mais: {
+    angulo: '45°, da diagonal do quadrado do próprio mais.',
+    nota: 'Cata-vento: cada braço termina cortado em 45°, sempre do mesmo lado, girando. Nenhuma peça a menos.',
+    leitura: 'mais, adicionar',
+    traco: (u) => comMascara(`c-${u}`, `<path d="${braco(10)}"/>`, catavento(3)),
+    cheio: (u) => comMascara(`c-${u}`, `<circle ${P} cx="12" cy="12" r="10"/>`, `<path stroke="#000" d="${braco(6)}"/>${catavento(7, BRANCO)}`),
+  },
+  fechar: {
+    angulo: 'O do mais: o fechar é o mais girado 45°.',
+    nota: 'O mesmo cata-vento do mais, girado: os cortes caem na horizontal e na vertical.',
+    leitura: 'fechar, X',
+    traco: (u) => `<g transform="rotate(45 12 12)">${comMascara(`c-${u}`, `<path d="${braco(10)}"/>`, catavento(3))}</g>`,
+    cheio: (u) => `<g transform="rotate(45 12 12)">${comMascara(`c-${u}`, `<circle ${P} cx="12" cy="12" r="10"/>`, `<path stroke="#000" d="${braco(6)}"/>${catavento(7, BRANCO)}`)}</g>`,
+  },
+  local: {
+    angulo: 'O raio que sai do furo (215°).',
+    nota: 'O alfinete abre como o anel do @, em cima, à esquerda, num corte que sai do furo. No cheio o furo vaza para fora pelo mesmo corte.',
+    leitura: 'local, endereço, mapa',
+    traco: (u) => comMascara(`c-${u}`, `<path d="${alfinete}"/><circle ${P} cx="12" cy="8" r="2"/>`, faixa(...pAlf(3.2), ...pAlf(9), 1.2)),
+    cheio: (u) => comMascara(`c-${u}`, `<path ${PT} d="${alfinete}"/>`, `<circle ${PRETO} cx="12" cy="8" r="2"/>${faixa(...pAlf(1), ...pAlf(9), 1.2)}`),
+  },
+  camera: {
+    angulo: '45°, dos lados do visor.',
+    nota: 'O visor sobe em 45°, e a lente abre na mesma diagonal, na direção dele.',
+    leitura: 'câmera, foto',
+    traco: (u) => `<path d="${caixa(3, 6, 21, 20)}"/><path d="M8 6L10 4H14L16 6"/>` + comMascara(`c-${u}`, '<circle cx="12" cy="13" r="3"/>', faixa(12, 13, ...LENTE(6), 1.2)),
+    cheio: (u) => comMascara(`c-${u}`, `<path ${PT} d="${caixa(3, 6, 21, 20)}"/><path ${PT} d="M8 6L10 4H14L16 6Z"/>`, `<circle stroke="#000" cx="12" cy="13" r="3"/>${faixa(12, 13, ...LENTE(6), 1.2, BRANCO)}`),
+  },
+  data: {
+    angulo: '45°, da folha dobrada.',
+    nota: 'A folha vira no canto de baixo, em 45°, e as argolas terminam cortadas no mesmo ângulo.',
+    leitura: 'calendário, data',
+    traco: (u) => comMascara(`c-${u}`, `<path d="${DATA_C}"/><path d="M4 11H20M15 21V16H20M8 2V8M16 2V8"/>`, talho(8, 3, -45, -1) + talho(16, 3, -45, -1)),
+    cheio: (u) => comMascara(`c-${u}`, `<path d="${DATA_C}"/><path ${PT} d="M4 11V10A4 4 0 0 1 8 6H16A4 4 0 0 1 20 10V11Z"/><polygon ${P} points="14,15 21,15 14,22"/><path d="M8 2V8M16 2V8"/>`, talho(8, 3, -45, -1) + talho(16, 3, -45, -1)),
+  },
+  ingresso: {
+    angulo: 'O círculo: o picote é feito de círculos.',
+    nota: 'As mordidas saem das laterais e vão para as pontas do picote, em cima e embaixo, com um furo no meio: tudo círculo, como o anel do @. O canhoto rasgado (primeira tentativa) lia como duas peças soltas.',
+    leitura: 'ingresso, tíquete',
+    traco: () => `<path d="${ING_C}"/><circle ${P} cx="15" cy="12" r="1"/>`,
+    cheio: (u) => comMascara(`c-${u}`, `<path ${PT} d="${ING_C}"/>`, `<circle ${PRETO} cx="15" cy="12" r="1"/>`),
+  },
+  pessoa: {
+    angulo: 'A curva da cabeça.',
+    nota: 'A cabeça entra nos ombros, e os ombros abrem em volta dela, cortados por um círculo do mesmo centro.',
+    leitura: 'pessoa, perfil',
+    traco: (u) => '<circle cx="12" cy="8" r="4"/>' + comMascara(`c-${u}`, '<path d="M3 22A9 9 0 0 1 21 22"/>', `<circle ${PRETO} cx="12" cy="8" r="7"/>`),
+    cheio: (u) => `<circle ${P} cx="12" cy="8" r="5"/>` + comMascara(`c-${u}`, `<path ${P} d="M2 22A10 10 0 0 1 22 22Z"/>`, `<circle ${PRETO} cx="12" cy="8" r="7"/>`),
+  },
+  despesa: {
+    angulo: 'A vertical da barra.',
+    nota: 'Os terminais do S são cortados na vertical, o ângulo da barra. A barra atravessando a espinha do S (primeira tentativa) lia como setas.',
+    leitura: 'dinheiro, valor',
+    traco: (u) => comMascara(`c-${u}`, `<path d="${sC(3.5, 8.5, 15.5)}"/>`, pontasS(3.5, 8.5, 15.5)) + '<path d="M12 2V6M12 18V22"/>',
+    cheio: (u) => comMascara(`c-${u}`, `<circle ${P} cx="12" cy="12" r="10"/>`, `<path stroke="#000" d="${sC(2.6, 9.4, 14.6)}"/>${pontasS(2.6, 9.4, 14.6, BRANCO)}<path stroke="#000" d="M12 5V7.5M12 16.5V19"/>`),
+  },
+  editar: {
+    angulo: '45°, do corpo do lápis.',
+    nota: 'Lápis de fundo reto, a 45°, e a linha que ele escreve, com as pontas no mesmo ângulo: a escrita da logo.',
+    leitura: 'editar, escrever',
+    traco: (u) => `<path d="${LAPIS_C}"/><path d="M13 7L17 11"/>` + comMascara(`c-${u}`, '<path d="M13 21H21"/>', talho(14, 21, -45, -1) + talho(20, 21, -45, 1)),
+    cheio: (u) => comMascara(`c-${u}-l`, `<path ${PT} d="${LAPIS_C}"/>`, '<path stroke="#000" d="M12.5 6.5L17.5 11.5"/>') + comMascara(`c-${u}`, '<path d="M13 21H21"/>', talho(14, 21, -45, -1) + talho(20, 21, -45, 1)),
+  },
+};
+for (const i of icones) if (C[i.id]) i.c = C[i.id];
+
 /** Os 12 da amostra, na ordem do brief; a alternativa da despesa vem depois. */
 export const amostra = icones.filter((i) => !i.alternativa);
 export const alternativas = icones.filter((i) => i.alternativa);
 
 /**
- * @typedef {'a' | 'b'} Proposta
+ * @typedef {'a' | 'b' | 'c'} Proposta
  * @typedef {'traco' | 'cheio'} Versao
  */
 
@@ -210,6 +352,12 @@ export const alternativas = icones.filter((i) => i.alternativa);
  * @param {Icone} icone @param {Proposta} proposta @param {Versao} versao @param {string} [uid] @param {string} [extra]
  */
 export function svg(icone, proposta, versao, uid = '', extra = '') {
+  const abre = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"${extra ? ' ' + extra : ''}>`;
+  // C: desenho próprio quando o ícone tem um; sem ele (Instagram, R$), fica como na A.
+  if (proposta === 'c') {
+    if (icone.c) return `${abre}${icone.c[versao](`${icone.id}-${versao}${uid ? '-' + uid : ''}`)}</svg>`;
+    return svg(icone, 'a', versao, uid ? 'c' + uid : 'c', extra);
+  }
   const corte = proposta === 'b' && !(versao === 'cheio' && icone.semCorteNoCheio) ? icone.corteB ?? '' : '';
   const furos = versao === 'cheio' && !(proposta === 'b' && icone.semFurosNaB) ? icone.furosCheio ?? '' : '';
   const corpo = (proposta === 'b' && icone[versao === 'traco' ? 'tracoB' : 'cheioB']) || icone[versao];
