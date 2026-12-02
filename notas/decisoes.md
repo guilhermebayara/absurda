@@ -492,3 +492,8 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   conceito vem em duas propostas (traço e cheio) e para até o Gui escolher. A regra "sem ícone de rede"
   da página de pessoa pode ser revista depois da família. Por quê: o site tem ícones soltos desenhados
   um a um, e o Bastidores precisa da mesma língua. (`notas/briefs/icones.md`; Linear GUI-202.)
+- **2026-12-02, ícones: traço e cheio são versões, e a família ganha princípios (Gui).** Depois das três
+  rodadas da ABS-14, traço e cheio deixam de ser propostas rivais: todo ícone tem as duas versões, com o
+  mesmo esqueleto, e o cheio marca selecionado e ênfase. As duas propostas passam a variar a dose de
+  marca (contida e expressiva). O brief ganhou princípios de construção e uma conferência obrigatória.
+  Por quê: a ABS-14 pôs a marca tirando pedaço do ícone, e a leitura se perdeu. (`notas/briefs/icones.md`.)

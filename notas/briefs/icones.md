@@ -30,18 +30,75 @@ entra na família ou fica como peça.
   com a marca, sem forçar o uso de pedaço da marca. Podem usar cortes, curvas, inclinações e pedaços,
   de um jeito que faça sentido e deixe tudo coeso. Nada de forçar ícone com a barra inclinada, por
   exemplo: ela entra só se fizer sentido.
-- **As duas propostas do conceito:** a mesma origem (a lógica da logo, como acima), uma em traço
-  (linha) e outra cheia (preenchida).
+- ~~As duas propostas do conceito: uma em traço e outra cheia.~~ Substituída em 2/12, 17h30 (abaixo).
+- **Traço e cheio são versões do mesmo ícone (Gui, 2/12, depois da ABS-14).** Todo ícone tem as duas,
+  com o mesmo esqueleto. O traço é o padrão; o cheio marca item ativo ou selecionado (aba, filtro,
+  favorito) e os momentos que pedem mais peso.
+- **O que separa as duas propostas do conceito: a dose de marca.** A, contida: a marca só nos detalhes
+  (terminais, cantos, o ângulo da diagonal do A). B, mais expressiva: um corte ou uma curva da logo por
+  ícone, sem nunca tirar peça de que a leitura precisa.
+
+## O que a ABS-14 ensinou (três rodadas, Fable)
+
+A prévia está no PR #26 (rascunho, só referência). O Gui gostou médio; os cheios ficaram ruins quase
+todos. Conferido pelo chat em 16, 24 e 96 px:
+- A marca entrou como mutilação: seta com meia farpa, X e mais partidos, pessoa de um ombro. Em 16 px
+  isso some ou vira ruído, e o ícone deixa de ser reconhecido (o mais cheio lê como divisão).
+- Metáforas trocadas: o lápis virou dois paralelogramos; o cheio de cada ícone saiu com outra
+  construção, e não como versão do traço.
+- Peso desigual: mais e seta muito mais leves que câmera e Instagram.
+- Vãos de 1,2 a 1,8 entre peças (abaixo de 2) e coordenadas quebradas (14,38; 7,43), que borram em
+  tela comum.
+- Cantos e terminais sem regra: câmera arredondada, o resto vivo; cortes retos e diagonais misturados.
+
+## Princípios da família (pesquisa do chat, 2/12)
+
+Base: Material Design, Lucide, IBM Carbon, Apple (SF Symbols e ícones de interface) e Microsoft Fluent.
+A regra que manda: **primeiro se reconhece, depois se reconhece como @bsurda.** Ícone de interface é
+função; a personalidade da marca entra em poucos detalhes repetidos em todos, nunca tirando o que faz o
+ícone ser lido. Ícone expressivo, de ilustração, é outra coisa (pictograma, no IBM) e não substitui
+ícone de interface.
+
+Construção:
+1. Tela de 24 x 24, área útil de 20 x 20 (2 de respiro em volta). Só ícone muito alto ou muito largo
+   encosta no respiro, e nada sai da tela.
+2. Formas-guia (keylines): círculo de 20, quadrado de 18, retângulos de 20 x 16 e 16 x 20. Ícone
+   redondo usa o círculo, quadrado usa o quadrado, para todos parecerem do mesmo tamanho.
+3. Traço de espessura única em todo o conjunto (2, ou o valor que a proposta justificar), igual em
+   curva, ângulo, contorno de fora e de dentro.
+4. No mínimo 2 entre peças separadas e dentro de formas fechadas.
+5. Coordenadas na grade de pixel (inteiro ou meio, conforme a espessura), centros de arco e pontas de
+   seta também. A diagonal de 2 para 1 do A (63,4°) cai bem na grade.
+6. Um raio de canto e um tipo de terminal para o conjunto inteiro, decididos pela proposta.
+7. Pouco detalhe: só o que a leitura pede. Teste do borrão: borrado lado a lado, nenhum ícone pesa mais
+   que o outro.
+8. Centro ótico: o ícone simétrico fica no centro geométrico; o assimétrico, no centro visual.
+9. Metáfora estabelecida: seta, mais, X, lápis, alfinete, calendário e pessoa são convenções que o
+   público já lê; a família muda a voz delas, não o que elas são.
+10. Versões: o cheio usa o mesmo esqueleto do traço, preenche o miolo e mantém os vazados que a leitura
+    precisa. Peça acrescentada (um mais, um risco) fica sempre no mesmo canto e do mesmo tamanho.
+11. Ícone de rede (Instagram e outras) segue o desenho oficial da rede, só com peso e cor nossos;
+    conferir as regras de marca de cada uma.
+
+Conferência obrigatória, na prévia e no relatório:
+- Cada ícone em 16 e 24 px no tamanho real, sem ampliar, no tema claro e no escuro.
+- A grade com as formas-guia por cima, ampliada.
+- A fileira borrada do conjunto, para comparar peso.
+- Traço e cheio lado a lado.
+- No relatório, uma tabela ícone por princípio (1 a 11), com o que fugiu e por quê.
+- Teste de leitura: a sessão diz o nome que um desconhecido daria a cada ícone em 24 px. Se não for o
+  nome certo, o ícone volta para a prancheta.
 
 ## Etapas
 
-1. **Conceito (ABS-14).** Duas propostas numa prévia, com a mesma amostra de ícones, e a sessão para
-   até o Gui escolher. Nada vai para a homologação.
+1. **Conceito.** ABS-14 fez três rodadas sem princípios (ver acima). ABS-15 refaz do zero com os
+   princípios, duas propostas pela dose de marca, cada uma em traço e cheio, e para até o Gui escolher.
+   Nada vai para a homologação.
 2. **Construção (sessão seguinte, depois da escolha).** A família inteira na proposta escolhida, a
    pasta e o capítulo do camarim, a troca dos ícones soltos do site, o script do Bastidores e a
    conferência. A lista final sai da proposta de lista da etapa 1, cortada pelo Gui.
 
-## Amostra do conceito (12, igual nas duas propostas)
+## Amostra do conceito (12, igual nas duas propostas, cada um em traço e cheio)
 
 Seta (botão), link externo, mais, fechar, local, câmera (crédito de foto), data, ingresso, Instagram,
 pessoa, despesa (Bastidores), editar (Bastidores).
