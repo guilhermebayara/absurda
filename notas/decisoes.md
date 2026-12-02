@@ -467,3 +467,12 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   sessões separadas, só de leitura. Por quê: o relatório genérico de uma skill de crítica errou em
   pontos que já eram decisão ou já estavam resolvidos; com as decisões fechadas à vista da sessão, ela
   critica o que está aberto. (CLAUDE.md, "Crítica de design e QA de design"; `notas/critica.md`.)
+
+- **2026-12-02, contato da WIG na página da WIG.** O WhatsApp de produção e o e-mail da WIG, dados pelo
+  Rafa, entram na página da WIG. Escolha do Gui, que também disse que "contato só pelo Instagram" não é
+  regra fixa: é uma pausa. A seção "Contato" do CLAUDE.md segue valendo para o resto do site até o Gui
+  decidir o contato da @bsurda. Por quê: a WIG tem produção própria e o Rafa deu os dois para essa
+  finalidade. (`notas/a-fazer.md`, "WIG: conteúdo do documento do Rafa".)
+- **2026-12-02, o que entra da parte 5 do documento da WIG.** Entram o WIGokê com as duas datas e a Oficina
+  Drag. A Mariconight fica de fora até a Charlotte dizer se é da WIG. Por quê: o Rafa a listou na parte 5,
+  mas ela não está na lista de projetos que ele mesmo ordenou.

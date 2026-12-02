@@ -18,6 +18,20 @@ Como usar:
 
 ## A construir
 
+- **WIG: conteúdo do documento do Rafa (Gui, 2 dez 2026).** Fonte: Google Doc "Página da WIG no site da
+  @bsurda: o que precisamos de você" (Drive, `10_site/3_Projetos/wig`), partes 1 e 5.
+  - **WIGokê:** a série existe em `src/data/wig-eventos.json` sem nenhuma edição. Acrescentar 26 a
+    28/06/2026, WIGôke no Festival da Luz (Charlotte Drag e Mannu Mallibu), e 21/11/2026, na Casa
+    Floreana (Charlotte Drag).
+  - **Oficina Drag:** projeto pequeno novo, uma edição, 23 e 24/07/2025, Funarte, com Charlotte Drag,
+    Aria Dreamz, Mira MiuMiu e Nickary Aycker. Entra depois do WIGokê na ordem do Rafa.
+  - **Mariconight fica de fora** até a Charlotte dizer se é da WIG ou só dela (15 edições no doc).
+  - **Contato da WIG na página da WIG:** WhatsApp de produção 31 99281 3575 e e-mail
+    wigeventos@gmail.com, os dois que o Rafa deu para isso. O Gui confirmou que entram. Não valem para o
+    resto do site (ver `notas/decisoes.md`, 2 dez 2026). Mostrar como texto de contato, sem formulário.
+  - Conferir com o Rafa se as datas de 19 a 24/11/2026 (Tela Tuck de 24/11) aconteceram: o doc é de 23/11.
+  - Loja de merch (umapenca.com/wigevents) só entra se o Gui pedir.
+
 Não fazer agora: **e-mail de contato.** O Gui pausou; ainda decide quais formas de contato o site
 oferece. Não acrescentar e-mail nem o pix do trio ao site.
 
