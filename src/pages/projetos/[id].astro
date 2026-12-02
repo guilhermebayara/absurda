@@ -110,7 +110,7 @@ const anoDaSaida = saidaDoTrio ? new Date(proximoTrio()).getUTCFullYear() : null
       <div class="abre-texto">
         {rotulos[projeto.data.situacao] && <p class="etiqueta">{rotulos[projeto.data.situacao]}</p>}
         {capa
-          ? <h1 class="t-gigante">{projeto.data.nome}</h1>
+          ? <h1 class:list={['t-gigante', { 'titulo-halloween': projeto.id === 'halloween' }]}>{projeto.data.nome}</h1>
           : <h1 class="t-gigante ecoa ecoa-cima" data-eco={projeto.data.nome}>{projeto.data.nome}</h1>}
         <p class="t-apoio">{projeto.data.resumo}</p>
         <dl class="ficha">
@@ -359,6 +359,10 @@ const anoDaSaida = saidaDoTrio ? new Date(proximoTrio()).getUTCFullYear() : null
   .abre-foto .abre-cartao { position: relative; display: grid; align-items: end; min-height: clamp(26rem, 78svh, 54rem); overflow: hidden; border-radius: clamp(1rem, 2.5vw, 2.25rem); color: #fff; }
   .abre-imagem { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .abre-foto .abre-texto { position: relative; padding: 22svh clamp(1.1rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem); background: linear-gradient(to top, rgb(13 10 12 / 0.92), rgb(13 10 12 / 0.6) 55%, transparent); }
+  .titulo-halloween { overflow-wrap: anywhere; }
+  @media (max-width: 359px) {
+    .titulo-halloween { font-size: clamp(2rem, 11.4vw, 3.25rem); }
+  }
   .abre-foto .t-apoio { margin-top: var(--e-2); }
   .abre-foto { padding-bottom: var(--e-4); }
   .seguinte { display: grid; gap: 1rem; padding: clamp(3.5rem, 9vw, 8rem) var(--margem); border-top: 1px solid var(--linha); text-decoration: none; }
@@ -423,7 +427,7 @@ const anoDaSaida = saidaDoTrio ? new Date(proximoTrio()).getUTCFullYear() : null
   .por-ano button > span:not(.so-leitor) { font-size: clamp(0.5625rem, 0.95vw, 0.8125rem); font-weight: 700; font-variant-numeric: tabular-nums; }
   .por-ano button[aria-pressed='true'] strong, .por-ano button:hover strong { background: var(--vivo); color: var(--sobre-vivo); }
   .por-ano button[aria-pressed='true'] > span:not(.so-leitor) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-  .por-ano button:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; border-radius: 0.5rem; }
+  .por-ano button:focus-visible { outline: 2px solid var(--texto); outline-offset: 0; border-radius: 0.5rem; }
   .conta-ano { margin-top: var(--e-4); }
   .conta-titulo { display: flex; align-items: baseline; gap: var(--e-3); font-size: var(--t-5); font-weight: 800; line-height: 0.85; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
   .conta-titulo span { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; }

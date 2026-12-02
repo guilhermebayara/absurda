@@ -11,10 +11,12 @@ const { credito, class: classe } = Astro.props;
 ---
 <span class:list={['credito-foto', classe]} data-credito-foto>
   <button type="button" class="credito-foto-botao" aria-expanded="false" aria-label="Crédito da foto">
-    <svg class="credito-foto-simbolo" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-      <path d="M9.4 5.5 11 3.5h2l1.6 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h3.4ZM12 9.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 1.7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z" />
-    </svg>
-    <span class="credito-foto-texto">{credito}</span>
+    <span class="credito-foto-tag">
+      <svg class="credito-foto-simbolo" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d="M9.4 5.5 11 3.5h2l1.6 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h3.4ZM12 9.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 1.7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z" />
+      </svg>
+      <span class="credito-foto-texto">{credito}</span>
+    </span>
   </button>
 </span>
 
@@ -30,23 +32,34 @@ const { credito, class: classe } = Astro.props;
     --cf-enfeite: var(--enfeite);
   }
   .credito-foto-botao {
+    --cf-simbolo: max(5.2cqw, 0.7rem);
+    /* A folga transparente amplia o toque sem deslocar a tag visível. */
+    --cf-folga: max(0px, (24px - var(--cf-simbolo) - 4cqw) / 2);
     display: inline-flex;
-    align-items: center;
-    gap: 0;
-    margin: 0;
-    padding: 2cqw;
+    padding: var(--cf-folga);
+    margin: calc(-1 * var(--cf-folga));
+    min-width: 24px;
+    min-height: 24px;
     border: 0;
-    border-radius: 999px;
-    background: var(--cf-fundo);
-    color: var(--cf-enfeite);
+    background: transparent;
     font: inherit;
     line-height: 1;
     cursor: pointer;
+  }
+  .credito-foto-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 2cqw;
+    border-radius: 999px;
+    background: var(--cf-fundo);
+    color: var(--cf-enfeite);
     box-shadow: 0 0.35cqw 1.2cqw rgb(0 0 0 / 0.35);
     transition: gap 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .credito-foto-botao:focus-visible { outline: 2px solid var(--cf-leitura); outline-offset: 2px; }
-  .credito-foto-simbolo { flex: none; width: 5.2cqw; height: 5.2cqw; min-width: 0.7rem; min-height: 0.7rem; }
+  .credito-foto-botao:focus-visible { outline: none; }
+  .credito-foto-botao:focus-visible .credito-foto-tag { outline: 2px solid var(--cf-leitura); outline-offset: -2px; }
+  .credito-foto-simbolo { flex: none; width: var(--cf-simbolo); height: var(--cf-simbolo); }
   .credito-foto-texto {
     display: block;
     max-width: 0;
@@ -61,12 +74,12 @@ const { credito, class: classe } = Astro.props;
   }
   /* Hover (cursor fino) e estado aberto (toque / Enter) expandem a tag. Foco sozinho não abre.
      max-width alto de propósito: o texto do crédito precisa caber inteiro no crachá da WIG. */
-  .credito-foto:hover .credito-foto-botao,
-  .credito-foto.aberto .credito-foto-botao { gap: 1.6cqw; padding: 2cqw 3.2cqw 2cqw 2.4cqw; }
+  .credito-foto:hover .credito-foto-tag,
+  .credito-foto.aberto .credito-foto-tag { gap: 1.6cqw; padding: 2cqw 3.2cqw 2cqw 2.4cqw; }
   .credito-foto:hover .credito-foto-texto,
   .credito-foto.aberto .credito-foto-texto { max-width: 40rem; margin-right: 0.4cqw; opacity: 1; }
   @media (prefers-reduced-motion: reduce) {
-    .credito-foto-botao, .credito-foto-texto { transition: none; }
+    .credito-foto-tag, .credito-foto-texto { transition: none; }
   }
 </style>
 

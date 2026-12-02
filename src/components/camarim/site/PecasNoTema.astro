@@ -61,7 +61,7 @@ const elenco = [
 ];
 ---
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-moldura">
   <h4 id="pecas-moldura" class="t-medio">Moldura</h4>
 
   <Amostra titulo="Menu" arquivos={['MenuCelular']} uso="A navegação do celular abre sobre a página e marca a seção atual.">
@@ -70,7 +70,7 @@ const elenco = [
   </Amostra>
 
   <Amostra titulo="Rodapé" arquivos={['Rodape']} uso="Fecha a página com os caminhos do site e das redes.">
-    <Rodape />
+    <Rodape tituloComo="h5" />
   </Amostra>
 
   <Amostra titulo="Barra inclinada e assinaturas" arquivos={['BarraInclinada', 'marca/Arroba', 'marca/Completo', 'marca/Vertical', 'marca/Silabas', 'marca/WigW']} uso="A barra marca a seção e acompanha as assinaturas nos letreiros e na navegação.">
@@ -89,7 +89,7 @@ const elenco = [
   </Amostra>
 </section>
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-agenda">
   <h4 id="pecas-agenda" class="t-medio">Agenda</h4>
 
   <Amostra titulo="Linha de evento" arquivos={['LinhaEventoAgenda', 'EspiaCursor']} uso="A linha reúne data, nome e local. A capa acompanha o cursor no computador e aparece ao lado do nome no celular.">
@@ -108,24 +108,24 @@ const elenco = [
 
   <Amostra titulo="Cartão de evento" arquivos={['CartaoEvento']} uso="Resume a edição em um cartão e recorta a capa em 16:9.">
     <div class="duas cartoes">
-      <CartaoEvento evento={evento} principal selo="Na pista" />
-      <CartaoEvento evento={{ ...semCapa, url }} />
+      <CartaoEvento tituloComo="h5" evento={evento} principal selo="Na pista" />
+      <CartaoEvento tituloComo="h5" evento={{ ...semCapa, url }} />
     </div>
   </Amostra>
 
   <Amostra titulo="Painel de evento" arquivos={['PainelEvento']} uso="Destaca a próxima edição na Home e preserva a proporção da arte.">
-    <PainelEvento evento={evento} trocaTema={false} />
+    <PainelEvento tituloComo="h5" evento={evento} trocaTema={false} />
   </Amostra>
 
   <Amostra titulo="Listas" arquivos={['ListaAgenda']} uso="Apresentam as condições de acesso em cartões sólidos.">
     <ul class="duas">
-      <ListaAgenda para="Acesso" nome="Quem vem pela primeira vez" textos={['A entrada fica aberta até a última música.']} indice={0} />
-      <ListaAgenda para="Acesso" nome="Bonde de aniversário" textos={['Chega com a turma. A gente se encontra perto da pista.']} indice={1} />
+      <ListaAgenda tituloComo="h5" para="Acesso" nome="Quem vem pela primeira vez" textos={['A entrada fica aberta até a última música.']} indice={0} />
+      <ListaAgenda tituloComo="h5" para="Acesso" nome="Bonde de aniversário" textos={['Chega com a turma. A gente se encontra perto da pista.']} indice={1} />
     </ul>
   </Amostra>
 </section>
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-pessoas">
   <h4 id="pecas-pessoas" class="t-medio">Pessoas</h4>
 
   <Amostra titulo="Crachá" arquivos={['Cracha']} uso="A frente identifica a pessoa pela função e o verso mostra sua ficha. O picote marca quem já fez parte.">
@@ -148,14 +148,14 @@ const elenco = [
   </Amostra>
 </section>
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-projetos">
   <h4 id="pecas-projetos" class="t-medio">Projetos</h4>
 
   <Amostra titulo="Cartaz" arquivos={['CartazProjeto']} uso="Distingue projetos vivos, adormecidos e independentes na página Projetos.">
     <ul class="tres cartazes">
-      <CartazProjeto id="vivo" variante="vivo" nome="Sessão da meia-noite" indice={0} href={url} temas={[tema]} capa={capaRosa} edicoes={3} aviso="Próxima edição em breve" />
-      <CartazProjeto id="adormecido" variante="adormecido" nome="Quando a luz apaga" indice={1} href={url} periodo="2024 a 2025" />
-      <CartazProjeto id="independente" variante="independente" nome="Palco aberto" indice={2} href={url} temas={[tema]} desde="2025" />
+      <CartazProjeto tituloComo="h5" id="vivo" variante="vivo" nome="Sessão da meia-noite" indice={0} href={url} temas={[tema]} capa={capaRosa} edicoes={3} aviso="Próxima edição em breve" />
+      <CartazProjeto tituloComo="h5" id="adormecido" variante="adormecido" nome="Quando a luz apaga" indice={1} href={url} periodo="2024 a 2025" />
+      <CartazProjeto tituloComo="h5" id="independente" variante="independente" nome="Palco aberto" indice={2} href={url} temas={[tema]} desde="2025" />
     </ul>
   </Amostra>
 
@@ -166,11 +166,11 @@ const elenco = [
   </Amostra>
 
   <Amostra titulo="Elenco da WIG" arquivos={['ElencoWig']} uso="Reúne direção, casting e bastidores em uma fila no celular.">
-    <ElencoWig pessoas={elenco} idTitulo={`elenco-${id}`} />
+    <ElencoWig tituloComo="h5" pessoas={elenco} idTitulo={`elenco-${id}`} />
   </Amostra>
 
   <Amostra titulo="Projetos e datas da WIG" arquivos={['EventosWig', 'ProjetoWig']} uso="Agrupa as edições por projeto e permite consultar as datas.">
-    <EventosWig idTitulo={`datas-${id}`} series={[
+    <EventosWig tituloComo="h5" idTitulo={`datas-${id}`} series={[
       { id: 'ensaio', nome: 'Ensaio de pista', texto: 'Uma música de cada vez, até acertar a luz.', nota: 'Encontro fictício para a amostra.' },
       { id: 'sala', nome: 'Sala de Som', texto: 'Uma sala, duas caixas e espaço para dançar.' },
     ]} datas={[
@@ -180,7 +180,7 @@ const elenco = [
   </Amostra>
 </section>
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-sobre">
   <h4 id="pecas-sobre" class="t-medio">Sobre</h4>
 
   <Amostra titulo="Marco" arquivos={['MarcoSobre']} uso="Marca um acontecimento na linha do tempo, com etiqueta quando há tema.">
@@ -208,18 +208,18 @@ const elenco = [
   </Amostra>
 </section>
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-parcerias">
   <h4 id="pecas-parcerias" class="t-medio">Parcerias</h4>
 
   <Amostra titulo="Marca parceira" arquivos={['MarcaParceira']} uso="Apresenta a marca parceira pelo nome ou pela logo e dá acesso ao seu perfil.">
     <ul>
-      <MarcaParceira nome="Luz de fita" papel="Cenografia" texto="Uma marca de exemplo com nome tipográfico." url={url} indice={1} />
+      <MarcaParceira tituloComo="h5" nome="Luz de fita" papel="Cenografia" texto="Uma marca de exemplo com nome tipográfico." url={url} indice={1} />
     </ul>
   </Amostra>
 
   <Amostra titulo="Caso" arquivos={['CasoParceria']} uso="Mostra onde, quando e com quem uma parceria aconteceu.">
     <ul>
-      <CasoParceria marca="Luz de fita" onde="Salão de exemplo" ano="2026" evento="Sessão de estreia" texto="O salão inteiro mudou de cor a cada música." indice={0} />
+      <CasoParceria tituloComo="h5" marca="Luz de fita" onde="Salão de exemplo" ano="2026" evento="Sessão de estreia" texto="O salão inteiro mudou de cor a cada música." indice={0} />
     </ul>
   </Amostra>
 
@@ -228,7 +228,7 @@ const elenco = [
   </Amostra>
 </section>
 
-<section class="grupo">
+<section class="grupo" aria-labelledby="pecas-base">
   <h4 id="pecas-base" class="t-medio">Base</h4>
 
   <Amostra titulo="Botão" arquivos={['Botao']} uso="A ação principal usa o botão cheio e as ações secundárias usam o botão de linha.">

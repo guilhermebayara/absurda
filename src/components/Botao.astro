@@ -38,6 +38,8 @@ const seta = externo ? 'M4.5 3.5h8v8M12.5 3.5 3.5 12.5' : 'M2.5 8h11M9 3.5 13.5 
   .cta-cheio::before { content: ''; position: absolute; inset: 0 calc(var(--sobra) * -1); z-index: -1; background: var(--c-fundo); clip-path: inset(calc(100% - 0.14em) var(--sobra) 0 var(--sobra) round 0); transition: clip-path 0.55s var(--curva); }
   .cta-cheio:hover, .cta-cheio:focus-visible { color: var(--c-texto); }
   .cta-cheio:hover::before, .cta-cheio:focus-visible::before { clip-path: inset(0 0 0 0 round 0.75em); }
+  .cta-cheio:focus-visible { outline-color: var(--c-texto); outline-offset: -3px; background-color: var(--c-fundo); }
+  .cta-cheio:focus-visible::before { transition: none; }
   /* Secundária: só tipografia, anel e um traço que se redesenha no hover */
   .cta-linha { position: relative; padding: 0 0 0.6em; color: var(--c-fundo); }
   .cta-linha::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform-origin: 100% 50%; transition: transform 0.5s var(--curva); }

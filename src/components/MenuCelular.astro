@@ -6,13 +6,15 @@ import Arroba from './marca/Arroba.astro';
 interface Props {
   caminho: string;
   id?: string;
+  estatico?: boolean;
 }
-const { caminho, id = 'menu-celular' } = Astro.props;
+const { caminho, id = 'menu-celular', estatico = false } = Astro.props;
+const Moldura = estatico ? 'header' : 'dialog';
 ---
-<dialog class="menu" id={id} aria-label="Menu" tabindex="-1">
+<Moldura class:list={['menu', { 'menu-estatico': estatico }]} {...(estatico ? {} : { id, 'aria-label': 'Menu', tabindex: '-1' })}>
   <div class="menu-topo">
     <a class="topo-marca" href="/" aria-label="@bsurda, página inicial"><Arroba /></a>
-    <button class="menu-fecha" type="button">Fechar<BarraInclinada oculta /><BarraInclinada oculta /></button>
+    {!estatico && <button class="menu-fecha" type="button">Fechar<BarraInclinada oculta /><BarraInclinada oculta /></button>}
   </div>
   <nav aria-label="Principal">
     <ul>
@@ -26,7 +28,7 @@ const { caminho, id = 'menu-celular' } = Astro.props;
     <li><a class="nav-fora" href={SITE.fotos} target="_blank" rel="noopener">Fotos<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h8v8M12.5 3.5 3.5 12.5" /></svg></a></li>
     <li><a href={SITE.redes.instagram} target="_blank" rel="noopener">Instagram</a></li>
   </ul>
-</dialog>
+</Moldura>
 
 <style is:global>
   .menu-fecha span { background: currentColor; }
@@ -45,15 +47,22 @@ const { caminho, id = 'menu-celular' } = Astro.props;
   .menu nav a[aria-current='page'] { padding-left: 0.42em; }
   .menu nav a[aria-current='page']::before { content: ''; position: absolute; left: 0.06em; top: 0.2em; bottom: 0.22em; width: 0.17em; background: var(--enfeite); transform: skewX(26.5deg); }
   .menu[open] nav a { animation: menu-sobe 0.7s cubic-bezier(0.62, 0.05, 0.01, 0.99) both; animation-delay: calc(var(--i, 0) * 55ms + 80ms); }
+  .menu :focus-visible { outline-color: var(--fundo); }
+  .menu nav a:focus-visible { outline-offset: -3px; animation: none; }
   @keyframes menu-sobe { from { transform: translateY(105%); } }
   .menu-fora { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding-top: 1.25rem; border-top: 1.5px solid color-mix(in srgb, var(--fundo) 30%, transparent); }
   .menu-fora a { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { .menu[open] nav a { animation: none; } }
   .menu:focus, .menu:focus-visible { outline: none; }
+  .menu-estatico { display: none; }
   /* No celular o menu é um cartão, como o rodapé: a cor da página aparece embaixo, com os cantos
      de baixo arredondados. Em cima ele fica reto, unido ao alto da tela (pedido do Gui). */
   @media (max-width: 860px) {
     .menu { height: calc(100% - var(--folga-cartao)); border-radius: 0 0 var(--raio-cartao) var(--raio-cartao); }
     .menu::backdrop { background: var(--fundo); }
+    .menu-estatico { display: block; height: auto; }
+    .menu-estatico nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    .menu-estatico nav li { min-width: 0; overflow: visible; }
+    .menu-estatico nav a { overflow-wrap: anywhere; }
   }
 </style>
