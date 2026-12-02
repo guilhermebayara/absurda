@@ -197,6 +197,26 @@ const plural = (n: number) => (n === 1 ? '1 data' : `${n} datas`);
   if (fila) {
     fila.addEventListener('touchstart', () => { dedoNaFila = true; }, { passive: true });
     for (const fim of ['touchend', 'touchcancel']) fila.addEventListener(fim, () => { dedoNaFila = false; }, { passive: true });
+    fila.addEventListener('focusin', (e) => {
+      const ano = e.target;
+      if (!(ano instanceof HTMLAnchorElement) || !ano.matches(':focus-visible')) return;
+      const link = ano.getBoundingClientRect();
+      const limite = fila.getBoundingClientRect();
+      const ajuste = Math.min(0, link.left - limite.left - 1) + Math.max(0, link.right - limite.right + 1);
+      // A escrita também interrompe um deslocamento suave do ano que ficou marcado.
+      fila.scrollTo({ left: fila.scrollLeft + ajuste, behavior: 'instant' });
+    });
+    const comMouse = matchMedia('(hover: hover)');
+    fila.addEventListener('wheel', (e) => {
+      if (!comMouse.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const limite = fila.scrollWidth - fila.clientWidth;
+      if (e.deltaY < 0 ? fila.scrollLeft <= 0 : fila.scrollLeft >= limite - 1) return;
+      const unidade = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : e.deltaMode === WheelEvent.DOM_DELTA_PAGE ? fila.clientWidth : 1;
+      if (!e.cancelable) return;
+      e.preventDefault();
+      fila.scrollLeft += e.deltaY * unidade;
+    }, { passive: false });
   }
   const pintar = (id: string) => {
     if (id === marcado) return;
@@ -206,7 +226,7 @@ const plural = (n: number) => (n === 1 ? '1 data' : `${n} datas`);
     }
     // A fila vai ao ano marcado na hora, deslizando (escolha do Gui no iPhone: esperar a rolagem
     // parar deixava o ano marcado fora de vista).
-    if (!dedoNaFila) centralizar(!calmo.matches);
+    if (!dedoNaFila && !fila?.querySelector(':focus-visible')) centralizar(!calmo.matches);
   };
   const medir = () => {
     if (performance.now() < travaAte) return;
