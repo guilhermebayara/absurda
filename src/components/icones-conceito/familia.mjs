@@ -1,6 +1,8 @@
 // Conceito da família de ícones (ABS-15, GUI-206). Só da branch tst-icones-conceito-2: não vai
 // para a homologação. A prévia /icones-conceito e o script scripts/icones-conceito.mjs leem daqui.
 //
+// A ordem vem da marca (Gui): primeiro o círculo do @, depois a escrita, por último os cortes.
+// A tem círculo e escrita; B acrescenta os cortes.
 // Tela 24 x 24, área útil 2 a 22, traço 2 com o centro no inteiro (as bordas caem no pixel).
 // Cada ícone tem um esqueleto só, desenhado uma vez. O traço é o desenho com contorno; o cheio
 // usa o mesmo esqueleto e preenche o miolo, com furos (máscara) onde a leitura pede vazado.
@@ -53,6 +55,12 @@ export function ponta(cx, cy, lado, h = 1.6, largura = 3) {
   return `<polygon ${PRETO} points="${pts.map(([a, b]) => `${n(a)},${n(b)}`).join(' ')}"/>`;
 }
 
+/** Caixa com canto de raio 4 (o arco do D e do B), pelo centro do traço. @param {number} x1 @param {number} y1 @param {number} x2 @param {number} y2 */
+const caixa = (x1, y1, x2, y2, r = 4) => `M${x1} ${y1 + r}A${r} ${r} 0 0 1 ${x1 + r} ${y1}H${x2 - r}A${r} ${r} 0 0 1 ${x2} ${y1 + r}V${y2 - r}A${r} ${r} 0 0 1 ${x2 - r} ${y2}H${x1 + r}A${r} ${r} 0 0 1 ${x1} ${y2 - r}Z`;
+
+// Ingresso: cantos de raio 4 e os dois recortes de raio 2 no meio das laterais.
+const INGRESSO = 'M7 6H17A4 4 0 0 1 21 10A2 2 0 0 0 21 14A4 4 0 0 1 17 18H7A4 4 0 0 1 3 14A2 2 0 0 0 3 10A4 4 0 0 1 7 6Z';
+
 // Alfinete: cabeça de raio 5 em (12, 8) e lados tangentes na diagonal de 2 para 1 (a ponta é o
 // vértice do A de cabeça para baixo). Ponta em y = 8 + 5 / sen(26,57°).
 const raioAlfinete = 5, cAlf = 8;
@@ -65,7 +73,7 @@ const sCifrao = (r, cy1, cy2, cx = 12) => `M${n(cx + r)} ${n(cy1)}A${r} ${r} 0 1
 
 /**
  * @typedef {{ id: string, nome: string, guia: string, traco: string, cheio: string,
- *   furosCheio?: string, livreCheio?: string, corteB?: string, semCorteNoCheio?: boolean, notaB: string, alternativa?: boolean,
+ *   furosCheio?: string, tracoB?: string, cheioB?: string, corteB?: string, semCorteNoCheio?: boolean, semFurosNaB?: boolean, notaB: string, alternativa?: boolean,
  *   leitura: string }} Icone
  */
 
@@ -83,10 +91,10 @@ export const icones = [
   {
     id: 'externo', nome: 'Link externo', guia: 'quadrado',
     // Caixa aberta no canto e seta a 45°, com a ponta no ângulo do A girado (pernas 1:3 e 3:1).
-    traco: `<path d="M10 4H4V20H20V14"/>${perna(11, 13, 19, 5)}<path d="M14 6l6-2-2 6"/>`,
-    cheio: `<path d="M10 4H4V20H20V14"/>${perna(11, 13, 19, 5)}<path ${PT} d="M14 6l6-2-2 6Z"/>`,
-    corteB: fatia(8, 20),
-    notaB: 'Fatia 2:1 na aresta de baixo, perto do canto esquerdo (o corte do B da logo).',
+    traco: '<path d="M10 4H8A4 4 0 0 0 4 8V16A4 4 0 0 0 8 20H16A4 4 0 0 0 20 16V14"/><path d="M11 13L20 4M14 6l6-2-2 6"/>',
+    cheio: `<path d="M10 4H8A4 4 0 0 0 4 8V16A4 4 0 0 0 8 20H16A4 4 0 0 0 20 16V14"/><path d="M11 13L17 7"/><path ${PT} d="M14 6l6-2-2 6Z"/>`,
+    corteB: `${ponta(10, 4, 1)}${ponta(20, 14, -1, 2.2)}`,
+    notaB: 'Os dois terminais da abertura cortados na diagonal de 2 para 1, como as letras da logo.',
     leitura: 'abrir fora, link externo',
   },
   {
@@ -99,10 +107,10 @@ export const icones = [
   },
   {
     id: 'fechar', nome: 'Fechar', guia: 'quadrado',
-    // X a 45° com as pontas cortadas na horizontal, como as pernas do A.
-    traco: `${perna(5, 5, 19, 19)}${perna(19, 5, 5, 19)}`,
+    // X a 45°, terminal reto.
+    traco: '<path d="M5 5L19 19M19 5L5 19"/>',
     cheio: `<circle ${P} cx="12" cy="12" r="10"/>`,
-    furosCheio: `${perna(8, 8, 16, 16, PRETO)}${perna(16, 8, 8, 16, PRETO)}`,
+    furosCheio: '<path stroke="#000" d="M8 8L16 16M16 8L8 16"/>',
     notaB: 'Fica como na A: um corte tiraria peça.',
     leitura: 'fechar, X',
   },
@@ -118,28 +126,29 @@ export const icones = [
   },
   {
     id: 'camera', nome: 'Câmera (crédito)', guia: 'ret-h',
-    traco: '<path d="M3 6H21V20H3Z"/><path d="M8 6L9 4H15L16 6"/><circle cx="12" cy="13" r="3"/>',
-    cheio: `<path ${PT} d="M3 6H21V20H3Z"/><path ${PT} d="M8 6L9 4H15L16 6Z"/>`,
+    traco: `<path d="${caixa(3, 6, 21, 20)}"/><path d="M8 6L9 4H15L16 6"/><circle cx="12" cy="13" r="3"/>`,
+    cheio: `<path ${PT} d="${caixa(3, 6, 21, 20)}"/><path ${PT} d="M8 6L9 4H15L16 6Z"/>`,
     furosCheio: '<circle stroke="#000" cx="12" cy="13" r="3"/>',
-    corteB: fatia(7, 20),
-    notaB: 'Fatia 2:1 na aresta de baixo, perto do canto esquerdo.',
+    corteB: `<polygon ${PRETO} points="6,14.1 12.6,14.1 15,18.9 6,18.9"/>`, semCorteNoCheio: true,
+    notaB: 'A lente abre como o anel do @: embaixo, à esquerda, com corte horizontal de um lado e 2:1 do outro. No cheio a lente é vazada e fica como na A.',
     leitura: 'câmera, foto',
   },
   {
     id: 'data', nome: 'Data', guia: 'quadrado',
-    traco: '<path d="M4 6H20V21H4Z"/><path d="M4 11H20M8 3V8M16 3V8"/>',
-    cheio: `<path d="M4 6H20V21H4Z"/><path ${PT} d="M4 6H20V11H4Z"/><path d="M8 3V8M16 3V8"/>`,
-    corteB: fatia(8, 21),
-    notaB: 'Fatia 2:1 na aresta de baixo, perto do canto esquerdo.',
+    traco: `<path d="${caixa(4, 6, 20, 21)}"/><path d="M4 11H20M8 3V8M16 3V8"/>`,
+    cheio: `<path d="${caixa(4, 6, 20, 21)}"/><path ${PT} d="M4 11V10A4 4 0 0 1 8 6H16A4 4 0 0 1 20 10V11Z"/><path d="M8 3V8M16 3V8"/>`,
+    corteB: fatia(12, 11, 1.5),
+    notaB: 'Fatia 2:1 no meio da linha do cabeçalho. Na borda de fora, o corte fazia a data ler como balão de conversa.',
     leitura: 'calendário, data',
   },
   {
     id: 'ingresso', nome: 'Ingresso', guia: 'ret-h',
-    traco: '<path d="M3 6H21V10A2 2 0 0 0 21 14V18H3V14A2 2 0 0 0 3 10Z"/><path d="M15 9V11M15 13V15"/>',
-    cheio: `<path ${PT} d="M3 6H21V10A2 2 0 0 0 21 14V18H3V14A2 2 0 0 0 3 10Z"/>`,
+    traco: `<path d="${INGRESSO}"/><path d="M15 9V11M15 13V15"/>`,
+    cheio: `<path ${PT} d="${INGRESSO}"/>`,
     furosCheio: '<path stroke="#000" d="M15 9V11M15 13V15"/>',
-    corteB: fatia(8, 18),
-    notaB: 'Fatia 2:1 na aresta de baixo, perto do canto esquerdo.',
+    tracoB: `<path d="${INGRESSO}"/>`, semFurosNaB: true,
+    corteB: fatia(15, 12, 8),
+    notaB: 'O picote vira a fatia 2:1, de cima a baixo: o canhoto destacado. Na borda de fora, o corte lia como balão.',
     leitura: 'ingresso, tíquete',
   },
   {
@@ -177,9 +186,9 @@ export const icones = [
   },
   {
     id: 'editar', nome: 'Editar', guia: 'quadrado',
-    // Lápis a 45° com a ponta no ângulo do vértice do A (53°).
-    traco: '<path d="M4 20L6 14L17 3L21 7L10 18Z"/><path d="M14 6L18 10"/>',
-    cheio: `<path ${PT} d="M4 20L6 14L17 3L21 7L10 18Z"/>`,
+    // Lápis a 45°: ponta no ângulo do vértice do A (53°), fundo redondo como o U.
+    traco: '<path d="M4 20L6 14L17 3A2.828 2.828 0 0 1 21 7L10 18Z"/><path d="M14 6L18 10"/>',
+    cheio: `<path ${PT} d="M4 20L6 14L17 3A2.828 2.828 0 0 1 21 7L10 18Z"/>`,
     furosCheio: '<path stroke="#000" d="M12.5 4.5L19.5 11.5"/>',
     notaB: 'Fica como na A: a fatia em 2:1 atravessaria o lápis torta, e a ponta é a peça que lê.',
     leitura: 'editar, lápis',
@@ -202,22 +211,16 @@ export const alternativas = icones.filter((i) => i.alternativa);
  */
 export function svg(icone, proposta, versao, uid = '', extra = '') {
   const corte = proposta === 'b' && !(versao === 'cheio' && icone.semCorteNoCheio) ? icone.corteB ?? '' : '';
-  const furos = versao === 'cheio' ? icone.furosCheio ?? '' : '';
-  const corpo = icone[versao];
-  const livre = versao === 'cheio' ? icone.livreCheio ?? '' : '';
+  const furos = versao === 'cheio' && !(proposta === 'b' && icone.semFurosNaB) ? icone.furosCheio ?? '' : '';
+  const corpo = (proposta === 'b' && icone[versao === 'traco' ? 'tracoB' : 'cheioB']) || icone[versao];
   const base = `${icone.id}-${proposta}-${versao}${uid ? '-' + uid : ''}`;
   const defs = [];
   let miolo = corpo;
-  let fora = livre;
   if (furos || corte) {
     defs.push(`<mask id="m-${base}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g stroke-width="2">${furos}${corte}</g></mask>`);
     miolo = `<g mask="url(#m-${base})">${corpo}</g>`;
   }
-  if (livre && corte) {
-    defs.push(`<mask id="l-${base}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/>${corte}</mask>`);
-    fora = `<g mask="url(#l-${base})">${livre}</g>`;
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"${extra ? ' ' + extra : ''}>${defs.length ? `<defs>${defs.join('')}</defs>` : ''}${miolo}${fora}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"${extra ? ' ' + extra : ''}>${defs.length ? `<defs>${defs.join('')}</defs>` : ''}${miolo}</svg>`;
 }
 
 /** Formas-guia (keylines) e grade de pixel, para a prancheta ampliada. */

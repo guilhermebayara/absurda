@@ -1,0 +1,291 @@
+---
+// Prévia temporária do conceito da família de ícones (ABS-15, GUI-206). Só existe na branch
+// tst-icones-conceito-2: não vai para a homologação. Como o /camarim: noindex, fora do sitemap
+// (que só lista as páginas fixas) e sem link de outra página.
+import Base from '../layouts/Base.astro';
+import { TEMAS_DO_SITE } from '../lib/temas';
+import { foto } from '../lib/imagens';
+import { coresDoTema, razaoEntre, dois } from '../../scripts/cores-temas.mjs';
+import { amostra, alternativas, icones, svg, guias } from '../components/icones-conceito/familia.mjs';
+
+const tema = TEMAS_DO_SITE[0];
+// Os dois temas da conferência: um claro e um escuro da paleta do site.
+const claro = TEMAS_DO_SITE[20]; // areia com tinta
+const escuro = TEMAS_DO_SITE[6]; // tinta com laranja vivo
+const telas = [
+  { id: 'claro', nome: 'Tema claro', t: claro },
+  { id: 'escuro', nome: 'Tema escuro', t: escuro },
+];
+
+const propostas: { id: 'a' | 'b'; nome: string; frase: string; grade: [string, string][] }[] = [
+  {
+    id: 'a', nome: 'A · contida',
+    frase: 'O círculo do @ e a escrita, sem os cortes. Nenhuma peça a menos.',
+    grade: [
+      ['Traço', '2 em 24, o mesmo em reta, curva, contorno de fora e de dentro. Centro do traço no inteiro, borda no pixel.'],
+      ['Círculo', 'Primeiro vem o anel do @: tudo o que pode ser redondo é arco de círculo. Caixa (câmera, data, ingresso, link externo) tem canto de raio 4, o arco do D e do B. O cheio dos ícones sem miolo (mais, fechar, despesa) é o disco do @, com o desenho vazado.'],
+      ['Escrita', 'A diagonal de 2 para 1 do A. Ponta de seta, de lápis e de alfinete tem o ângulo do vértice do A (53°). Encontro de reta com reta fica vivo, como nas letras.'],
+      ['Terminal', 'Reto, sem arredondar, como o fim das letras.'],
+      ['Onde a marca entra', 'Nas curvas, no ângulo das pontas e no alfinete, que é anel e vértice, como o @.'],
+    ],
+  },
+  {
+    id: 'b', nome: 'B · expressiva',
+    frase: 'A mesma grade da A, mais os cortes: um por ícone, onde ele não tira peça de que a leitura precisa.',
+    grade: [
+      ['Traço, círculo, escrita', 'Iguais aos da A.'],
+      ['O corte', 'Uma fatia de 2 (medida na perpendicular) na diagonal de 2 para 1, como as guias que cortam as letras da logo, ou um terminal cortado nessa diagonal, como o S.'],
+      ['Onde ele entra', 'Ingresso: o picote vira a fatia, o canhoto destacado. Câmera: a lente abre como o anel do @. Alfinete: fatia no lado esquerdo, perto da ponta. Data: fatia no cabeçalho. Seta, link externo e cifrão: terminais em 2:1.'],
+      ['Onde não entra', 'Mais, fechar, pessoa e editar ficam como na A: um corte tiraria peça. Instagram segue o desenho da rede.'],
+    ],
+  },
+];
+
+const cores = (t: { fundo: string; texto: string; destaque: string }) => coresDoTema(t);
+const temasDaConta = [
+  { nome: 'Esta página (vinho com laranja)', t: tema },
+  { nome: 'Claro (areia com tinta)', t: claro },
+  { nome: 'Escuro (tinta com laranja vivo)', t: escuro },
+];
+// Onde o ícone aparece sozinho, carregando sentido: a cor dele contra a superfície logo atrás.
+const usos = [
+  { nome: 'Ícone solto, botão e cartão (texto no fundo)', cor: 'texto', sup: 'fundo' },
+  { nome: 'Pulseira (sobre-vivo no vivo)', cor: 'sobre-vivo', sup: 'vivo' },
+  { nome: 'Crédito de foto (enfeite na superfície invertida)', cor: 'enfeite', sup: 'texto' },
+];
+const conta = temasDaConta.map(({ nome, t }) => {
+  const c = cores(t);
+  return { nome, medidas: usos.map((u) => ({ ...u, razao: razaoEntre(c[u.cor], c[u.sup]) })) };
+});
+
+// Ícones de hoje, copiados dos componentes (só para comparar).
+const hoje = {
+  seta: '<svg class="hoje-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>',
+  externo: '<svg class="hoje-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h8v8M12.5 3.5 3.5 12.5" /></svg>',
+  local: '<svg class="hoje-local" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0a8 8 0 0 0-8 8c0 5.6 8 12 8 12s8-6.4 8-12a8 8 0 0 0-8-8Zm0 11.2A3.2 3.2 0 1 1 8 4.8a3.2 3.2 0 0 1 0 6.4Z" /></svg>',
+  camera: '<svg class="hoje-camera" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.4 5.5 11 3.5h2l1.6 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h3.4ZM12 9.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 1.7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z" /></svg>',
+};
+const anel = '<svg class="ctx-arco" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" /></svg>';
+const porId = Object.fromEntries(icones.map((i) => [i.id, i]));
+let contador = 0;
+const ic = (id: string, p: 'a' | 'b', v: 'traco' | 'cheio', classe = '') =>
+  svg(porId[id], p, v, String(++contador), `aria-hidden="true" focusable="false"${classe ? ` class="${classe}"` : ''}`);
+const fotoCredito = foto('/sobre/pista-1.jpg', '(max-width: 720px) 80vw, 18rem');
+// Grade de pixel da prancheta: uma linha a cada unidade, e a área útil (2 a 22).
+const linhas = Array.from({ length: 25 }, (_, i) => i);
+---
+<Base titulo="Ícones, conceito" descricao="Conceito da família de ícones da @bsurda, em duas propostas." tema={tema} temas={[tema]} semIndice>
+  <header class="abre abre-cima">
+    <h1 class="t-gigante">Ícones</h1>
+    <p class="t-apoio">Conceito da família de ícones da @bsurda (ABS-15). Duas propostas pela dose de marca, cada ícone em traço e em cheio. Página temporária, só desta prévia.</p>
+  </header>
+
+  <section class="secao" aria-labelledby="da-logo">
+    <h2 class="titulo-secao" id="da-logo">O que vem da logo</h2>
+    <p class="t-apoio">A @bsurda nasce primeiro do círculo do @, depois da escrita e por último dos cortes. A família segue a mesma ordem.</p>
+    <ol class="lista-logo">
+      <li><strong>Círculo.</strong> O anel do @ é a primeira forma. As letras também são de arco: a barriga do B e do D, o fundo do U, o S, sempre arcos de círculo ligados à reta em tangente.</li>
+      <li><strong>Escrita.</strong> Traço único e grosso (perto de 1/10 da altura, ou 2 em 24). As pernas do A sobem 2 para cada 1 (63,4°) e o vértice tem 53°. Reta encontra reta em canto vivo, e o fim de cada traço é reto.</li>
+      <li><strong>Cortes.</strong> As letras são interrompidas por fatias na diagonal de 2 para 1 (o pé do B, o S, o U, o R, o D), e o anel do @ abre embaixo, à esquerda.</li>
+    </ol>
+  </section>
+
+  <section class="secao" aria-labelledby="propostas">
+    <h2 class="titulo-secao" id="propostas">As duas propostas</h2>
+    <div class="propostas">
+      {propostas.map((p) => (
+        <article class="proposta" aria-labelledby={'p-' + p.id}>
+          <h3 class="proposta-nome" id={'p-' + p.id}>{p.nome}</h3>
+          <p class="proposta-frase">{p.frase}</p>
+          <dl class="grade-texto">
+            {p.grade.map(([rotulo, valor]) => (<><dt>{rotulo}</dt><dd>{valor}</dd></>))}
+          </dl>
+
+          <h4 class="subtitulo">Tamanho real, 24 e 16 px</h4>
+          {telas.map((tela) => (
+            <div class="tela" style={`--t-fundo:${tela.t.fundo};--t-texto:${tela.t.texto}`}>
+              <p class="etiqueta">{tela.nome}</p>
+              <table class="real">
+                <thead><tr><th scope="col">Ícone</th><th scope="col">Traço 24</th><th scope="col">Cheio 24</th><th scope="col">Traço 16</th><th scope="col">Cheio 16</th></tr></thead>
+                <tbody>
+                  {[...amostra, ...alternativas].map((i) => (
+                    <tr>
+                      <th scope="row">{i.nome}</th>
+                      <td set:html={ic(i.id, p.id, 'traco', 'px24')} />
+                      <td set:html={ic(i.id, p.id, 'cheio', 'px24')} />
+                      <td set:html={ic(i.id, p.id, 'traco', 'px16')} />
+                      <td set:html={ic(i.id, p.id, 'cheio', 'px16')} />
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+
+          <h4 class="subtitulo">Na grade, ampliado</h4>
+          <p class="nota">Grade de pixel de 24, área útil (2 a 22) e a forma-guia de cada ícone. Traço à esquerda, cheio à direita.</p>
+          <ul class="pranchetas">
+            {[...amostra, ...alternativas].map((i) => (
+              <li>
+                <p class="prancheta-nome">{i.nome}</p>
+                <div class="prancheta-par">
+                  {(['traco', 'cheio'] as const).map((v) => (
+                    <div class="prancheta">
+                      <svg class="prancheta-guias" viewBox="0 0 24 24" aria-hidden="true">
+                        {linhas.map((l) => (<><line x1={l} y1="0" x2={l} y2="24" /><line x1="0" y1={l} x2="24" y2={l} /></>))}
+                        <rect class="util" x="2" y="2" width="20" height="20" />
+                        <g class="forma" set:html={guias[i.guia as keyof typeof guias]} />
+                      </svg>
+                      <Fragment set:html={ic(i.id, p.id, v, 'prancheta-icone')} />
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <h4 class="subtitulo">Borrado, para comparar o peso</h4>
+          <div class="borrado" aria-hidden="true">
+            <div set:html={amostra.map((i) => ic(i.id, p.id, 'traco')).join('')} />
+            <div set:html={amostra.map((i) => ic(i.id, p.id, 'cheio')).join('')} />
+          </div>
+          <p class="nota">Traço em cima, cheio embaixo, desfocados. Nenhum pode virar mancha mais escura que os vizinhos.</p>
+
+          <h4 class="subtitulo">No contexto, ao lado de hoje</h4>
+          <div class="contextos">
+            <div class="ctx">
+              <p class="etiqueta">Botão</p>
+              <div class="ctx-par">
+                <div><p class="ctx-quem">Hoje</p><span class="ctx-botao"><span>Ver a agenda</span><span class="ctx-anel" set:html={anel + hoje.seta} /></span></div>
+                <div><p class="ctx-quem">{p.id.toUpperCase()}</p><span class="ctx-botao"><span>Ver a agenda</span><span class="ctx-anel" set:html={anel + ic('seta', p.id, 'traco', 'ctx-icone')} /></span></div>
+              </div>
+            </div>
+            <div class="ctx">
+              <p class="etiqueta">Cartão de evento, local</p>
+              <div class="ctx-par">
+                <div><p class="ctx-quem">Hoje</p><p class="ctx-local"><Fragment set:html={hoje.local} /><span>Mister Pub, BH</span></p></div>
+                <div><p class="ctx-quem">{p.id.toUpperCase()}</p><p class="ctx-local"><Fragment set:html={ic('local', p.id, 'traco', 'novo-local')} /><span>Mister Pub, BH</span></p></div>
+              </div>
+            </div>
+            <div class="ctx">
+              <p class="etiqueta">Pulseira, link externo</p>
+              <div class="ctx-par">
+                <div>
+                  <p class="ctx-quem">Hoje</p>
+                  <span class="ctx-pulseira"><strong>Ingressos</strong><span class="ctx-destino">Shotgun <span aria-hidden="true">↗</span></span></span>
+                  <span class="ctx-pulseira"><strong>Ingressos</strong><span class="ctx-anel" set:html={anel + hoje.externo} /></span>
+                </div>
+                <div>
+                  <p class="ctx-quem">{p.id.toUpperCase()}</p>
+                  <span class="ctx-pulseira"><strong>Ingressos</strong><span class="ctx-destino">Shotgun <Fragment set:html={ic('externo', p.id, 'traco', 'novo-externo')} /></span></span>
+                  <span class="ctx-pulseira"><strong>Ingressos</strong><span class="ctx-anel" set:html={anel + ic('externo', p.id, 'traco', 'ctx-icone')} /></span>
+                </div>
+              </div>
+            </div>
+            <div class="ctx">
+              <p class="etiqueta">Crédito de foto</p>
+              <div class="ctx-fotos">
+                {[['Hoje', hoje.camera], [`${p.id.toUpperCase()}, traço`, ic('camera', p.id, 'traco', 'novo-camera')], [`${p.id.toUpperCase()}, cheio`, ic('camera', p.id, 'cheio', 'novo-camera')]].map(([quem, simbolo]) => (
+                  <figure class="ctx-foto">
+                    <div class="ctx-quadro">
+                      <img {...fotoCredito} alt="" decoding="async" />
+                      <span class="ctx-tag" set:html={simbolo} />
+                    </div>
+                    <figcaption class="ctx-quem">{quem}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="contraste">
+    <h2 class="titulo-secao" id="contraste">Contraste</h2>
+    <p class="t-apoio">Conta de <code>scripts/cores-temas.mjs</code>, a mesma do site. Ícone que carrega sentido sozinho pede 3:1. Vale igual para as duas propostas: a cor vem do tema (<code>currentColor</code>).</p>
+    <div class="rola" tabindex="0" aria-label="Tabela de contraste, rola para o lado">
+      <table class="conta">
+        <thead><tr><th scope="col">Tema</th>{usos.map((u) => <th scope="col">{u.nome}</th>)}</tr></thead>
+        <tbody>
+          {conta.map((linha) => (
+            <tr><th scope="row">{linha.nome}</th>{linha.medidas.map((m) => <td>{dois(m.razao)}:1 {m.razao >= 3 ? 'passa' : 'não passa'}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lista-logo { display: grid; gap: var(--e-2); max-width: 46rem; margin-top: var(--e-3); padding-left: 1.4em; list-style: decimal; font-size: 1.0625rem; line-height: 1.45; }
+  .propostas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); }
+  @media (max-width: 960px) { .propostas { grid-template-columns: minmax(0, 1fr); } }
+  .proposta { min-width: 0; }
+  .proposta + .proposta { border-left: 1px solid var(--linha); padding-left: clamp(2rem, 4vw, 4rem); }
+  @media (max-width: 960px) { .proposta + .proposta { border-left: 0; padding-left: 0; border-top: 2px solid currentColor; padding-top: var(--e-4, 3rem); } }
+  .proposta-nome { font-size: var(--t-3, 2rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
+  .proposta-frase { margin-top: var(--e-2); font-size: 1.125rem; line-height: 1.4; }
+  .grade-texto { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: 0.6rem 1rem; margin-top: var(--e-3); font-size: 0.9375rem; line-height: 1.4; }
+  .grade-texto dt { font-weight: 800; text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.06em; padding-top: 0.15em; }
+  @media (max-width: 520px) { .grade-texto { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } .grade-texto dd { margin-bottom: 0.6rem; } }
+  .subtitulo { margin-top: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: var(--e-2); font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+  .nota { font-size: 0.9375rem; line-height: 1.4; margin-bottom: var(--e-2); }
+
+  /* Tamanho real: a cor do tema da conferência, sem nenhuma escala. */
+  .tela { margin-top: var(--e-2); padding: 1rem; border-radius: 10px; background: var(--t-fundo); color: var(--t-texto); }
+  .real { width: 100%; margin-top: 0.5rem; border-collapse: collapse; font-size: 0.875rem; }
+  .real th, .real td { padding: 0.35rem 0.4rem; text-align: left; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  .real thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .real tbody th { font-weight: 700; }
+  .real td { line-height: 0; }
+  .real :global(.px24) { width: 24px; height: 24px; }
+  .real :global(.px16) { width: 16px; height: 16px; }
+
+  /* Prancheta: grade e guias por baixo, o ícone por cima, ampliados. */
+  .pranchetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+  .prancheta-nome { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
+  .prancheta-par { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  .prancheta { position: relative; aspect-ratio: 1; background: var(--texto); color: var(--fundo); }
+  .prancheta > svg, .prancheta :global(.prancheta-icone) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .prancheta-guias line { stroke: color-mix(in srgb, var(--fundo) 18%, transparent); stroke-width: 0.04; }
+  .prancheta-guias .util { fill: none; stroke: var(--destaque-texto, var(--destaque)); stroke-width: 0.06; stroke-dasharray: 0.3 0.2; }
+  .prancheta-guias .forma :global(*) { fill: none; stroke: var(--destaque); stroke-width: 0.08; }
+
+  .borrado { display: grid; gap: 1rem; padding: 1.25rem; background: var(--texto); color: var(--fundo); }
+  .borrado > div { display: flex; flex-wrap: wrap; gap: 0.75rem; filter: blur(2.5px); }
+  .borrado :global(svg) { width: 32px; height: 32px; }
+
+  /* Contextos: cópias leves das peças do site, só para comparar o ícone. */
+  .contextos { display: grid; gap: var(--e-3); }
+  .ctx-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin-top: 0.5rem; }
+  .ctx-par > div { display: grid; gap: 0.5rem; align-content: start; }
+  .ctx-quem { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ctx-botao { display: inline-flex; align-items: center; gap: 1em; font-size: 1.0625rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; }
+  .ctx-anel { position: relative; flex: none; display: inline-block; width: 1.9em; height: 1.9em; }
+  .ctx-anel :global(.ctx-arco) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(158.5deg); }
+  .ctx-anel :global(.ctx-arco circle) { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-dasharray: 75.8 31; }
+  .ctx-anel :global(.hoje-seta) { position: absolute; inset: 0; margin: auto; width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ctx-anel :global(.ctx-icone) { position: absolute; inset: 0; margin: auto; width: 54%; height: 54%; }
+  .ctx-local { display: flex; align-items: flex-start; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; }
+  .ctx-local :global(.hoje-local) { flex: none; width: 0.72em; height: 0.9em; margin: 0.14em 0.45em 0 0; fill: currentColor; }
+  .ctx-local :global(.novo-local) { flex: none; width: 1.25em; height: 1.25em; margin: -0.02em 0.25em 0 -0.15em; }
+  .ctx-pulseira { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; height: 3.25rem; padding: 0 0.75rem; border-radius: 3px; background: var(--vivo); color: var(--sobre-vivo); white-space: nowrap; }
+  .ctx-pulseira strong { font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .ctx-destino { display: inline-flex; align-items: center; gap: 0.3em; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; }
+  .ctx-destino :global(.novo-externo) { width: 1.4em; height: 1.4em; }
+  .ctx-pulseira .ctx-anel { width: 2rem; height: 2rem; }
+  .ctx-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.5rem; }
+  .ctx-quadro { position: relative; container-type: inline-size; }
+  .ctx-quadro img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .ctx-foto { margin: 0; }
+  .ctx-foto figcaption { margin-top: 0.35rem; }
+  .ctx-tag { position: absolute; left: 4cqw; bottom: 4cqw; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--texto); color: var(--enfeite); }
+  .ctx-tag :global(svg) { display: block; width: 16px; height: 16px; }
+
+  .rola { overflow-x: auto; margin-top: var(--e-3); }
+  .conta { border-collapse: collapse; min-width: 40rem; font-size: 0.9375rem; }
+  .conta th, .conta td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  .conta thead th { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; }
+</style>
