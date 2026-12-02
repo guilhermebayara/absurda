@@ -38,8 +38,7 @@ const pares = [
   ['enfeite', 'texto', 3],
   ['sobre-vivo', 'vivo', 4.5],
   ['vivo-detalhe', 'vivo', 3],
-  // Contorno de foco global sobre superfícies invertidas e furo do crachá vivo.
-  // Entram no inventário. A trava mantém os mesmos pares da conferência original.
+  // Destaque original na superfície invertida e furo do crachá vivo entram no inventário.
   ['destaque', 'texto', 3, false],
   ['fundo', 'vivo', 3, false],
 ];
@@ -84,15 +83,15 @@ export const razaoEntre = (a, b) => Number(pagina.razao(pagina.rgb(a), pagina.rg
 // Nome de cada par na língua de quem monta a página: onde o par aparece no site.
 /** @type {Record<string, string>} */
 export const USOS = {
-  'texto/fundo': 'Texto da página',
+  'texto/fundo': 'Texto e contorno de foco da página',
   'destaque/fundo': 'Barra inclinada',
   'destaque-texto/fundo': 'Texto em destaque',
   'suave/fundo': 'Texto de apoio',
-  'fundo/texto': 'Texto sobre a faixa e o rodapé',
+  'fundo/texto': 'Texto e contorno de foco em superfícies invertidas',
   'enfeite/texto': 'Arroba da faixa',
   'sobre-vivo/vivo': 'Texto no crachá vivo',
   'vivo-detalhe/vivo': 'Detalhe do crachá vivo',
-  'destaque/texto': 'Contorno de foco em superfícies invertidas',
+  'destaque/texto': 'Destaque original sobre superfície invertida',
   'fundo/vivo': 'Furo do crachá vivo',
 };
 

@@ -41,6 +41,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <noscript><style is:inline>@media (max-width: 860px) { .topo.topo { display: none; } }</style></noscript>
     <title>{tituloPagina}</title>
     <meta name="description" content={descricao} />
     {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonico} />}
@@ -194,6 +195,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
     </header>
 
     <MenuCelular caminho={caminho} />
+    <noscript><MenuCelular caminho={caminho} estatico /></noscript>
 
     <main id="conteudo">
       <slot />
@@ -482,13 +484,14 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
      segue a largura do CSS; onde o CSS dá a altura (object-fit), vale a do CSS. */
   img { height: auto; }
   a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
-  :focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
   ::selection { background: var(--texto); color: var(--fundo); }
   h1, h2, h3, p, ul, ol { margin: 0; }
   ul, ol { padding: 0; list-style: none; }
 
   .pular { position: absolute; left: -999px; top: 0; background: var(--texto); color: var(--fundo); padding: 0.75rem 1rem; z-index: 10; }
   .pular:focus { left: 0; }
+  .pular:focus-visible { outline-color: var(--fundo); outline-offset: -3px; }
 
   /* Escala tipográfica */
   .t-gigante { font-size: clamp(3.25rem, 13.5vw, 13rem); font-weight: 800; line-height: 0.84; letter-spacing: -0.045em; text-transform: uppercase; text-wrap: balance; }
@@ -605,6 +608,9 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
   @keyframes entra-abre { from { clip-path: inset(0 0 100% 0 round 1rem); } }
   @keyframes entra-linha { from { transform: scaleX(0); } }
 
+  /* A chegada do foco por Tab traz o controle à vista mesmo antes da entrada pela rolagem. */
+  .js [data-anima]:is(:focus-visible, :has(:focus-visible)) { clip-path: none; opacity: 1; transform: none; animation: none; }
+
   @media (prefers-reduced-motion: reduce) {
     .js .ecoa { animation: none; --ab: 1; transition: none; }
     .js [data-anima] { clip-path: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -644,7 +650,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
   .topo-marca:hover .tm-eco1, .topo-marca:focus-visible .tm-eco1 { transform: translateY(34%) scale(0.92); }
   .topo-marca:hover .tm-eco2, .topo-marca:focus-visible .tm-eco2 { transform: translateY(58%) scale(0.82); }
   @media (prefers-reduced-motion: reduce) { .tm-eco { transition: none; } }
-  .topo .topo-nav { flex: 1; display: flex; justify-content: space-between; gap: 1.25rem; max-width: 62rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .topo .topo-nav { flex: 1; display: flex; justify-content: space-between; gap: 1.25rem; max-width: calc(62rem + 6px); margin: -6px -6px -6px auto; padding-block: 6px; padding-right: 6px; overflow-x: auto; scrollbar-width: none; }
   .topo nav a { text-decoration: none; font-size: clamp(0.875rem, 1.05vw, 1rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; padding: 0.35rem 0; border-bottom: 1.5px solid transparent; }
   /* Marcador do menu: a barra inclinada das letras do logo.
      O espaço dela já fica reservado em cada item, então nada se desloca quando ela aparece. */

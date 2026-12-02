@@ -1,7 +1,7 @@
 # Testes de navegador do site: movimento reduzido (scripts/confere-calmo.mjs), parede de palavras
 # da Home (scripts/confere-parede.mjs), barras presas no topo, na rolagem e no toque
 # (scripts/confere-barra.mjs), pilha do Trio no Sobre (scripts/confere-pilha.mjs) e contraste do
-# texto como ele aparece na página (scripts/confere-contraste.mjs). Antes deles,
+# texto e do foco como aparecem na página (scripts/confere-contraste.mjs e confere-foco.mjs). Antes deles,
 # a guarda do histórico pelo git (scripts/confere-arquivo.mjs) e o build.
 #
 # Quando roda (GitHub Actions enxuto, do Gui, 20 nov 2026): só por disparo manual ("Run workflow"
@@ -72,3 +72,5 @@ jobs:
         run: npm run confere:pilha
       - name: Contraste do texto na página, com cada tema que ela sorteia
         run: npm run confere:contraste
+      - name: Contraste do foco ao navegar por Tab
+        run: npm run confere:foco
