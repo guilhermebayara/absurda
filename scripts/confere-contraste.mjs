@@ -19,11 +19,8 @@
 //
 // Uso (depois de npm run build):  npm run confere:contraste
 // Precisa do navegador do Playwright. Na primeira vez:  npx playwright install chromium
-import { createServer } from 'node:http';
-import { existsSync, readdirSync, statSync, createReadStream } from 'node:fs';
-import { extname, join, normalize, sep } from 'node:path';
+import { abrirSiteMontado } from './site-montado.mjs';
 
-const DIST = 'dist';
 const LEITURA = 4.5;
 const GRANDE = 3;
 const VISIVEL = 3;
@@ -45,41 +42,7 @@ const TELAS = [
 ];
 const JUNTAS = 4;
 
-if (!existsSync(join(DIST, 'index.html'))) { console.log('Não achei o site gerado em dist/. Rode npm run build antes.'); process.exit(1); }
-
-const paginas = [];
-const anda = (pasta, rota) => {
-  for (const nome of readdirSync(pasta)) {
-    const caminho = join(pasta, nome);
-    if (statSync(caminho).isDirectory()) anda(caminho, rota + '/' + nome);
-    else if (nome.endsWith('.html')) {
-      const semExt = nome.slice(0, -5);
-      if (rota === '' && semExt === '404') paginas.push('/nao-existe');
-      else if (rota === '' && semExt === 'index') paginas.push('/');
-      else paginas.push(rota + '/' + semExt);
-    }
-  }
-};
-anda(DIST, '');
-paginas.sort();
-
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
-const raizDist = normalize(join(process.cwd(), DIST));
-const servidor = createServer((pedido, resposta) => {
-  let rota = '/';
-  try { rota = decodeURIComponent(new URL(pedido.url, 'http://x').pathname); } catch { /* fica a raiz */ }
-  const alvo = normalize(join(raizDist, rota));
-  let arquivo = null;
-  if (alvo === raizDist || alvo.startsWith(raizDist + sep)) {
-    for (const c of [alvo + '.html', alvo, join(alvo, 'index.html')]) if (existsSync(c) && statSync(c).isFile()) { arquivo = c; break; }
-  }
-  const achou = arquivo !== null;
-  if (!achou) arquivo = join(raizDist, '404.html');
-  resposta.writeHead(achou ? 200 : 404, { 'content-type': TIPOS[extname(arquivo).toLowerCase()] ?? 'application/octet-stream' });
-  createReadStream(arquivo).pipe(resposta);
-});
-await new Promise((ok) => servidor.listen(0, ok));
-const porta = servidor.address().port;
+const { paginas, servidor, origem } = await abrirSiteMontado();
 
 let chromium;
 try { ({ chromium } = await import('playwright')); } catch { console.log('Falta o Playwright: npm install'); process.exit(1); }
@@ -194,7 +157,7 @@ async function trabalhar() {
     const ctx = await navegador.newContext({ viewport: { width: tela.largura, height: tela.altura }, reducedMotion: 'reduce' });
     const pg = await ctx.newPage();
     try {
-      await pg.goto(`http://localhost:${porta}${p}`, { waitUntil: 'load' });
+      await pg.goto(`${origem}${p}`, { waitUntil: 'load' });
       await pg.waitForTimeout(300);
       for (const m of await pg.evaluate(medir, { enfeite: ENFEITE.join(', '), fora: FORA.join(', ') })) {
         const r = m.razao.toFixed(2).replace('.', ',');
