@@ -1,0 +1,281 @@
+---
+// Página temporária do conceito da família de ícones (ABS-14, GUI-202). Só existe na branch
+// tst-icones-conceito: noindex, fora do sitemap e sem link de outra página. Não vai para a homologação.
+// As peças em contexto são réplicas simplificadas, para não mexer nos componentes do site.
+import Base from '../layouts/Base.astro';
+import Arroba from '../components/marca/Arroba.astro';
+import { TEMAS_DO_SITE } from '../lib/temas';
+import { coresDoTema, dois, paletas, razaoEntre } from '../../scripts/cores-temas.mjs';
+
+const brutos = import.meta.glob<string>('../conceito-icones/*/*.svg', { query: '?raw', import: 'default', eager: true });
+const icone = (familia: string, nome: string, px?: number) => {
+  const svg = brutos[`../conceito-icones/${familia}/${nome}.svg`];
+  if (!svg) throw new Error(`Falta o ícone ${familia}/${nome}.`);
+  const medida = px ? `width="${px}" height="${px}"` : 'class="ic-fluido"';
+  return svg.replace('width="24" height="24"', `${medida} aria-hidden="true"`);
+};
+
+const AMOSTRA = [
+  ['seta', 'Seta'], ['link-externo', 'Link externo'], ['mais', 'Mais'], ['fechar', 'Fechar'],
+  ['local', 'Local'], ['camera', 'Câmera'], ['data', 'Data'], ['ingresso', 'Ingresso'],
+  ['instagram', 'Instagram'], ['pessoa', 'Pessoa'], ['despesa', 'Despesa'], ['editar', 'Editar'],
+];
+const TAMANHOS = [16, 24, 48];
+
+// Os ícones soltos de hoje, como estão nos componentes.
+const HOJE = {
+  seta: '<svg viewBox="0 0 16 16" class="ic-fluido ic-hoje-linha" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>',
+  externo: '<svg viewBox="0 0 16 16" class="ic-fluido ic-hoje-linha" aria-hidden="true"><path d="M4.5 3.5h8v8M12.5 3.5 3.5 12.5"/></svg>',
+  mais: '<svg viewBox="0 0 16 16" class="ic-fluido ic-hoje-linha ic-hoje-reto" aria-hidden="true"><path d="M2.5 8h11M8 2.5v11"/></svg>',
+  local: '<svg viewBox="0 0 16 20" class="ic-fluido" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-8 8c0 5.6 8 12 8 12s8-6.4 8-12a8 8 0 0 0-8-8Zm0 11.2A3.2 3.2 0 1 1 8 4.8a3.2 3.2 0 0 1 0 6.4Z"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" class="ic-fluido" fill="currentColor" aria-hidden="true"><path d="M9.4 5.5 11 3.5h2l1.6 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h3.4ZM12 9.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 1.7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z"/></svg>',
+};
+const HOJE_LISTA = [['seta', 'Seta'], ['externo', 'Link externo'], ['mais', 'Mais'], ['local', 'Local'], ['camera', 'Câmera']] as const;
+
+// Dois temas do sorteio, um escuro e um claro, com a conta de cores do site.
+const doSite = paletas.find((p) => p.id === 'TEMAS_DO_SITE')!.temas;
+const temas = [doSite[0], doSite[7]].map((tema) => {
+  const cores = coresDoTema(tema) as Record<string, string>;
+  const estilo = Object.entries(cores).map(([nome, cor]) => `--${nome}:${cor}`).join(';') + `;--linha:color-mix(in srgb, ${cores.texto} 28%, transparent)`;
+  const pares = [
+    { uso: 'Ícone na página e no botão', cor: 'texto', sobre: 'fundo' },
+    { uso: 'Ícone no cartão de evento', cor: 'fundo', sobre: 'texto' },
+    { uso: 'Ícone na pulseira', cor: 'sobre-vivo', sobre: 'vivo' },
+    { uso: 'Câmera do crédito de foto', cor: 'enfeite', sobre: 'texto' },
+  ].map((par) => ({ ...par, razao: razaoEntre(cores[par.cor], cores[par.sobre]) }));
+  return { nome: tema.nome, claro: tema === doSite[7], estilo, pares };
+});
+if (temas.some((t) => t.pares.some((p) => p.razao < 3))) throw new Error('Um par de ícone ficou abaixo de 3:1 nos temas da prévia.');
+
+const PROPOSTAS = [
+  {
+    id: 'traco', letra: 'A', nome: 'Traço',
+    resumo: 'O ícone é desenhado com a mesma linha que desenha o anel do @.',
+    daLogo: [
+      'A espessura: o anel do @ tem 1/12 do diâmetro (12,71 em 152,47). Na grade de 24, dá a linha de 2.',
+      'A inclinação única de 2 para 1 (63,4°), a das pernas do A. Toda diagonal segue essa medida: a ponta da seta, o X, a ponta do alfinete, o lápis.',
+      'O pé cortado na horizontal: a diagonal termina reta no chão, como as pernas do A, e não perpendicular ao traço.',
+      'Quina viva e arco de círculo: as letras juntam em vértice, sem canto arredondado, e toda curva é um pedaço de círculo.',
+      'O A sem travessa (o delta): é o corpo da pessoa, a ponta da seta e a marca dentro do alfinete.',
+    ],
+    grade: [
+      'Base de 24 x 24, área viva de 20 x 20 (respiro de 2).',
+      'Linha de 2, terminal reto, junta em quina.',
+      'Ponto e marca pequena entram cheios (o dia na data, o delta do alfinete).',
+      'Ótico: círculo encosta na área viva; ponta em quina pode passar até 0,25.',
+      'Canto arredondado só no Instagram, para a marca dele continuar reconhecível.',
+    ],
+  },
+  {
+    id: 'cheio', letra: 'B', nome: 'Cheio',
+    resumo: 'O ícone é uma peça sólida, quebrada em pedaços como as letras da logo.',
+    daLogo: [
+      'A letra em pedaços: na logo, B, S, U, R, D e A são peças separadas por um vão. Aqui a seta solta a ponta, o mais solta os braços, o X, o ingresso e o lápis ganham um corte.',
+      'O corte na inclinação de 2 para 1 (63,4°), a mesma das pernas do A e dos cortes das letras.',
+      'O delta cheio: o A sem travessa vira massa. É o corpo da pessoa, a ponta da seta e o vazado do alfinete.',
+      'Quina viva e arco de círculo, como no traço.',
+      'A massa: o anel e as hastes da logo são pesados para o tamanho; a peça cheia guarda esse peso em tamanho pequeno.',
+    ],
+    grade: [
+      'Base de 24 x 24, área viva de 20 x 20; peça retangular pode ir a 21.',
+      'Barra de 4. Detalhe vazado de 2 (linhas da nota, lente).',
+      'Vão entre peças de 1,6 a 1,8, sempre reto ou em 2 para 1.',
+      'Ótico: o vão nunca fica abaixo de 1 px em 16 px; o círculo encosta na área viva.',
+      'Canto arredondado só no Instagram.',
+    ],
+  },
+];
+
+const anel = '<svg class="ic-arco" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/></svg>';
+const colunas = [
+  { id: 'hoje', nome: 'Hoje', seta: HOJE.seta, externo: HOJE.externo, local: HOJE.local, camera: HOJE.camera },
+  ...PROPOSTAS.map((p) => ({ id: p.id, nome: `${p.letra} · ${p.nome}`, seta: icone(p.id, 'seta'), externo: icone(p.id, 'link-externo'), local: icone(p.id, 'local'), camera: icone(p.id, 'camera') })),
+];
+---
+<Base titulo="Ícones, conceito" descricao="Conceito da família de ícones da @bsurda, em duas propostas." tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
+  <header class="abre abre-cima">
+    <h1 class="t-gigante ecoa ecoa-cima" data-eco="Ícones">Ícones</h1>
+    <p class="t-apoio">Conceito da família de ícones da @bsurda em duas propostas, com a mesma origem: o jeito como a logo é construída. A é em traço, B é cheia. Página temporária, só desta prévia.</p>
+  </header>
+
+  <section class="secao" id="origem">
+    <h2 class="titulo-secao">01 De onde vem</h2>
+    <div class="ic-origem">
+      <Arroba class="ic-arroba" titulo="O @ da @bsurda" />
+      <div>
+        <p class="t-apoio">As duas propostas leem a mesma coisa na logo. Nenhuma usa um pedaço dela: usam as regras.</p>
+        <ul class="ic-lista">
+          <li><strong>Uma inclinação só.</strong> As pernas do A, a perna do R e os cortes das letras sobem 2 para cada 1 de lado (63,4°).</li>
+          <li><strong>Reta, quina e círculo.</strong> Haste reta, vértice vivo e curva que é sempre arco de círculo. Nada de canto arredondado.</li>
+          <li><strong>Terminal reto.</strong> A diagonal acaba cortada na horizontal, no chão da letra.</li>
+          <li><strong>O A sem travessa.</strong> Um delta aberto embaixo, que vira ponta, corpo e marca.</li>
+          <li><strong>Forma em pedaços.</strong> O anel não fecha e as letras são peças com vão entre elas.</li>
+        </ul>
+        <p class="ic-nota">A barra inclinada entra uma vez, no ingresso: é o picote do canhoto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="propostas">
+    <h2 class="titulo-secao">02 As duas propostas</h2>
+    <div class="ic-propostas">
+      {PROPOSTAS.map((p) => (
+        <article class="ic-proposta" id={p.id}>
+          <header>
+            <p class="etiqueta">Proposta {p.letra}</p>
+            <h3 class="ic-nome">{p.nome}</h3>
+            <p class="t-apoio">{p.resumo}</p>
+          </header>
+          <h4 class="ic-sub">O que tirou da logo</h4>
+          <ul class="ic-lista">{p.daLogo.map((linha) => <li>{linha}</li>)}</ul>
+          <h4 class="ic-sub">Grade</h4>
+          <ul class="ic-lista">{p.grade.map((linha) => <li>{linha}</li>)}</ul>
+          {temas.map((tema) => (
+            <div class="ic-palco" style={tema.estilo}>
+              <p class="ic-tema">Tema {tema.claro ? 'claro' : 'escuro'}: {tema.nome}</p>
+              <ul class="ic-grade">
+                {AMOSTRA.map(([arquivo, nome]) => (
+                  <li>
+                    <span class="ic-tamanhos">{TAMANHOS.map((px) => <Fragment set:html={icone(p.id, arquivo, px)} />)}</span>
+                    <span class="ic-rotulo">{nome}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="ic-legenda">Cada ícone em 16, 24 e 48 px.</p>
+            </div>
+          ))}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="secao" id="contexto">
+    <h2 class="titulo-secao">03 Em contexto</h2>
+    <p class="t-apoio">Réplicas simplificadas de quatro peças do site, com o ícone de hoje e o de cada proposta. As peças de verdade não mudaram.</p>
+    {temas.map((tema) => (
+      <div class="ic-palco ic-contexto" style={tema.estilo}>
+        <p class="ic-tema">Tema {tema.claro ? 'claro' : 'escuro'}: {tema.nome}</p>
+        <div class="ic-colunas">
+          {colunas.map((c) => (
+            <div class="ic-coluna">
+              <p class="etiqueta">{c.nome}</p>
+              <div class="ic-peca">
+                <span class="ic-cta">Ingressos<span class="ic-anel">{<Fragment set:html={anel} />}<span class="ic-miolo"><Fragment set:html={c.seta} /></span></span></span>
+              </div>
+              <div class="ic-peca">
+                <div class="ic-cartao">
+                  <p class="ic-cartao-data">Sáb 12 dez · 23h</p>
+                  <p class="ic-cartao-nome">Nome da festa</p>
+                  <p class="ic-cartao-local"><span class:list={['ic-pino', { 'ic-pino-hoje': c.id === 'hoje' }]}><Fragment set:html={c.local} /></span><span>Casa de exemplo, Belo Horizonte</span></p>
+                </div>
+              </div>
+              <div class="ic-peca">
+                <div class="ic-pulseira"><span class="ic-pulseira-cola"></span><strong>Fulana</strong><span class="ic-pulseira-area">Luz</span><span class="ic-anel ic-anel-pulseira">{<Fragment set:html={anel} />}<span class="ic-miolo"><Fragment set:html={c.externo} /></span></span></div>
+              </div>
+              <div class="ic-peca">
+                <div class="ic-foto"><span class="ic-credito"><span class="ic-credito-simbolo"><Fragment set:html={c.camera} /></span><span class="ic-credito-texto">foto Fulana</span></span></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+    <h3 class="ic-sub">Os ícones de hoje, soltos</h3>
+    <div class="ic-palco" style={temas[0].estilo}>
+      <ul class="ic-grade ic-grade-hoje">
+        {HOJE_LISTA.map(([chave, nome]) => (
+          <li>
+            <span class="ic-tamanhos">{TAMANHOS.map((px) => <span class="ic-caixa" style={`width:${px}px;height:${px}px`}><Fragment set:html={HOJE[chave]} /></span>)}</span>
+            <span class="ic-rotulo">{nome}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="ic-legenda">Seta, link externo e mais são linha de ponta redonda numa grade de 16; local e câmera são cheios, cada um na sua grade. Fechar, data, ingresso, Instagram, pessoa, despesa e editar ainda não existem no site.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="contraste">
+    <h2 class="titulo-secao">04 Contraste</h2>
+    <p class="t-apoio">Ícone que carrega sentido sozinho precisa de 3:1. Os pares abaixo são os que as peças desta página usam, medidos com a conta de cores do site.</p>
+    <div class="ic-tabela-caixa" tabindex="0" role="region" aria-label="Tabela de contraste dos ícones">
+      <table class="ic-tabela">
+        <thead><tr><th scope="col">Uso</th><th scope="col">Par</th>{temas.map((t) => <th scope="col">{t.nome}</th>)}</tr></thead>
+        <tbody>
+          {temas[0].pares.map((par, i) => (
+            <tr>
+              <th scope="row">{par.uso}</th>
+              <td><code>--{par.cor}</code> sobre <code>--{par.sobre}</code></td>
+              {temas.map((t) => <td>{dois(t.pares[i].razao)}:1 · passa</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .ic-fluido { display: block; width: 100%; height: 100%; }
+  .ic-hoje-linha { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .ic-hoje-reto { stroke-linecap: butt; }
+
+  .ic-origem { display: grid; grid-template-columns: minmax(10rem, 22rem) minmax(0, 1fr); gap: var(--e-4); align-items: start; }
+  .ic-arroba { width: 100%; height: auto; }
+  .ic-lista { display: grid; gap: 0.6rem; margin-top: var(--e-2); max-width: 44em; font-size: 1.0625rem; line-height: 1.45; }
+  .ic-lista li { padding-left: 1.1em; position: relative; }
+  .ic-lista li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.35em; height: 0.75em; background: currentColor; transform: skewX(-26.57deg); }
+  .ic-nota { margin-top: var(--e-3); max-width: 44em; color: var(--suave); }
+  .ic-sub { margin-top: var(--e-3); font-size: var(--t-3); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
+
+  .ic-propostas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); align-items: start; }
+  .ic-nome { font-size: var(--t-5); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; margin-bottom: var(--e-2); }
+
+  .ic-palco { margin-top: var(--e-3); padding: clamp(1rem, 2vw, 1.75rem); border-radius: var(--raio-cartao, 1rem); background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); }
+  .ic-tema { font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: var(--e-2); }
+  .ic-legenda { margin-top: var(--e-2); font-size: 0.875rem; line-height: 1.4; color: var(--suave); max-width: 52em; }
+  .ic-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.25rem 0.75rem; }
+  .ic-grade li { display: grid; gap: 0.5rem; }
+  .ic-tamanhos { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; }
+  .ic-tamanhos svg { flex: none; }
+  .ic-caixa { flex: none; display: block; }
+  .ic-rotulo { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .ic-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-3); }
+  .ic-coluna { display: grid; gap: var(--e-3); align-content: start; }
+  .ic-peca { min-width: 0; }
+
+  .ic-cta { display: inline-flex; align-items: center; gap: 1.25em; padding-bottom: 0.6em; border-bottom: 2px solid currentColor; font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; }
+  .ic-anel { position: relative; flex: none; width: 1.9em; height: 1.9em; }
+  .ic-arco { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(158.5deg); }
+  .ic-arco circle { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-dasharray: 75.8 31; }
+  .ic-miolo { position: absolute; inset: 0; margin: auto; width: 52%; height: 52%; }
+  .ic-coluna:first-child .ic-miolo { width: 38%; height: 38%; }
+
+  .ic-cartao { padding: 1.1rem 1.1rem 1.25rem; border-radius: 0.75rem; background: var(--texto); color: var(--fundo); }
+  .ic-cartao-data { font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
+  .ic-cartao-nome { margin-top: 0.5rem; font-size: clamp(1.5rem, 2.4vw, 2.25rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+  .ic-cartao-local { display: flex; align-items: flex-start; gap: 0.4em; margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; }
+  .ic-pino { flex: none; width: 1.15em; height: 1.15em; margin-top: 0.02em; }
+  .ic-pino-hoje { width: 0.72em; height: 0.9em; margin-top: 0.14em; }
+
+  .ic-pulseira { display: flex; align-items: center; height: 3.25rem; border-radius: 3px; background: var(--vivo); color: var(--sobre-vivo); overflow: hidden; white-space: nowrap; }
+  .ic-pulseira-cola { flex: none; align-self: stretch; width: 2rem; background: var(--texto); }
+  .ic-pulseira strong { padding: 0 0.6rem; font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; }
+  .ic-pulseira-area { flex: 1; min-width: 0; overflow: hidden; font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+  .ic-anel-pulseira { width: 2rem; height: 2rem; margin: 0 0.5rem; }
+
+  .ic-foto { position: relative; aspect-ratio: 16 / 9; border-radius: 0.5rem; background: var(--vivo); }
+  .ic-credito { position: absolute; left: 0.6rem; bottom: 0.6rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem 0.3rem 0.4rem; border-radius: 99px; background: var(--texto); }
+  .ic-credito-simbolo { flex: none; width: 1.1rem; height: 1.1rem; color: var(--enfeite); }
+  .ic-credito-texto { font-size: 0.75rem; font-weight: 700; color: var(--fundo); }
+
+  .ic-tabela-caixa { margin-top: var(--e-3); overflow-x: auto; }
+  .ic-tabela { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 0.9375rem; }
+  .ic-tabela th, .ic-tabela td { padding: 0.7rem 0.75rem 0.7rem 0; text-align: left; border-bottom: 1px solid var(--linha); }
+  .ic-tabela thead th { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  @media (max-width: 900px) {
+    .ic-propostas, .ic-colunas, .ic-origem { grid-template-columns: minmax(0, 1fr); }
+    .ic-arroba { max-width: 12rem; }
+  }
+</style>
