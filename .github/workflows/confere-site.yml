@@ -27,8 +27,8 @@ concurrency:
 jobs:
   conferir:
     runs-on: ubuntu-latest
-    # Uma rodada normal leva uns 6 minutos. Travada, para aqui e não come a cota.
-    timeout-minutes: 15
+    # Uma rodada com cache leva uns 6 a 7 minutos; sem cache passa de 15. Travada, para aqui e não come a cota.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,13 +47,16 @@ jobs:
       - name: Gera o site (com as conferências rápidas)
         run: npm run build
       # Os navegadores ficam guardados entre as rodadas, com a versão do Playwright na chave:
-      # muda a versão, baixa de novo. As bibliotecas do sistema não cabem no cache, então o
-      # install continua rodando; com o navegador já lá, ele só confere e segue.
+      # muda a versão, baixa de novo. A restauração e a gravação ficam em passos separados para o
+      # cache ser guardado logo depois da instalação, antes dos testes (assim uma falha ou
+      # cancelamento nos testes não perde o cache). As bibliotecas do sistema não cabem no cache,
+      # então o install continua rodando; com o navegador já lá, ele só confere e segue.
       - name: Versão do Playwright
         id: playwright
         run: echo "versao=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Navegadores guardados
-        uses: actions/cache@v4
+        id: cache-navegadores
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.versao }}
@@ -62,6 +65,12 @@ jobs:
       # O WebKit é da mesma geração do Safari do iPhone e é quem mostra o pulo da barra no toque.
       - name: Navegador para a conferência das barras presas
         run: npx playwright install --with-deps webkit
+      - name: Guarda os navegadores no cache
+        if: steps.cache-navegadores.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.versao }}
       - name: Movimento reduzido
         run: npm run confere:calmo
       - name: Parede de palavras da Home (nenhuma fileira abre buraco)
