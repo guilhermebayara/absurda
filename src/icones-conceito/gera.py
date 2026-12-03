@@ -377,3 +377,151 @@ def luz_pessoa(cheio=False):
 for nome, f in [('link-externo', luz_link), ('seta', luz_seta), ('local', luz_local), ('pessoa', luz_pessoa)]:
     grava('luz-negra', nome + '-traco', f())
     grava('luz-negra', nome + '-cheio', f(True))
+
+# ---------- ABS-17: ajustes da luz negra (seta com corte e anel recriado) ----------
+# Exemplo do Gui em notas/briefs/icones-exemplo-seta.png (grade de 1 = 10,74 px; medido pela seta de
+# referência, que é a seta da luz negra). Regra: o braço de baixo da cabeça fica inteiro e passa da
+# ponta; uma faixa de vão, paralela a ele, corta o braço de cima e o fim da haste. O corte sobe para a
+# direita (/), como a barra do @ e a haste do link.
+from shapely import affinity
+
+def faixa_45(c0, c1):
+    """Faixa entre as retas x + y = c0 e x + y = c1 (paralelas ao braço que sobe para a direita)."""
+    return Polygon([(c0 + 60, -60), (c1 + 60, -60), (c1 - 60, 60), (c0 - 60, 60)])
+
+def lado_xy(c, abaixo=True):
+    """Semiplano x + y >= c (abaixo=True, o lado do braço inteiro) ou x + y <= c."""
+    return Polygon([(c + 80, -80), (c - 80, 80), (200, 200)]) if abaixo else Polygon([(c + 80, -80), (c - 80, 80), (-200, -200)])
+
+def fecha(geom, r):
+    """Fecha vãos menores que 2r (dilata e encolhe)."""
+    return geom.buffer(r, quad_segs=Q, join_style='round').buffer(-r, quad_segs=Q, join_style='round')
+
+def seta_cortada(w, vao, ponta=(19, 12), braco=7, inicio=4, fecha_v=True):
+    """Seta para a direita com o corte do Gui. w = traço; vao = largura da faixa; o braço de baixo
+    (x + y constante) fica inteiro. Devolve a geometria e as medidas para o relatório."""
+    px, py = ponta
+    cima, baixo = (px - braco, py - braco), (px - braco, py + braco)
+    cabeca = tubo([cima, ponta, baixo], w, ponta='redondo', canto='redondo')
+    haste = tubo([(inicio, py), ponta], w, ponta='redondo')
+    seta = U([cabeca, haste])
+    borda = px + py - w / 2 * math.sqrt(2)                      # borda de cima do braço inteiro
+    corte = borda - vao * math.sqrt(2)
+    inteiro = seta.intersection(lado_xy(borda, True))
+    resto = seta.intersection(lado_xy(corte, False))
+    if fecha_v:
+        # O V entre a haste e o braço de cima afina até 0,7 no corte (no exemplo também). Abaixo de 2
+        # o vão some em 16 px, então o fundo do V fecha com raio 1 e as duas viram uma peça só.
+        resto = fecha(resto, 1).intersection(lado_xy(corte, False))
+    return U([inteiro, resto])
+
+def gira(geom, quarto):
+    """Gira em torno do centro (12,12), em quartos de volta no sentido do relógio."""
+    return affinity.rotate(geom, 90 * quarto, origin=(12, 12)) if quarto else geom
+
+def espelha_barra(geom):
+    """Espelha na diagonal / que passa pelo centro: (x, y) -> (24 - y, 24 - x)."""
+    return affinity.affine_transform(geom, [0, -1, -1, 0, 24, 24])
+
+AJ = 'luz-negra-ajustes'
+W4C = 4.5   # traço do cheio da seta: o exemplo do Gui mede 4,2 a 4,5
+
+# Calibragem: o conceito de cima do exemplo, com as medidas do PNG na grade.
+# Traço: esqueleto da seta da luz negra, corte em x + y = 26 (vão de 2,3), V aberto como no exemplo.
+grava('calibragem', 'seta-traco', seta_cortada(W4, (29.23 - 26) / math.sqrt(2), fecha_v=False))
+# Cheio: no exemplo, ponta em (20, 11), braços até (13, 4) e (13, 18), haste de 5 a 20, traço 4,4 e
+# vão de 2,3, com a haste e o braço de cima numa peça só.
+def calib_cheio():
+    w = 4.5
+    cab = tubo([(13, 4), (20, 11), (13, 18)], w, ponta='redondo', canto='redondo')
+    seta = U([cab, tubo([(5, 11), (20, 11)], w, ponta='redondo')])
+    borda = 31 - w / 2 * math.sqrt(2); corte = borda - 2.3 * math.sqrt(2)
+    return U([seta.intersection(lado_xy(borda)), seta.intersection(lado_xy(corte, False))]).intersection(box(0, 0, 24, 24))
+grava('calibragem', 'seta-cheio', calib_cheio())
+
+# A seta nova: vão de 2,5 (igual ao traço; o exemplo mede 2,3, e vão na diagonal lê mais fino).
+VAO = 2.5
+direita_t = seta_cortada(W4, VAO)
+direita_c = seta_cortada(W4C, VAO, inicio=4.25)
+# Cima, baixo e esquerda: o corte continua subindo para a direita (/). Em cada uma, o braço inteiro é o
+# que está nessa direção: cima = o braço da esquerda; esquerda = o de cima; baixo = o da direita.
+# Cima é a direita espelhada na diagonal /; esquerda é a direita girada meia volta; baixo, a cima girada.
+setas = {
+    'seta-direita': (direita_t, direita_c),
+    'seta-cima': (espelha_barra(direita_t), espelha_barra(direita_c)),
+    'seta-esquerda': (gira(direita_t, 2), gira(direita_c, 2)),
+    'seta-baixo': (gira(espelha_barra(direita_t), 2), gira(espelha_barra(direita_c), 2)),
+}
+
+def seta_diagonal(w, vao, inicio=5.5):
+    """Seta para cima e para a direita. Nenhum braço sobe para a direita (são um deitado e um em pé):
+    é a seta da direita girada 45° para trás, e o braço inteiro passa a ser o em pé. O vão fica em pé,
+    paralelo a ele, e corta o braço deitado e a haste."""
+    px, py = 18.5, 5.5
+    cabeca = tubo([(10.5, py), (px, py), (px, 13.5)], w, ponta='redondo', canto='redondo')
+    haste = tubo([(inicio, 24 - inicio), (px, py)], w, ponta='redondo')
+    seta = U([cabeca, haste])
+    borda = px - w / 2
+    corte = borda - vao
+    inteiro = seta.intersection(box(borda, -10, 40, 40))
+    resto = fecha(seta.intersection(box(-10, -10, corte, 40)), 1).intersection(box(-10, -10, corte, 40))
+    return U([inteiro, resto])
+setas['seta-diagonal-girada'] = (seta_diagonal(W4, VAO), seta_diagonal(W4C, VAO, inicio=5.75))  # alternativa descartada: lê como 7 e barra
+
+for nome, (t, c) in setas.items():
+    grava(AJ, nome + '-traco', t)
+    grava(AJ, nome + '-cheio', c)
+
+def seta_diagonal_b(w, vao, inicio=5.5):
+    """Alternativa da diagonal: o corte continua a subir para a direita (/). A haste fica inteira e
+    passa da ponta, e o vão, paralelo a ela, corta o braço em pé."""
+    px, py = 18.5, 5.5
+    seta = U([tubo([(10.5, py), (px, py), (px, 13.5)], w, ponta='redondo', canto='redondo'), tubo([(inicio, 24 - inicio), (px, py)], w, ponta='redondo')])
+    borda = 24 + w / 2 * math.sqrt(2)
+    corte = borda + vao * math.sqrt(2)
+    return U([seta.intersection(lado_xy(borda, False)), seta.intersection(lado_xy(corte, True))])
+grava(AJ, 'seta-diagonal-traco', seta_diagonal_b(W4, VAO))
+grava(AJ, 'seta-diagonal-cheio', seta_diagonal_b(W4C, VAO, inicio=5.75))
+
+# ---------- ABS-17: anel do botão, recriado ----------
+# Tela de 40 (como o anel atual), anel e seta com o mesmo traço de 2,5 e a seta nova no tamanho dela
+# (a seta da tela de 24, deslocada em 8). O anel do @ se abre onde entra o A: o terminal da esquerda é
+# cortado na horizontal, na linha de base do A, e o outro encontra a perna do A, que sobe para a
+# direita. Aqui a seta faz o papel do A: uma ponta do anel é cortada na linha da haste (horizontal) e a
+# outra na linha do braço inteiro (/). As faces do corte são retas, como as pontas cortadas da seta.
+def grava40(ideia, nome, geom):
+    os.makedirs(os.path.join(SAI, ideia), exist_ok=True)
+    assert geom.difference(box(0, 0, 40, 40)).area < 1e-6, f'{ideia}/{nome} sai da tela de 40'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{d_de(geom)}"/></svg>\n'
+    open(os.path.join(SAI, ideia, nome + '.svg'), 'w').write(svg)
+
+RA = 17.75   # raio do eixo do anel: borda de fora em 19, de dentro em 16,5
+
+def anel_aberto(fica):
+    """Anel de traço W4 em (20, 20), menos o que estiver fora de 'fica' (o lado de fora da abertura)."""
+    anel = Point(20, 20).buffer(RA + W4 / 2, quad_segs=Q * 2).difference(Point(20, 20).buffer(RA - W4 / 2, quad_segs=Q * 2))
+    return anel.difference(fica)
+
+def abertura(face_h, face_d, lado_h='baixo'):
+    """Região tirada do anel: abaixo da face horizontal y = face_h (ou acima) e à esquerda da face
+    diagonal x + y = face_d, só do lado esquerdo do centro."""
+    h = box(-10, face_h, 20, 50) if lado_h == 'baixo' else box(-10, -10, 20, face_h)
+    return h.intersection(lado_xy(face_d, False))
+
+def anel_seta():
+    seta = affinity.translate(direita_t, 8, 8)
+    # haste em y = 20 (borda de baixo em 21,25); braço inteiro em x + y = 47 (borda de fora em 48,77)
+    return U([anel_aberto(abertura(20 + W4 / 2, 47 + W4 / 2 * math.sqrt(2))), seta])
+
+def anel_externo():
+    seta = affinity.translate(seta_diagonal_b(W4, VAO), 8, 8)
+    # Mesma abertura do anel da seta: a face horizontal fica na linha de baixo do braço deitado e a
+    # diagonal na linha de baixo da haste (as duas linhas da seta que saem para a esquerda e para baixo).
+    return U([anel_aberto(abertura(13.5 + W4 / 2, 40 + W4 / 2 * math.sqrt(2))), seta])
+
+grava40(AJ, 'anel-seta', anel_seta())
+grava40(AJ, 'anel-externo', anel_externo())
+
+# Só o aro, para o botão de amostra da prévia, que anima o aro e a seta separados (como o Botao.astro).
+grava40(AJ, 'aro-seta', anel_aberto(abertura(20 + W4 / 2, 47 + W4 / 2 * math.sqrt(2))))
+grava40(AJ, 'aro-externo', anel_aberto(abertura(13.5 + W4 / 2, 40 + W4 / 2 * math.sqrt(2))))

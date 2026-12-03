@@ -5,6 +5,8 @@
 import Base from '../layouts/Base.astro';
 import { TEMAS_DO_SITE } from '../lib/temas';
 import { temas, coresDoTema, razaoEntre, dois } from '../../scripts/cores-temas.mjs';
+import Botao from '../components/Botao.astro';
+import BotaoAnelNovo from '../icones-conceito/BotaoAnelNovo.astro';
 
 const brutos = import.meta.glob('../icones-conceito/svg/**/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const svg = (ideia: string, nome: string) => {
@@ -95,13 +97,139 @@ const LEITURA: Record<string, Record<string, string>> = {
   'luz-negra': { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim)' },
 };
 
+// ABS-17: ajustes da luz negra (a seta com o corte do Gui e o anel recriado).
+const AJ = 'luz-negra-ajustes';
+const SETAS = [
+  { id: 'seta-direita', nome: 'Direita', corte: 'O braço de baixo fica inteiro e passa da ponta. O vão, paralelo a ele, corta o braço de cima e o fim da haste. É o exemplo do Gui.' },
+  { id: 'seta-cima', nome: 'Cima', corte: 'O braço inteiro é o da esquerda, o que sobe para a direita. O vão corta o braço da direita e o fim da haste. É a seta da direita espelhada na diagonal /.' },
+  { id: 'seta-esquerda', nome: 'Esquerda', corte: 'O braço inteiro é o de cima, que sobe para a direita. O vão corta o braço de baixo e o fim da haste. É a seta da direita girada meia volta.' },
+  { id: 'seta-baixo', nome: 'Baixo', corte: 'O braço inteiro é o da direita, que sobe para a direita. O vão corta o braço da esquerda e o fim da haste. É a seta de cima girada meia volta.' },
+  { id: 'seta-diagonal', nome: 'Diagonal', corte: 'Nenhum braço sobe para a direita: quem sobe é a haste. Ela fica inteira e passa da ponta, e o vão, paralelo a ela, corta o braço em pé.' },
+];
+const grade40 = `<svg class="guia" viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 41 }, (_, i) => `<path d="M${i} 0V40M0 ${i}H40" stroke-opacity="${[1, 20, 39].includes(i) ? 0.45 : 0.12}"/>`).join('')}<circle cx="20" cy="20" r="19"/><rect x="8" y="8" width="24" height="24"/></svg>`;
+const anelAtual = `<svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-width="3.4" stroke-dasharray="75.8 31" transform="rotate(158.5 20 20)"/><g transform="translate(12.4 12.4) scale(0.95)"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+const anelAtualExterno = anelAtual.replace('M2.5 8h11M9 3.5 13.5 8 9 12.5', 'M4.5 3.5h8v8M12.5 3.5 3.5 12.5');
+const svg40 = (nome: string) => svg(AJ, nome);
+
 const grade = `<svg class="guia" viewBox="0 0 24 24" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<path d="M${i} 0V24M0 ${i}H24" stroke-opacity="${[2, 12, 22].includes(i) ? 0.45 : 0.14}"/>`).join('')}<circle cx="12" cy="12" r="10"/><rect x="3" y="3" width="18" height="18"/><rect x="2" y="4" width="20" height="16"/><rect x="4" y="2" width="16" height="20"/></svg>`;
 ---
 <Base titulo="Ícones, quatro ideias" descricao="Conceito da família de ícones da @bsurda: neon, fita, carimbo e carimbo de luz negra." tema={CLARO} temas={[CLARO]} semIndice>
   <header class="abre abre-cima">
     <h1 class="t-gigante">Ícones</h1>
-    <p class="t-apoio">Três ideias da festa para a família de ícones e um meio-termo entre o neon e o carimbo, quatro ícones em cada, traço e cheio. É conceito: a gente escolhe a ideia antes de desenhar o resto.</p>
+    <p class="t-apoio">A família segue a luz negra. No topo, os ajustes da ABS-17: a seta com o corte do Gui e o anel do botão recriado. Abaixo, as quatro ideias da ABS-16, como estavam.</p>
   </header>
+
+  <section class="secao" id="ajustes">
+    <h2 class="titulo-secao">Ajustes da luz negra</h2>
+    <p class="t-apoio">A seta ganha o corte do exemplo do Gui e o anel do botão é refeito com o traço e a ponta da luz negra. Ainda é conceito: nada disto está no site.</p>
+
+    <h3 class="sub">O exemplo do Gui, recalibrado</h3>
+    <p class="nota">Da esquerda para a direita: a seta da luz negra (a referência do exemplo) e o conceito de cima, redesenhado na grade com as medidas do PNG, em traço e em cheio.</p>
+    <div class="calib">
+      <figure class="na-grade"><span class="g" set:html={svg('luz-negra', 'seta-traco') + grade} /><figcaption>Seta da luz negra, antes</figcaption></figure>
+      <figure class="na-grade"><span class="g" set:html={svg('calibragem', 'seta-traco') + grade} /><figcaption>Exemplo, traço</figcaption></figure>
+      <figure class="na-grade"><span class="g" set:html={svg('calibragem', 'seta-cheio') + grade} /><figcaption>Exemplo, cheio</figcaption></figure>
+    </div>
+    <ul class="regras">
+      <li>Grade do PNG: 1 unidade = 10,74 px, tirada da seta de referência, que tem as medidas da luz negra (traço 2,5, de 2,75 a 20,25 na largura).</li>
+      <li>Traço: mesmo esqueleto da luz negra. O braço de baixo fica inteiro (eixo em x + y = 31). O corte fica em x + y = 26, um vão de 2,3, a 45°. O braço inteiro passa da ponta até a borda de fora do braço de cima: sobe até y = 10,5, 1,5 acima do eixo da haste.</li>
+      <li>Cheio: traço de 4,2 a 4,5 e vão de 2,3. A haste e o braço de cima viram uma peça só. No rascunho, o esqueleto do cheio está deslocado (ponta em 20, 11): na seta final ele volta ao esqueleto do traço.</li>
+      <li>No traço, o V entre a haste e o braço de cima afina até 0,5 no corte, abaixo do vão mínimo de 2.</li>
+    </ul>
+
+    <h3 class="sub">A seta nova, em cinco direções</h3>
+    <div class="pares">
+      {SETAS.map((a) => (
+        <figure class="par">
+          <span class="cel" set:html={svg(AJ, a.id + '-traco')} />
+          <span class="cel" set:html={svg(AJ, a.id + '-cheio')} />
+          <figcaption>{a.nome}</figcaption>
+        </figure>
+      ))}
+      <figure class="par">
+        <span class="cel" set:html={svg('luz-negra', 'link-externo-traco')} />
+        <span class="cel" set:html={svg('luz-negra', 'link-externo-cheio')} />
+        <figcaption>Link externo, sem mudança</figcaption>
+      </figure>
+    </div>
+    <div class="temas">
+      {[CLARO, ESCURO].map((t) => (
+        <div class="painel" style={estilo(t)}>
+          {[24, 16].map((px) => (
+            <div class="fila" style={`--px:${px}px`}>
+              <span class="mede">{px} px</span>
+              {SETAS.map((a) => <span set:html={svg(AJ, a.id + '-traco')} />)}
+              <span set:html={svg('luz-negra', 'link-externo-traco')} />
+              <span class="sep" />
+              {SETAS.map((a) => <span set:html={svg(AJ, a.id + '-cheio')} />)}
+              <span set:html={svg('luz-negra', 'link-externo-cheio')} />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <ul class="regras">{SETAS.map((a) => <li><strong>{a.nome}.</strong> {a.corte}</li>)}</ul>
+    <p class="nota">Descartada: a diagonal girada (a seta da direita girada 45°, com o braço em pé inteiro e o vão em pé). Em 24 px ela lia como um 7 e uma barra.</p>
+    <div class="pares um">
+      <figure class="par">
+        <span class="cel" set:html={svg(AJ, 'seta-diagonal-girada-traco')} />
+        <span class="cel" set:html={svg(AJ, 'seta-diagonal-girada-cheio')} />
+        <figcaption>Diagonal girada, descartada</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">Na grade</h3>
+    <div class="grades">
+      {SETAS.flatMap((a) => ['traco', 'cheio'].map((v) => (
+        <figure class="na-grade"><span class="g" set:html={svg(AJ, `${a.id}-${v}`) + grade} /><figcaption>{a.nome}, {v === 'traco' ? 'traço' : 'cheio'}</figcaption></figure>
+      )))}
+    </div>
+
+    <h3 class="sub" id="anel">O anel do botão</h3>
+    <p class="nota">Tela de 40, como o anel atual. O aro e a seta têm o mesmo traço de 2,5, e a seta tem o tamanho dela na tela de 24. O aro se abre como o @: uma ponta é cortada na linha da haste, na horizontal, como o terminal do @ na linha de base do A. A outra é cortada na linha do braço inteiro, que sobe para a direita, como a perna do A. No anel do link externo, a ponta de cima fica na linha do braço deitado e a de baixo na linha da haste.</p>
+    <div class="aneis">
+      <figure class="na-grade"><span class="g" set:html={anelAtual + grade40} /><figcaption>Atual, seta</figcaption></figure>
+      <figure class="na-grade"><span class="g" set:html={svg40('anel-seta') + grade40} /><figcaption>Novo, seta</figcaption></figure>
+      <figure class="na-grade"><span class="g" set:html={anelAtualExterno + grade40} /><figcaption>Atual, link externo</figcaption></figure>
+      <figure class="na-grade"><span class="g" set:html={svg40('anel-externo') + grade40} /><figcaption>Novo, link externo</figcaption></figure>
+    </div>
+    <div class="contexto">
+      {[CLARO, ESCURO].map((t) => (
+        <div class="painel cena" style={estilo(t)}>
+          <p class="etiqueta">Atual</p>
+          <Botao href="#anel">Ver a agenda</Botao>
+          <Botao href="#anel" tipo="linha">Ver a agenda</Botao>
+          <Botao href="#anel" tipo="linha" externo>Ingressos na Shotgun</Botao>
+          <p class="etiqueta">Novo</p>
+          <BotaoAnelNovo href="#anel">Ver a agenda</BotaoAnelNovo>
+          <BotaoAnelNovo href="#anel" tipo="linha">Ver a agenda</BotaoAnelNovo>
+          <BotaoAnelNovo href="#anel" tipo="linha" externo>Ingressos na Shotgun</BotaoAnelNovo>
+        </div>
+      ))}
+    </div>
+    <p class="nota">Botão principal e secundário. Passe o mouse: no novo, o aro dá a mesma volta do atual e a seta atravessa. O aro nunca fecha, parado ou girando. O Botao.astro do site não mudou.</p>
+
+    <h3 class="sub">Borrão</h3>
+    <p class="nota">A luz negra com as peças novas. Em cima o traço, embaixo o cheio.</p>
+    <div class="borrao">
+      <span set:html={svg('luz-negra', 'link-externo-traco')} />
+      {SETAS.map((a) => <span set:html={svg(AJ, a.id + '-traco')} />)}
+      <span set:html={svg('luz-negra', 'local-traco')} />
+      <span set:html={svg('luz-negra', 'pessoa-traco')} />
+    </div>
+    <div class="borrao">
+      <span set:html={svg('luz-negra', 'link-externo-cheio')} />
+      {SETAS.map((a) => <span set:html={svg(AJ, a.id + '-cheio')} />)}
+      <span set:html={svg('luz-negra', 'local-cheio')} />
+      <span set:html={svg('luz-negra', 'pessoa-cheio')} />
+    </div>
+    <div class="borrao">
+      <span set:html={anelAtual} />
+      <span set:html={svg40('anel-seta')} />
+      <span set:html={anelAtualExterno} />
+      <span set:html={svg40('anel-externo')} />
+    </div>
+  </section>
 
   <section class="secao" id="lado-a-lado">
     <h2 class="titulo-secao">Lado a lado</h2>
@@ -264,6 +392,9 @@ const grade = `<svg class="guia" viewBox="0 0 24 24" aria-hidden="true">${Array.
 
   .regras { padding-left: 1.2em; max-width: 44em; }
   .regras li { margin-top: 0.4rem; }
+  .calib, .aneis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 1rem; max-width: 52rem; }
+  .cena .etiqueta { margin-top: 0.5rem; }
+  .pares.um { max-width: 13rem; }
   .tabela { border-collapse: collapse; margin-top: 1.5rem; }
   .tabela th, .tabela td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--linha); }
 </style>

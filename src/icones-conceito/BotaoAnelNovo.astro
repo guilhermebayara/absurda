@@ -1,0 +1,58 @@
+---
+// Só para a prévia da ABS-17 (/icones-conceito). Cópia do Botao.astro com o anel recriado na lógica da
+// luz negra: aro e seta com traço de 2,5, e o aro aberto nas linhas da própria seta. O Botao.astro do
+// site não muda. A animação é a mesma do botão atual: no hover o aro dá uma volta e a seta atravessa.
+import aroSeta from './svg/luz-negra-ajustes/aro-seta.svg?raw';
+import aroExterno from './svg/luz-negra-ajustes/aro-externo.svg?raw';
+import setaDireita from './svg/luz-negra-ajustes/seta-direita-traco.svg?raw';
+import setaDiagonal from './svg/luz-negra-ajustes/seta-diagonal-traco.svg?raw';
+interface Props {
+  href: string;
+  externo?: boolean;
+  tipo?: 'cheio' | 'linha';
+  class?: string;
+}
+const { href, externo = false, tipo = 'cheio', class: classe } = Astro.props;
+const aro = externo ? aroExterno : aroSeta;
+const seta = externo ? setaDiagonal : setaDireita;
+---
+<a class:list={['cta', `cta-${tipo}`, { 'cta-externo': externo }, classe]} href={href}>
+  <span class="cta-rotulo"><slot /></span>
+  <span class="cta-anel" aria-hidden="true">
+    <span class="cta-aro" set:html={aro} />
+    <span class="cta-seta" set:html={seta} />
+    <span class="cta-seta" set:html={seta} />
+  </span>
+</a>
+
+<style>
+  .cta { --c-fundo: var(--botao-fundo, var(--texto)); --c-texto: var(--botao-texto, var(--fundo)); --c-destaque: var(--botao-destaque, var(--destaque)); --curva: cubic-bezier(0.62, 0.05, 0.01, 0.99);
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25em; max-width: 100%; text-decoration: none;
+    font-size: clamp(0.9375rem, 1.2vw, 1.125rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; }
+  .cta-rotulo { padding-top: 0.08em; }
+  .cta-cheio { --sobra: 0.85em; position: relative; isolation: isolate; padding: 0.7em 0 0.84em; color: var(--c-fundo); font-size: clamp(1.0625rem, 1.5vw, 1.375rem); transition: color 0.35s; }
+  .cta-cheio::before { content: ''; position: absolute; inset: 0 calc(var(--sobra) * -1); z-index: -1; background: var(--c-fundo); clip-path: inset(calc(100% - 0.14em) var(--sobra) 0 var(--sobra) round 0); transition: clip-path 0.55s var(--curva); }
+  .cta-cheio:hover, .cta-cheio:focus-visible { color: var(--c-texto); }
+  .cta-cheio:hover::before, .cta-cheio:focus-visible::before { clip-path: inset(0 0 0 0 round 0.75em); }
+  .cta-cheio:focus-visible { outline-color: var(--c-texto); outline-offset: -3px; background-color: var(--c-fundo); }
+  .cta-cheio:focus-visible::before { transition: none; }
+  .cta-linha { position: relative; padding: 0 0 0.6em; color: var(--c-fundo); }
+  .cta-linha::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform-origin: 100% 50%; transition: transform 0.5s var(--curva); }
+  .cta-linha:hover::after, .cta-linha:focus-visible::after { transform-origin: 0 50%; animation: cta-traco 0.9s var(--curva); }
+  @keyframes cta-traco { 0% { transform: scaleX(1); transform-origin: 100% 50%; } 45% { transform: scaleX(0); transform-origin: 100% 50%; } 46% { transform: scaleX(0); transform-origin: 0 50%; } 100% { transform: scaleX(1); transform-origin: 0 50%; } }
+
+  /* O aro na tela de 40 e a seta na de 24: a seta ocupa 24/40 do anel, no centro, com o mesmo traço. */
+  .cta-anel { position: relative; flex: none; width: 1.9em; height: 1.9em; }
+  .cta-aro { position: absolute; inset: 0; transition: transform 0.8s var(--curva), color 0.3s; }
+  .cta-seta { position: absolute; inset: 20%; transition: transform 0.5s var(--curva), opacity 0.3s; }
+  .cta-aro :global(svg), .cta-seta :global(svg) { display: block; width: 100%; height: 100%; }
+  .cta-seta + .cta-seta { opacity: 0; transform: translate(-150%, 0); }
+  .cta-externo .cta-seta + .cta-seta { transform: translate(-130%, 130%); }
+  .cta:hover .cta-aro, .cta:focus-visible .cta-aro { transform: rotate(360deg); }
+  .cta-linha:hover .cta-aro, .cta-linha:focus-visible .cta-aro { color: var(--c-destaque); }
+  .cta:hover .cta-seta, .cta:focus-visible .cta-seta { opacity: 0; transform: translate(150%, 0); }
+  .cta-externo:hover .cta-seta, .cta-externo:focus-visible .cta-seta { transform: translate(130%, -130%); }
+  .cta:hover .cta-seta + .cta-seta, .cta:focus-visible .cta-seta + .cta-seta { opacity: 1; transform: translate(0, 0); }
+  .cta:active { transform: scale(0.98); }
+  @media (prefers-reduced-motion: reduce) { .cta-aro, .cta-seta, .cta-cheio::before, .cta-linha::after { transition: none; animation: none !important; } }
+</style>
