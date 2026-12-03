@@ -94,9 +94,11 @@ Conferência obrigatória, na prévia e no relatório:
 1. **Conceito.** ABS-14 fez três rodadas sem princípios (ver acima). ABS-15 refaz do zero com os
    princípios, duas propostas pela dose de marca, cada uma em traço e cheio, e para até o Gui escolher.
    Nada vai para a homologação.
-2. **Construção (sessão seguinte, depois da escolha).** A família inteira na proposta escolhida, a
-   pasta e o capítulo do camarim, a troca dos ícones soltos do site, o script do Bastidores e a
-   conferência. A lista final sai da proposta de lista da etapa 1, cortada pelo Gui.
+2. **Família inteira na prévia (ABS-18).** Os uns 50 da lista de partida desenhados na luz negra, em
+   traço e cheio, na prévia `/icones-conceito`, com a proposta de corte da lista. O Gui corta e confere.
+3. **Construção no site (ABS-19).** A pasta da marca, o capítulo do camarim, a troca dos ícones soltos
+   do site (com o anel novo no `Botao.astro`), o script do Bastidores e a conferência. A parte de
+   gestão da lista passa pelo chat do Bastidores antes.
 
 ## Virada de 2/12, noite: a ideia vem da festa, e a logo aparece nas oportunidades (Gui)
 
@@ -162,3 +164,20 @@ pessoa, despesa (Bastidores), editar (Bastidores).
 - Cor vem do tema (`currentColor`), nunca fixa no SVG.
 - Leveza: SVG inline ou sprite sem peso que não se usa; a sessão de construção mede o antes e o
   depois das páginas.
+
+## Luz negra fechada como família (Gui, 3/12, depois da ABS-17)
+
+A ABS-17 (PR #28, só referência) refez a seta com o corte do exemplo e o anel. O Gui fechou a luz negra
+como a família de ícones e aceitou as recomendações:
+- **Seta:** vão do corte de 2,5, igual ao traço. No traço, o V entre a haste e o braço de cima fecha
+  com o fundo redondo (raio 1); haste e braço de cima viram uma peça. O cheio usa o mesmo esqueleto,
+  com traço de 4,5. O corte sobe para a direita (/) nas cinco direções; na diagonal, a haste fica
+  inteira e corta o braço em pé.
+- **Terminais:** redondo na ponta livre, reto na ponta cortada.
+- **Link externo:** a cabeça fica como na ABS-16, sem o corte da seta (braços curtos demais).
+- **Anel:** traço de 2,5 e a seta no tamanho dela (60% do anel). Abre pelas linhas da própria seta:
+  na seta da direita, na linha de baixo da haste e na do braço inteiro; no link externo, nas linhas
+  da seta diagonal. O botão principal usa o mesmo anel do secundário. O giro do hover continua.
+- **Defeito visto pelo chat:** na seta diagonal, o toco do braço em pé que fica abaixo do vão vira um
+  ponto solto em 16 e 24 px. A ABS-18 corrige.
+
