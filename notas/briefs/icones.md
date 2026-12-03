@@ -130,7 +130,7 @@ que brilha na luz negra da pista). Prévia: https://tst-icones-ideias.festaabsur
   mesmo traço e mesma ponta da luz negra, com o corte nascendo de uma linha do próprio desenho. O anel
   nunca vira círculo inteiro. O anel é o do `Botao.astro`: o anel aberto do @, com a seta no lugar do A.
 
-**Seta (Gui, 3/12, 7h30).** Exemplo em `icones-exemplo-seta.png`, ao lado deste brief: o neon de
+**Seta (Gui, 3/12, 7h30).** Exemplo em `icones-exemplo-seta.png`, ao lado deste brief: a seta de
 referência à esquerda (o rótulo diz "neon", mas é a seta atual da luz negra; Gui, 3/12) e dois
 conceitos, cada um em traço e cheio. Segue o de cima. O braço de baixo da
 cabeça fica inteiro e passa da ponta; ele corta o braço de cima e o fim da haste com um vão paralelo a
