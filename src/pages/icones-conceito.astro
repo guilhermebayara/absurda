@@ -1,0 +1,256 @@
+---
+// Página temporária da ABS-16 (só na branch tst-icones-ideias): três ideias da festa para a família de
+// ícones, quatro ícones cada, em traço e cheio. Sem índice, fora do sitemap e sem link de outra página.
+// Os SVGs saem de src/icones-conceito/gera.py. Nada daqui vai para a homologação.
+import Base from '../layouts/Base.astro';
+import { TEMAS_DO_SITE } from '../lib/temas';
+import { temas, coresDoTema, razaoEntre, dois } from '../../scripts/cores-temas.mjs';
+
+const brutos = import.meta.glob('../icones-conceito/svg/**/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const svg = (ideia: string, nome: string) => {
+  const s = brutos[`../icones-conceito/svg/${ideia}/${nome}.svg`];
+  if (!s) throw new Error(`Falta o SVG ${ideia}/${nome}`);
+  return s.replace('<svg ', '<svg class="ic" ');
+};
+
+const ICONES = [
+  { id: 'link-externo', nome: 'Link externo' },
+  { id: 'seta', nome: 'Seta' },
+  { id: 'local', nome: 'Local' },
+  { id: 'pessoa', nome: 'Pessoa' },
+];
+
+const IDEIAS = [
+  {
+    id: 'neon', n: 1, nome: 'Letreiro de neon',
+    vem: 'O letreiro aceso na parede da festa. Um tubo só, que dobra em curva e nunca encosta em outro tubo: onde chega perto, para a 2 de distância, como o tubo que entra no suporte.',
+    regras: [
+      'Tubo de 2, ponta redonda, curva no lugar do canto (raio 4 no quadrado, 1,5 na cabeça da seta).',
+      'Peça não encosta em peça. O vão entre duas pontas redondas é de 2.',
+      'O vão fica onde uma linha do próprio ícone manda: a haste prolongada corta o canto do quadrado; a perna do alfinete encontra o anel e ali ele se abre, como o anel do @; os ombros abrem a cabeça.',
+      'Cheio: a placa acesa. O miolo vira uma peça só, com os cantos redondos, e a haste fica vazada.',
+    ],
+    logo: 'O alfinete é a ponta do A do @ (pernas a 2 para 1) e se abre onde a perna encontra o anel, como o @. No link, a haste prolongada abre o canto.',
+    falhou: 'Neon não tem cheio natural: a placa acesa é a melhor saída, mas na seta o cheio vira um play com cabo. Os vãos de ponta redonda, em 16 px, ficam a 1,3 px e às vezes se fecham.',
+  },
+  {
+    id: 'fita', n: 2, nome: 'Fita e adesivo',
+    vem: 'A fita isolante que risca a Sharon no Sobre, o crachá e a pulseira. Tiras retas que se sobrepõem no canto e são cortadas na tesoura; o cheio é o adesivo, a mesma forma recortada inteira.',
+    regras: [
+      'Tira de 2, reta, sem curva. Onde uma tira encontra outra, elas se sobrepõem: canto vivo.',
+      'Ponta de tira deitada é cortada como as letras da logo, a 63,4° (2 para 1), sempre no mesmo sentido (/). Ponta de tira em pé é reta, como as hastes da logo.',
+      'Corte entre peças nasce de uma linha do ícone: a haste prolongada corta o canto; as pontas dos braços da seta são cortadas na direção da haste; o rabo da haste do link, na direção do lado de baixo do quadrado.',
+      'Cheio: o adesivo. Cantos de faca (raio 0,6), miolo inteiro, vazados só onde a leitura pede.',
+    ],
+    logo: 'O corte das pontas é o das letras da logo. Os ombros da pessoa e as pernas do alfinete têm a inclinação do A. A perna do alfinete passa da ponta, como a perna do A sai do anel do @.',
+    falhou: 'Círculo não é fita: cabeça e anel do alfinete viram adesivo redondo, e a ideia fica com dois materiais. O primeiro tronco da pessoa (trapézio no ângulo do A) lia como letra A e foi trocado por ombros chanfrados.',
+  },
+  {
+    id: 'carimbo', n: 3, nome: 'Carimbo de entrada',
+    vem: 'O carimbo no pulso na porta da festa. Peso cheio, tinta que arredonda o canto de fora, e a faixa onde o carimbo não pegou tinta.',
+    regras: [
+      'Traço de 3 (eixos em meio, bordas na grade). Canto de fora arredondado pela tinta (raio 0,5), canto de dentro cheio.',
+      'Ponta reta. O corte é a faixa sem tinta, de 2,5, e nasce de uma linha do ícone (a haste prolongada no link).',
+      'Borda gasta: testada de três jeitos e tirada (ver abaixo). O gasto que ficou é o corte.',
+      'Cheio: o carimbo é cheio por natureza; o miolo entra inteiro e só o que a leitura pede fica vazado.',
+    ],
+    logo: 'O alfinete tem a ponta do A do @. No link, a faixa sem tinta é a haste prolongada. Fora isso, a logo quase não aparece: o peso fala mais alto que o corte.',
+    falhou: 'Borda gasta: mordida redonda e raspão raso pareciam defeito em 96 px; a borda tremida comia os vãos de 2 e sumia em 24 px. Sem o gasto, a ideia vira "ícone negrito", e o carimbo se perde.',
+  },
+];
+
+// Contraste: o ícone usa a cor do texto (currentColor). Conta de scripts/cores-temas.mjs, em todos os temas.
+const PARES = [
+  { cor: 'texto', sup: 'fundo', nome: 'Ícone na página (texto sobre fundo)' },
+  { cor: 'fundo', sup: 'texto', nome: 'Ícone em superfície invertida' },
+  { cor: 'sobre-vivo', sup: 'vivo', nome: 'Ícone na superfície viva' },
+];
+const contas = PARES.map((par) => {
+  const razoes = temas.map((t: any) => { const c = coresDoTema(t); return razaoEntre(c[par.cor], c[par.sup]); });
+  return { ...par, minimo: Math.min(...razoes), passam: razoes.filter((r: number) => r >= 3).length, total: razoes.length };
+});
+const CLARO = TEMAS_DO_SITE[7];
+const ESCURO = TEMAS_DO_SITE[6];
+const razaoClaro = razaoEntre(CLARO.texto, CLARO.fundo);
+const razaoEscuro = razaoEntre(ESCURO.texto, ESCURO.fundo);
+const estilo = (t: { fundo: string; texto: string }) => `--fundo:${t.fundo};--texto:${t.texto};background:${t.fundo};color:${t.texto}`;
+
+// Teste de leitura: o nome que um desconhecido daria a cada ícone em 24 px (visto pela sessão).
+const LEITURA: Record<string, Record<string, string>> = {
+  neon: { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim)' },
+  fita: { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim; de camisa)' },
+  carimbo: { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim)' },
+};
+
+const grade = `<svg class="guia" viewBox="0 0 24 24" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<path d="M${i} 0V24M0 ${i}H24" stroke-opacity="${[2, 12, 22].includes(i) ? 0.45 : 0.14}"/>`).join('')}<circle cx="12" cy="12" r="10"/><rect x="3" y="3" width="18" height="18"/><rect x="2" y="4" width="20" height="16"/><rect x="4" y="2" width="16" height="20"/></svg>`;
+---
+<Base titulo="Ícones, três ideias" descricao="Conceito da família de ícones da @bsurda: neon, fita e carimbo." tema={CLARO} temas={[CLARO]} semIndice>
+  <header class="abre abre-cima">
+    <h1 class="t-gigante">Ícones</h1>
+    <p class="t-apoio">Três ideias da festa para a família de ícones, quatro ícones em cada, traço e cheio. É conceito: a gente escolhe a ideia antes de desenhar o resto.</p>
+  </header>
+
+  <section class="secao" id="lado-a-lado">
+    <h2 class="titulo-secao">Lado a lado</h2>
+    <p class="t-apoio">As três ideias em traço, no tamanho real (24 px) e ampliadas, com o exemplo do Gui redesenhado na grade à esquerda.</p>
+    <div class="topo">
+      <figure class="col">
+        <figcaption class="etiqueta">Exemplo do Gui, recalibrado</figcaption>
+        <div class="amplo">{[0].map(() => <span class="cel" set:html={svg('calibragem', 'link-externo')} />)}</div>
+        <div class="real"><span set:html={svg('calibragem', 'link-externo')} /></div>
+      </figure>
+      {IDEIAS.map((ideia) => (
+        <figure class="col">
+          <figcaption class="etiqueta">{ideia.n}. {ideia.nome}</figcaption>
+          <div class="amplo">{ICONES.map((i) => <span class="cel" set:html={svg(ideia.id, i.id + '-traco')} />)}</div>
+          <div class="real">{ICONES.map((i) => <span set:html={svg(ideia.id, i.id + '-traco')} />)}</div>
+          <div class="real">{ICONES.map((i) => <span set:html={svg(ideia.id, i.id + '-cheio')} />)}</div>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  {IDEIAS.map((ideia) => (
+    <section class="secao ideia" id={ideia.id}>
+      <h2 class="titulo-secao">{ideia.n}. {ideia.nome}</h2>
+      <p class="t-apoio">{ideia.vem}</p>
+
+      <h3 class="sub">Traço e cheio</h3>
+      <div class="pares">
+        {ICONES.map((i) => (
+          <figure class="par">
+            <span class="cel" set:html={svg(ideia.id, i.id + '-traco')} />
+            <span class="cel" set:html={svg(ideia.id, i.id + '-cheio')} />
+            <figcaption>{i.nome}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <h3 class="sub">Tamanho real, claro e escuro</h3>
+      <div class="temas">
+        {[CLARO, ESCURO].map((t) => (
+          <div class="painel" style={estilo(t)}>
+            {[24, 16].map((px) => (
+              <div class="fila" style={`--px:${px}px`}>
+                <span class="mede">{px} px</span>
+                {ICONES.map((i) => <span set:html={svg(ideia.id, i.id + '-traco')} />)}
+                <span class="sep" />
+                {ICONES.map((i) => <span set:html={svg(ideia.id, i.id + '-cheio')} />)}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <h3 class="sub">Na grade</h3>
+      <p class="nota">Tela de 24, área útil de 20, círculo de 20, quadrado de 18 e retângulos de 20 x 16 e 16 x 20.</p>
+      <div class="grades">
+        {ICONES.flatMap((i) => ['traco', 'cheio'].map((v) => (
+          <figure class="na-grade"><span class="g" set:html={svg(ideia.id, `${i.id}-${v}`) + grade} /><figcaption>{i.nome}, {v === 'traco' ? 'traço' : 'cheio'}</figcaption></figure>
+        )))}
+      </div>
+
+      <h3 class="sub">Borrão</h3>
+      <p class="nota">Borrado lado a lado, para comparar o peso. Em cima o traço, embaixo o cheio.</p>
+      <div class="borrao">{ICONES.map((i) => <span set:html={svg(ideia.id, i.id + '-traco')} />)}</div>
+      <div class="borrao">{ICONES.map((i) => <span set:html={svg(ideia.id, i.id + '-cheio')} />)}</div>
+
+      <h3 class="sub">No site</h3>
+      <div class="contexto">
+        {[CLARO, ESCURO].map((t) => (
+          <div class="painel cena" style={estilo(t)}>
+            <span class="ic-botao"><span>Ver a agenda</span><span class="ic-anel" set:html={svg(ideia.id, 'seta-traco')} /></span>
+            <span class="ic-botao"><span>Ingressos na Shotgun</span><span class="ic-anel" set:html={svg(ideia.id, 'link-externo-traco')} /></span>
+            <div class="ic-cartao">
+              <span class="ic-capa" />
+              <p class="ic-nome">Festa de exemplo</p>
+              <p class="ic-quando">sáb, 13 dez, 23h</p>
+              <p class="ic-onde"><span set:html={svg(ideia.id, 'local-traco')} />Casa de exemplo, BH</p>
+              <span class="ic-botao fino"><span>Ingressos</span><span set:html={svg(ideia.id, 'link-externo-traco')} /></span>
+            </div>
+            <div class="ic-aba">
+              <span class="ic-item ativo"><span set:html={svg(ideia.id, 'pessoa-cheio')} />Equipe</span>
+              <span class="ic-item"><span set:html={svg(ideia.id, 'local-traco')} />Lugares</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="nota">Botão, cartão de evento com local e uma aba em que o cheio marca o item ativo. Desenho de amostra: os componentes do site não mudaram.</p>
+
+      <h3 class="sub">Regras da ideia</h3>
+      <ul class="regras">{ideia.regras.map((r) => <li>{r}</li>)}</ul>
+      <p><strong>Onde a logo aparece.</strong> {ideia.logo}</p>
+      <p><strong>O que não deu certo.</strong> {ideia.falhou}</p>
+      <p><strong>Teste de leitura em 24 px.</strong> {ICONES.map((i) => `${i.nome}: ${LEITURA[ideia.id][i.id]}`).join('; ')}.</p>
+    </section>
+  ))}
+
+  <section class="secao" id="contraste">
+    <h2 class="titulo-secao">Contraste</h2>
+    <p class="t-apoio">O ícone usa a cor do texto. Ícone que carrega sentido sozinho precisa de 3:1; a conta é a de scripts/cores-temas.mjs, em todos os {temas.length} temas.</p>
+    <table class="tabela">
+      <thead><tr><th>Onde o ícone aparece</th><th>Menor razão</th><th>Temas com 3:1</th></tr></thead>
+      <tbody>{contas.map((c) => <tr><td>{c.nome}</td><td>{dois(c.minimo)}:1</td><td>{c.passam} de {c.total}</td></tr>)}</tbody>
+    </table>
+    <p class="nota">Nesta página: tema claro {dois(razaoClaro)}:1, tema escuro {dois(razaoEscuro)}:1.</p>
+  </section>
+</Base>
+
+<style>
+  .sub { font-size: var(--t-3); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; margin: var(--e-5, 3rem) 0 var(--e-2, 1rem); }
+  .nota { font-size: 0.9375rem; margin-bottom: 1rem; max-width: 40em; }
+  .ideia p { max-width: 44em; margin-top: 0.75rem; }
+  :global(.ic) { display: block; width: 100%; height: 100%; }
+
+  .topo { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 1.5rem; margin-top: 2rem; }
+  .col { margin: 0; }
+  .col .etiqueta { display: block; margin-bottom: 0.75rem; }
+  .amplo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-width: 14rem; }
+  .amplo .cel { aspect-ratio: 1; }
+  .real { display: flex; gap: 12px; margin-top: 12px; }
+  .real span { width: 24px; height: 24px; }
+
+  .pares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.5rem; }
+  .par { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .par .cel { aspect-ratio: 1; max-width: 6rem; }
+  .par figcaption { grid-column: 1 / -1; font-size: 0.9375rem; }
+
+  .temas, .contexto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  .painel { padding: 1.25rem; border-radius: var(--raio-cartao, 1rem); outline: 1px solid var(--linha); }
+  .fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fila + .fila { margin-top: 1rem; }
+  .fila > span:not(.mede):not(.sep) { width: var(--px); height: var(--px); }
+  .mede { font-size: 0.8125rem; width: 3rem; }
+  .sep { width: 1px; height: 24px; background: currentColor; opacity: 0.3; }
+
+  .grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: 1rem; }
+  .na-grade { margin: 0; font-size: 0.875rem; }
+  .g { position: relative; display: block; aspect-ratio: 1; }
+  .g :global(.ic) { color: color-mix(in srgb, var(--texto) 80%, transparent); }
+  .g :global(.guia) { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--texto); stroke-width: 0.05; }
+  .g :global(.guia circle), .g :global(.guia rect) { stroke: var(--destaque); stroke-width: 0.06; }
+
+  .borrao { display: flex; gap: 1.5rem; filter: blur(5px); margin-bottom: 1rem; }
+  .borrao span { width: 72px; height: 72px; }
+
+  .cena { display: grid; gap: 1rem; justify-items: start; }
+  .ic-botao { display: inline-flex; align-items: center; gap: 0.9em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.0625rem; padding-bottom: 0.5em; border-bottom: 2px solid currentColor; }
+  .ic-anel { display: block; width: 1.9em; height: 1.9em; padding: 0.42em; border-radius: 50%; box-shadow: inset 0 0 0 3px currentColor; }
+  .ic-botao.fino { font-size: 0.875rem; }
+  .ic-botao.fino > span:last-child { width: 1.15em; height: 1.15em; }
+  .ic-cartao { display: grid; gap: 0.4rem; width: min(100%, 18rem); padding: 1rem; border-radius: 1.25rem; background: var(--texto); color: var(--fundo); }
+  .ic-capa { aspect-ratio: 16 / 9; border-radius: 0.75rem; background: color-mix(in srgb, var(--fundo) 22%, var(--texto)); }
+  .ic-nome { font-size: 1.375rem; font-weight: 800; text-transform: uppercase; line-height: 0.95; margin-top: 0.4rem; }
+  .ic-quando { font-weight: 800; text-transform: uppercase; }
+  .ic-onde { display: flex; align-items: center; gap: 0.4em; }
+  .ic-onde span { width: 1.1em; height: 1.1em; flex: none; }
+  .ic-aba { display: flex; gap: 1.25rem; }
+  .ic-item { display: inline-flex; align-items: center; gap: 0.45em; font-weight: 600; }
+  .ic-item > span { width: 24px; height: 24px; }
+  .ic-item.ativo { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+
+  .regras { padding-left: 1.2em; max-width: 44em; }
+  .regras li { margin-top: 0.4rem; }
+  .tabela { border-collapse: collapse; margin-top: 1.5rem; }
+  .tabela th, .tabela td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--linha); }
+</style>
