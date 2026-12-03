@@ -7,6 +7,7 @@ import { TEMAS_DO_SITE } from '../lib/temas';
 import { temas, coresDoTema, razaoEntre, dois } from '../../scripts/cores-temas.mjs';
 import Botao from '../components/Botao.astro';
 import BotaoAnelNovo from '../icones-conceito/BotaoAnelNovo.astro';
+import familia from '../icones-conceito/svg/luz-negra-familia/familia.json';
 
 const brutos = import.meta.glob('../icones-conceito/svg/**/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const svg = (ideia: string, nome: string) => {
@@ -111,13 +112,66 @@ const anelAtual = `<svg class="ic" viewBox="0 0 40 40" fill="none" stroke="curre
 const anelAtualExterno = anelAtual.replace('M2.5 8h11M9 3.5 13.5 8 9 12.5', 'M4.5 3.5h8v8M12.5 3.5 3.5 12.5');
 const svg40 = (nome: string) => svg(AJ, nome);
 
+// ABS-18: a família inteira na luz negra (src/icones-conceito/familia.py escreve os SVGs e o familia.json).
+const FAM = 'luz-negra-familia';
+const MARCAS: Record<string, string> = { fica: 'fica', sai: 'sai', falta: 'falta' };
+const gruposFam = familia.grupos.map((g) => ({ ...g, icones: familia.icones.filter((i) => i.grupo === g.id) })).filter((g) => g.icones.length);
+const contaFam = (m: string) => familia.icones.filter((i) => i.marca === m).length;
+const temasFam = [{ t: CLARO, nome: 'claro' }, { t: ESCURO, nome: 'escuro' }];
 const grade = `<svg class="guia" viewBox="0 0 24 24" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<path d="M${i} 0V24M0 ${i}H24" stroke-opacity="${[2, 12, 22].includes(i) ? 0.45 : 0.14}"/>`).join('')}<circle cx="12" cy="12" r="10"/><rect x="3" y="3" width="18" height="18"/><rect x="2" y="4" width="20" height="16"/><rect x="4" y="2" width="16" height="20"/></svg>`;
 ---
 <Base titulo="Ícones, quatro ideias" descricao="Conceito da família de ícones da @bsurda: neon, fita, carimbo e carimbo de luz negra." tema={CLARO} temas={[CLARO]} semIndice>
   <header class="abre abre-cima">
     <h1 class="t-gigante">Ícones</h1>
-    <p class="t-apoio">A família segue a luz negra. No topo, os ajustes da ABS-17: a seta com o corte do Gui e o anel do botão recriado. Abaixo, as quatro ideias da ABS-16, como estavam.</p>
+    <p class="t-apoio">A família segue a luz negra. No topo, a família inteira da ABS-18, com a proposta de lista. Depois, os ajustes da ABS-17 (a seta com o corte do Gui e o anel do botão recriado) e as quatro ideias da ABS-16, como estavam.</p>
   </header>
+
+  <section class="secao" id="familia">
+    <h2 class="titulo-secao">Família luz negra</h2>
+    <p class="t-apoio">A lista de partida inteira, em traço e cheio, com o mesmo esqueleto. Cada ícone diz se fica, se sai ou se falta na lista: é uma proposta, e quem corta é o Gui. Ainda é conceito: nada disto está no site.</p>
+    <p class="nota">Proposta: {contaFam('fica')} ficam, {contaFam('sai')} saem e {contaFam('falta')} faltam na lista de partida. Cada ícone aparece ampliado na grade (traço e cheio), e no tamanho real de 24 e 16 px nos temas claro e escuro.</p>
+    <nav class="fam-indice" aria-label="Grupos da família">
+      {gruposFam.map((g) => <a href={`#familia-${g.id}`}>{g.nome} ({g.icones.length})</a>)}
+    </nav>
+    {gruposFam.map((g) => (
+      <div class="fam-grupo" id={`familia-${g.id}`}>
+        <h3 class="sub">{g.nome}</h3>
+        {g.id === 'gestao' && <p class="nota"><strong>Para o chat do Bastidores conferir antes da construção:</strong> esta parte é a gestão, e a lista e as metáforas dela (despesa, pagamento, recebido, saldo, plano, negociação) dependem do que o Bastidores usa.</p>}
+        <div class="fam-grade">
+          {g.icones.map((i) => (
+            <figure class="fam" id={`ic-${i.id}`}>
+              <figcaption class="fam-topo"><strong>{i.nome}</strong><span class={`marca marca-${i.marca}`}>{MARCAS[i.marca]}</span></figcaption>
+              <div class="fam-amplo">
+                <span class="g" set:html={svg(FAM, `${i.id}-traco`) + grade} />
+                <span class="g" set:html={svg(FAM, `${i.id}-cheio`) + grade} />
+              </div>
+              <div class="fam-reais">
+                {temasFam.map(({ t }) => (
+                  <div class="fam-tema" style={estilo(t)}>
+                    <span class="r24" set:html={svg(FAM, `${i.id}-traco`)} />
+                    <span class="r24" set:html={svg(FAM, `${i.id}-cheio`)} />
+                    <span class="r16" set:html={svg(FAM, `${i.id}-traco`)} />
+                    <span class="r16" set:html={svg(FAM, `${i.id}-cheio`)} />
+                  </div>
+                ))}
+              </div>
+              {i.motivo && <p class="fam-nota"><strong>{i.marca === 'falta' ? 'Por que falta' : 'Por que sai'}:</strong> {i.motivo}</p>}
+              <p class="fam-nota"><strong>Corte:</strong> {i.corte}</p>
+              {i.nota && <p class="fam-nota">{i.nota}</p>}
+              <p class="fam-nota"><strong>Em 24 px:</strong> {i.leitura}.</p>
+            </figure>
+          ))}
+        </div>
+        <p class="nota">Borrão do grupo: em cima o traço, embaixo o cheio.</p>
+        <div class="borrao fam-borrao">{g.icones.map((i) => <span set:html={svg(FAM, `${i.id}-traco`)} />)}</div>
+        <div class="borrao fam-borrao">{g.icones.map((i) => <span set:html={svg(FAM, `${i.id}-cheio`)} />)}</div>
+      </div>
+    ))}
+    <h3 class="sub" id="familia-borrao">O conjunto inteiro, borrado</h3>
+    <p class="nota">Todos os ícones, na ordem da lista. Em cima o traço, embaixo o cheio. Nenhum pode pesar mais que os outros.</p>
+    <div class="borrao fam-borrao todos">{familia.icones.map((i) => <span set:html={svg(FAM, `${i.id}-traco`)} />)}</div>
+    <div class="borrao fam-borrao todos">{familia.icones.map((i) => <span set:html={svg(FAM, `${i.id}-cheio`)} />)}</div>
+  </section>
 
   <section class="secao" id="ajustes">
     <h2 class="titulo-secao">Ajustes da luz negra</h2>
@@ -396,5 +450,23 @@ const grade = `<svg class="guia" viewBox="0 0 24 24" aria-hidden="true">${Array.
   .cena .etiqueta { margin-top: 0.5rem; }
   .pares.um { max-width: 13rem; }
   .tabela { border-collapse: collapse; margin-top: 1.5rem; }
+  .fam-indice { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1rem 0 0; font-weight: 600; }
+  .fam-indice a { color: inherit; text-underline-offset: 0.25em; }
+  .fam-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2rem 1.5rem; }
+  .fam { margin: 0; display: grid; gap: 0.6rem; align-content: start; }
+  .fam-topo { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 1rem; }
+  .marca { font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15em 0.6em; border-radius: 999px; }
+  .marca-fica { background: var(--texto); color: var(--fundo); }
+  .marca-sai { box-shadow: inset 0 0 0 2px var(--texto); color: var(--texto); }
+  .marca-falta { background: var(--vivo); color: var(--sobre-vivo); }
+  .fam-amplo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .fam-reais { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .fam-tema { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0.75rem 0.5rem; border-radius: 0.75rem; outline: 1px solid var(--linha); }
+  .fam-tema .r24 { width: 24px; height: 24px; flex: none; }
+  .fam-tema .r16 { width: 16px; height: 16px; flex: none; }
+  .fam-nota { font-size: 0.875rem; line-height: 1.4; }
+  .fam-borrao { flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+  .fam-borrao span { width: 48px; height: 48px; }
+  .fam-borrao.todos span { width: 40px; height: 40px; }
   .tabela th, .tabela td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--linha); }
 </style>

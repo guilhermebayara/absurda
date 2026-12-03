@@ -2,126 +2,16 @@
 # Só conceito, só na branch tst-icones-ideias. Rodar: python3 src/icones-conceito/gera.py
 # Precisa de shapely (pip install shapely). Cada ícone é montado com peças (tubo, fita, faixa de
 # corte) e sai como um único path preenchido, sem máscara, em grade de 24.
-import math, os
+import math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pecas import *  # peças comuns (tubo, faixa, corte...), também usadas por familia.py
 from shapely.geometry import LineString, Polygon, Point, box
-from shapely.ops import unary_union
-from shapely import set_precision
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
-SAI = os.path.join(AQUI, 'svg')
-Q = 24  # segmentos por quarto de círculo
-
-# ---------- peças ----------
-def arco(cx, cy, r, a0, a1, n=None):
-    """Pontos de um arco; ângulo em graus, 0 = direita, 90 = baixo (eixo y da tela)."""
-    n = n or max(4, int(abs(a1 - a0) / 90 * Q))
-    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
-
-def caminho(*partes):
-    pts = []
-    for p in partes:
-        for q in (p if isinstance(p, list) else [p]):
-            if not pts or (abs(pts[-1][0] - q[0]) > 1e-9 or abs(pts[-1][1] - q[1]) > 1e-9):
-                pts.append(q)
-    return pts
-
-CAP = {'reto': 'flat', 'redondo': 'round', 'quadrado': 'square'}
-JOIN = {'vivo': 'mitre', 'redondo': 'round'}
-
-def tubo(pts, w=2, ponta='reto', canto='vivo', fechado=False):
-    if fechado:
-        poly = Polygon(pts)
-        return poly.buffer(w / 2, join_style=JOIN[canto], mitre_limit=10, quad_segs=Q).difference(poly.buffer(-w / 2, join_style=JOIN[canto], mitre_limit=10, quad_segs=Q))
-    return LineString(pts).buffer(w / 2, cap_style=CAP[ponta], join_style=JOIN[canto], mitre_limit=10, quad_segs=Q)
-
-def linha(pts):
-    return LineString(pts)
-
-def faixa(p0, p1, w, ate=60):
-    """Faixa de largura w sobre a reta que passa por p0 e p1 (prolongada)."""
-    (x0, y0), (x1, y1) = p0, p1
-    d = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d
-    return LineString([(x0 - ux * ate, y0 - uy * ate), (x1 + ux * ate, y1 + uy * ate)]).buffer(w / 2, cap_style='flat')
-
-def raio(p0, p1, w, ate=60):
-    """Faixa de largura w que nasce em p0 (ponta reta) e segue na direção de p1."""
-    (x0, y0), (x1, y1) = p0, p1
-    d = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d
-    return LineString([(x0, y0), (x1 + ux * ate, y1 + uy * ate)]).buffer(w / 2, cap_style='flat')
-
-def semiplano(p0, p1):
-    """Lado esquerdo (olhando de p0 para p1, na tela) da reta p0-p1."""
-    (x0, y0), (x1, y1) = p0, p1
-    d = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d
-    nx, ny = uy, -ux
-    L = 200
-    a = (x0 - ux * L, y0 - uy * L); b = (x1 + ux * L, y1 + uy * L)
-    return Polygon([a, b, (b[0] + nx * L, b[1] + ny * L), (a[0] + nx * L, a[1] + ny * L)])
-
-def corta_ponta(geom, p0, p1, lado_p, perto=3.5):
-    """Corta a ponta de geom pela reta p0-p1, ficando do lado de lado_p. Só mexe perto de p0."""
-    s = semiplano(p0, p1)
-    fora = s if not s.contains(Point(lado_p)) else box(-60, -60, 84, 84).difference(s)
-    return geom.difference(fora.intersection(Point(p0).buffer(perto, quad_segs=Q)))
-
-def corta_tubo(centro, corte, folga, w=2, ponta='redondo', canto='redondo'):
-    """Tubo de ponta redonda interrompido: tira do eixo tudo que estiver a menos de folga+w/2 do corte."""
-    eixo = centro.difference(corte.buffer(folga / 2 + w / 2, quad_segs=Q) if corte.geom_type != 'Polygon' else corte.buffer(folga + w / 2 - 1e-9, quad_segs=Q))
-    return eixo.buffer(w / 2, cap_style=CAP[ponta], join_style=JOIN[canto], quad_segs=Q)
-
-def arredonda(geom, r):
-    """Arredonda os cantos de fora e de dentro (abertura e fechamento)."""
-    return geom.buffer(-r, quad_segs=Q).buffer(2 * r, quad_segs=Q).buffer(-r, quad_segs=Q)
-
-def quadrado_arredondado(x0, y0, x1, y1, r):
-    if r <= 0: return box(x0, y0, x1, y1)
-    return box(x0 + r, y0 + r, x1 - r, y1 - r).buffer(r, quad_segs=Q)
-
-def tangente_do_alfinete(cx, cy, r, tx, ty, lado):
-    """Ponto de tangência no círculo (cx, cy, r) da reta que sai da ponta (tx, ty). lado = -1 esquerda, 1 direita."""
-    d = math.hypot(tx - cx, ty - cy)
-    base = math.atan2(ty - cy, tx - cx)
-    a = math.acos(r / d)
-    ang = base - lado * a
-    return (cx + r * math.cos(ang), cy + r * math.sin(ang)), math.degrees(ang)
-
-# ---------- saída ----------
-def d_de(geom):
-    geom = set_precision(geom.buffer(0), 0.001)
-    polys = [geom] if geom.geom_type == 'Polygon' else [g for g in getattr(geom, 'geoms', []) if g.geom_type == 'Polygon']
-    partes = []
-    def anel(coords):
-        c = list(coords)[:-1]
-        f = lambda v: ('%.3f' % v).rstrip('0').rstrip('.')
-        return 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in c) + 'Z'
-    for p in polys:
-        if p.is_empty: continue
-        partes.append(anel(p.exterior.coords))
-        for i in p.interiors: partes.append(anel(i.coords))
-    return ''.join(partes)
-
-def grava(ideia, nome, geom, nota=''):
-    os.makedirs(os.path.join(SAI, ideia), exist_ok=True)
-    fora = geom.difference(box(0, 0, 24, 24))
-    assert fora.area < 1e-6, f'{ideia}/{nome} sai da tela de 24'
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="{d_de(geom)}"/></svg>\n'
-    open(os.path.join(SAI, ideia, nome + '.svg'), 'w').write(svg)
-    return geom
-
-U = unary_union
 
 # ---------- passo zero: o exemplo do Gui, recalibrado ----------
 # Medido em notas/briefs/icones-exemplo-link-externo.png: traço 2, terminal reto, quadrado com eixo de
 # 4 a 20 (18 por fora) e raio 4 no eixo, haste de (11,13) a (20,4), cabeça com braços de 6 e canto vivo,
 # vão de 4 entre o quadrado e a cabeça, e o canto de baixo cortado pela haste prolongada (faixa de 2).
-def quadrado_aberto(i, r, a, w=2, ponta='reto', canto='vivo'):
-    """Quadrado com eixo de i a 24-i, raio r, aberto no canto de cima à direita: o lado de cima termina
-    em x=a e o da direita começa em y=24-a."""
-    j = 24 - i
-    pts = caminho((a, i), (i + r, i) if r else (i, i), arco(i + r, i + r, r, 270, 180) if r else [], (i, j - r) if r else (i, j),
-                  arco(i + r, j - r, r, 180, 90) if r else [], (j - r, j) if r else (j, j), arco(j - r, j - r, r, 90, 0) if r else [], (j, 24 - a))
-    return pts
-
 def link_gui():
     sq = tubo(quadrado_aberto(4, 4, 10))
     sq = sq.difference(faixa((11, 13), (20, 4), 2))
@@ -135,10 +25,6 @@ grava('calibragem', 'link-externo', link_gui())
 # Tubo de 2, ponta redonda, curva no lugar de canto. Peça não encosta em peça: onde um tubo chega perto
 # de outro, ele para a 2 de distância, como o tubo que entra no suporte. Onde o vão fica nasce de uma
 # linha do próprio ícone.
-def meio_plano(k):
-    """Pontos com x - y <= k (o lado de baixo, à esquerda, de uma reta a 45°)."""
-    return Polygon([(-60, -60 - k), (60, 60 - k), (-60, 60)])
-
 def neon_link(cheio=False):
     quad = linha(quadrado_aberto(4, 4, 10))
     diag = linha([(-10, 34), (34, -10)])                       # a haste prolongada (x + y = 24)
@@ -161,11 +47,6 @@ def neon_seta(cheio=False):
     tri = Polygon([(12, 5), (19, 12), (12, 19)]).buffer(1, join_style='round', quad_segs=Q)
     haste = tubo([(4, 12), (13, 12)], ponta='redondo')
     return U([tri, haste])
-
-def alfinete(cx, cy, r, ty):
-    tl, al = tangente_do_alfinete(cx, cy, r, 12, ty, -1)
-    tr, ar = tangente_do_alfinete(cx, cy, r, 12, ty, 1)
-    return tl, al, tr, ar
 
 def neon_local(cheio=False):
     cx, cy, r = 12, 8.5, 5.5
@@ -336,35 +217,11 @@ for nome, f in [('link-externo', carimbo_link), ('seta', carimbo_seta), ('local'
 # cabeça e corpo. Bordas de fora nas linhas da grade (3 e 21 no quadrado, 2 no alto do círculo).
 W4 = 2.5
 
-def luz_link(cheio=False):
-    quad = linha(quadrado_aberto(4.25, 3.75, 10))
-    diag = linha([(-10, 34), (34, -10)])                       # a haste prolongada (x + y = 24)
-    sq = corta_tubo(quad, diag, 2, W4)
-    cabeca = tubo([(15, 4.25), (19.75, 4.25), (19.75, 9)], W4, ponta='redondo', canto='redondo')
-    haste = tubo([(10.5, 13.5), (19.75, 4.25)], W4, ponta='redondo')  # encontra a cabeça e a tinta enche o canto
-    if not cheio:
-        return U([sq, cabeca, haste])
-    placa = arredonda(quadrado_arredondado(3, 3, 21, 21, 5).intersection(meio_plano(5.25)), 1)
-    placa = placa.difference(tubo([(10.5, 13.5), (30, -6)], W4, ponta='redondo'))
-    return U([placa, cabeca])
-
 def luz_seta(cheio=False):
     if not cheio:
         return U([tubo([(12, 5), (19, 12), (12, 19)], W4, ponta='redondo', canto='redondo'), tubo([(4, 12), (19, 12)], W4, ponta='redondo')])
     tri = Polygon([(11, 5), (19, 12), (11, 19)]).buffer(W4 / 2, join_style='round', quad_segs=Q)
     return U([tri, tubo([(4, 12), (12, 12)], W4, ponta='redondo')])
-
-def luz_local(cheio=False):
-    cx, cy, r = 12, 8.5, 5.25
-    ty = cy + r * math.sqrt(5)                                 # pernas na inclinação 2 para 1, a do A do @
-    tl, al, tr, ar = alfinete(cx, cy, r, ty)
-    contorno = caminho(arco(cx, cy, r, al, ar + 360 if ar < al else ar), (12, ty), tl)
-    ponto = Point(cx, cy).buffer(1.75, quad_segs=Q)
-    if not cheio:
-        eixo = linha(contorno)
-        t = eixo.difference(Point(tl).buffer(2.25, quad_segs=Q)).buffer(W4 / 2, cap_style='round', join_style='round', quad_segs=Q)
-        return U([t, ponto])
-    return Polygon(contorno).buffer(W4 / 2, join_style='round', quad_segs=Q).difference(Point(cx, cy).buffer(2, quad_segs=Q))
 
 def luz_pessoa(cheio=False):
     if not cheio:
@@ -384,44 +241,6 @@ for nome, f in [('link-externo', luz_link), ('seta', luz_seta), ('local', luz_lo
 # ponta; uma faixa de vão, paralela a ele, corta o braço de cima e o fim da haste. O corte sobe para a
 # direita (/), como a barra do @ e a haste do link.
 from shapely import affinity
-
-def faixa_45(c0, c1):
-    """Faixa entre as retas x + y = c0 e x + y = c1 (paralelas ao braço que sobe para a direita)."""
-    return Polygon([(c0 + 60, -60), (c1 + 60, -60), (c1 - 60, 60), (c0 - 60, 60)])
-
-def lado_xy(c, abaixo=True):
-    """Semiplano x + y >= c (abaixo=True, o lado do braço inteiro) ou x + y <= c."""
-    return Polygon([(c + 80, -80), (c - 80, 80), (200, 200)]) if abaixo else Polygon([(c + 80, -80), (c - 80, 80), (-200, -200)])
-
-def fecha(geom, r):
-    """Fecha vãos menores que 2r (dilata e encolhe)."""
-    return geom.buffer(r, quad_segs=Q, join_style='round').buffer(-r, quad_segs=Q, join_style='round')
-
-def seta_cortada(w, vao, ponta=(19, 12), braco=7, inicio=4, fecha_v=True):
-    """Seta para a direita com o corte do Gui. w = traço; vao = largura da faixa; o braço de baixo
-    (x + y constante) fica inteiro. Devolve a geometria e as medidas para o relatório."""
-    px, py = ponta
-    cima, baixo = (px - braco, py - braco), (px - braco, py + braco)
-    cabeca = tubo([cima, ponta, baixo], w, ponta='redondo', canto='redondo')
-    haste = tubo([(inicio, py), ponta], w, ponta='redondo')
-    seta = U([cabeca, haste])
-    borda = px + py - w / 2 * math.sqrt(2)                      # borda de cima do braço inteiro
-    corte = borda - vao * math.sqrt(2)
-    inteiro = seta.intersection(lado_xy(borda, True))
-    resto = seta.intersection(lado_xy(corte, False))
-    if fecha_v:
-        # O V entre a haste e o braço de cima afina até 0,7 no corte (no exemplo também). Abaixo de 2
-        # o vão some em 16 px, então o fundo do V fecha com raio 1 e as duas viram uma peça só.
-        resto = fecha(resto, 1).intersection(lado_xy(corte, False))
-    return U([inteiro, resto])
-
-def gira(geom, quarto):
-    """Gira em torno do centro (12,12), em quartos de volta no sentido do relógio."""
-    return affinity.rotate(geom, 90 * quarto, origin=(12, 12)) if quarto else geom
-
-def espelha_barra(geom):
-    """Espelha na diagonal / que passa pelo centro: (x, y) -> (24 - y, 24 - x)."""
-    return affinity.affine_transform(geom, [0, -1, -1, 0, 24, 24])
 
 AJ = 'luz-negra-ajustes'
 W4C = 4.5   # traço do cheio da seta: o exemplo do Gui mede 4,2 a 4,5
@@ -472,14 +291,6 @@ for nome, (t, c) in setas.items():
     grava(AJ, nome + '-traco', t)
     grava(AJ, nome + '-cheio', c)
 
-def seta_diagonal_b(w, vao, inicio=5.5):
-    """Alternativa da diagonal: o corte continua a subir para a direita (/). A haste fica inteira e
-    passa da ponta, e o vão, paralelo a ela, corta o braço em pé."""
-    px, py = 18.5, 5.5
-    seta = U([tubo([(10.5, py), (px, py), (px, 13.5)], w, ponta='redondo', canto='redondo'), tubo([(inicio, 24 - inicio), (px, py)], w, ponta='redondo')])
-    borda = 24 + w / 2 * math.sqrt(2)
-    corte = borda + vao * math.sqrt(2)
-    return U([seta.intersection(lado_xy(borda, False)), seta.intersection(lado_xy(corte, True))])
 grava(AJ, 'seta-diagonal-traco', seta_diagonal_b(W4, VAO))
 grava(AJ, 'seta-diagonal-cheio', seta_diagonal_b(W4C, VAO, inicio=5.75))
 

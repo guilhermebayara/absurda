@@ -1,0 +1,226 @@
+{
+ "grupos": [
+  {
+   "id": "navegacao",
+   "nome": "Navegação e ação"
+  },
+  {
+   "id": "festa",
+   "nome": "Festa e evento"
+  },
+  {
+   "id": "redes",
+   "nome": "Comunicação e redes"
+  },
+  {
+   "id": "gestao",
+   "nome": "Gestão (Bastidores)"
+  },
+  {
+   "id": "falta",
+   "nome": "O que falta na lista"
+  }
+ ],
+ "icones": [
+  {
+   "grupo": "navegacao",
+   "id": "seta-direita",
+   "nome": "Seta para a direita",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço de baixo fica inteiro e passa da ponta; o vão, paralelo a ele, corta o braço de cima e o fim da haste.",
+   "leitura": "seta, avançar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-esquerda",
+   "nome": "Seta para a esquerda",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço de cima, que sobe para a direita, fica inteiro; o vão corta o de baixo e o fim da haste.",
+   "leitura": "seta, voltar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-cima",
+   "nome": "Seta para cima",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço da esquerda fica inteiro; o vão corta o da direita e o fim da haste.",
+   "leitura": "seta para cima, subir",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-baixo",
+   "nome": "Seta para baixo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço da direita fica inteiro; o vão corta o da esquerda e o fim da haste.",
+   "leitura": "seta para baixo, descer",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-diagonal",
+   "nome": "Seta na diagonal",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A haste sobe para a direita: fica inteira e passa da ponta, e o vão paralelo a ela corta o braço em pé. Corrigida: o braço em pé tem 11 e o deitado 9, e o toco abaixo do vão deixou de ser um ponto.",
+   "leitura": "seta para fora, abrir",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "link-externo",
+   "nome": "Link externo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A haste prolongada abre o canto do quadrado (o exemplo do Gui). A cabeça fica sem o corte da seta: braços curtos demais.",
+   "leitura": "abrir fora, link",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "mais",
+   "nome": "Mais",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: nenhuma linha dele sobe para a direita, e cortar um mais é o que a ABS-14 mostrou que não lê.",
+   "leitura": "mais, adicionar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "menos",
+   "nome": "Menos",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte.",
+   "leitura": "menos, recolher",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "fechar",
+   "nome": "Fechar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Testado com a linha que sobe para a direita inteira e a outra aberta em volta dela: em 24 px lia como %.",
+   "leitura": "fechar, x",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "menu",
+   "nome": "Menu",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte.",
+   "leitura": "menu",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "busca",
+   "nome": "Busca",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O aro abre no alto à direita, numa faixa que sai do centro e sobe para a direita: o brilho do vidro. É a regra dos círculos de vidro (lupa e lente).",
+   "leitura": "busca, lupa",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "filtro",
+   "nome": "Filtro",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: o funil precisa do contorno inteiro para ser lido.",
+   "leitura": "filtro, funil",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "ordenar",
+   "nome": "Ordenar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: braços curtos demais, como no link externo.",
+   "leitura": "ordenar, subir e descer",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "editar",
+   "nome": "Editar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O vão separa a borracha do corpo, na linha da ponteira (em \\, perpendicular ao lápis).",
+   "leitura": "editar, lápis",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "apagar",
+   "nome": "Apagar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A tampa solta do corpo, como se abre uma lixeira; sem o corte em /.",
+   "leitura": "apagar, lixeira",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "copiar",
+   "nome": "Copiar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O papel de trás se abre onde o da frente passa por cima: nasce do contorno do da frente.",
+   "leitura": "copiar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "baixar",
+   "nome": "Baixar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: braços curtos demais.",
+   "leitura": "baixar, download",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "compartilhar",
+   "nome": "Compartilhar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada.",
+   "leitura": "compartilhar, enviar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "confirmar",
+   "nome": "Confirmar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Testado com a regra da seta (a perna longa inteira passa do vértice e o vão corta a curta): em 16 px a perna curta virava um ponto, mesmo mais longa.",
+   "leitura": "confirmar, ok",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "voltar",
+   "nome": "Voltar",
+   "marca": "sai",
+   "motivo": "Repetido: no site, voltar é a seta para a esquerda. A seta em curva lê como \"desfazer\", que o site não tem.",
+   "corte": "Sem corte: braços curtos demais.",
+   "leitura": "desfazer, voltar",
+   "nota": ""
+  }
+ ]
+}
