@@ -497,3 +497,9 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   mesmo esqueleto, e o cheio marca selecionado e ênfase. As duas propostas passam a variar a dose de
   marca (contida e expressiva). O brief ganhou princípios de construção e uma conferência obrigatória.
   Por quê: a ABS-14 pôs a marca tirando pedaço do ícone, e a leitura se perdeu. (`notas/briefs/icones.md`.)
+- **2026-12-02, ícones: a ideia vem da festa e a logo aparece nas oportunidades (Gui).** Depois da ABS-15, o
+  ponto de partida deixa de ser a "lógica da logo" e passa a ser uma ideia concreta da festa (neon, fita e
+  adesivo, carimbo). A logo entra pelo corte que nasce de dentro do ícone, como nas letras cortadas no ângulo
+  do @. Exemplo do Gui: no link externo, o corpo da seta corta o quadrado e a cabeça completa o canto.
+  Próximo passo é só conceito (ABS-16). Por quê: as três rodadas partiram de algo abstrato e saíram
+  amadoras. (`notas/briefs/icones.md`.)

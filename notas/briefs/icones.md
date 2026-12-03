@@ -98,6 +98,24 @@ Conferência obrigatória, na prévia e no relatório:
    pasta e o capítulo do camarim, a troca dos ícones soltos do site, o script do Bastidores e a
    conferência. A lista final sai da proposta de lista da etapa 1, cortada pelo Gui.
 
+## Virada de 2/12, noite: a ideia vem da festa, e a logo aparece nas oportunidades (Gui)
+
+A ABS-15 (três propostas, PR #27, só referência) melhorou, mas o Gui achou os ícones amadores. O
+motivo: "lógica da logo" é abstrato e não diz como o ícone se parece. O Memórias acerta porque tem uma
+ideia concreta ("rabisco de caneta no verso da foto"). Daqui em diante:
+- **O visual vem de uma ideia da festa.** Candidatas para a exploração: letreiro de neon, fita e
+  adesivo (a fita da Sharon, o crachá, a pulseira), carimbo de entrada.
+- **A logo aparece onde houver oportunidade, sem ser literal.** As letras da logo são cortadas no
+  ângulo do @; nos ícones, o corte também vem de dentro do próprio desenho.
+- **O exemplo do Gui** (`icones-exemplo-link-externo.png`, ao lado deste brief): à esquerda, um link
+  externo comum; à direita, a versão dele. O corte no quadrado é o prolongamento do corpo da seta, e a
+  cabeça da seta completa o canto do quadrado que se abriu. O exemplo mostra a ideia, não o desenho
+  final.
+- **A regra que sai do exemplo:** as peças de um ícone conversam. Um corte continua a direção de outra
+  peça (o corpo da seta atravessa o quadrado), e uma peça completa a outra (a seta fecha o canto). Nada
+  é cortado sem uma linha do próprio ícone que justifique, e a forma de sempre continua lida.
+- O próximo passo é só conceito (ABS-16): as três ideias, quatro ícones cada, com a regra acima.
+
 ## Amostra do conceito (12, igual nas duas propostas, cada um em traço e cheio)
 
 Seta (botão), link externo, mais, fechar, local, câmera (crédito de foto), data, ingresso, Instagram,
