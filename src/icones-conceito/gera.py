@@ -156,7 +156,7 @@ def neon_link(cheio=False):
 def neon_seta(cheio=False):
     if not cheio:
         cabeca = tubo([(12, 5), (19, 12), (12, 19)], ponta='redondo', canto='redondo')
-        haste = tubo([(4, 12), (14.5, 12)], ponta='redondo')
+        haste = tubo([(4, 12), (13, 12)], ponta='redondo')  # 2 de vão até os braços (distância à reta do braço)
         return U([cabeca, haste])
     tri = Polygon([(12, 5), (19, 12), (12, 19)]).buffer(1, join_style='round', quad_segs=Q)
     haste = tubo([(4, 12), (13, 12)], ponta='redondo')
@@ -293,7 +293,7 @@ def carimbo_link(cheio=False):
     haste = tubo([(11.5, 12.5), (19.5, 4.5)], W3)
     if not cheio:
         return gasta(tinta(U([quad, cabeca, haste])), (3, 13, 90), (13, 21))
-    placa = tinta(quadrado_arredondado(3, 3, 21, 21, 5).intersection(meio_plano(5)))
+    placa = tinta(quadrado_arredondado(3, 3, 21, 21, 5).intersection(meio_plano(4.9)))
     placa = placa.difference(tubo([(11.5, 12.5), (30, -6)], 2.4))
     return gasta(U([placa, tinta(cabeca)]), (3, 13, 90), (13, 21))
 
@@ -327,3 +327,53 @@ def carimbo_pessoa(cheio=False):
 for nome, f in [('link-externo', carimbo_link), ('seta', carimbo_seta), ('local', carimbo_local), ('pessoa', carimbo_pessoa)]:
     grava('carimbo', nome + '-traco', f())
     grava('carimbo', nome + '-cheio', f(True))
+
+# ---------- ideia 4: carimbo de luz negra (meio-termo entre neon e carimbo) ----------
+# O carimbo de tinta UV no pulso, que acende na luz negra da pista. Do neon vem o tubo: ponta redonda,
+# curva no lugar do canto. Do carimbo vem o peso e a tinta: traço de 2,5 (entre o 2 do neon e o 3 do
+# carimbo), peças que se encontram e se enchem no encontro, e o cheio como forma natural. O único vão
+# é o que a logo manda (a haste prolongada no link, a abertura do @ no alfinete) e o que separa
+# cabeça e corpo. Bordas de fora nas linhas da grade (3 e 21 no quadrado, 2 no alto do círculo).
+W4 = 2.5
+
+def luz_link(cheio=False):
+    quad = linha(quadrado_aberto(4.25, 3.75, 10))
+    diag = linha([(-10, 34), (34, -10)])                       # a haste prolongada (x + y = 24)
+    sq = corta_tubo(quad, diag, 2, W4)
+    cabeca = tubo([(15, 4.25), (19.75, 4.25), (19.75, 9)], W4, ponta='redondo', canto='redondo')
+    haste = tubo([(10.5, 13.5), (19.75, 4.25)], W4, ponta='redondo')  # encontra a cabeça e a tinta enche o canto
+    if not cheio:
+        return U([sq, cabeca, haste])
+    placa = arredonda(quadrado_arredondado(3, 3, 21, 21, 5).intersection(meio_plano(5.25)), 1)
+    placa = placa.difference(tubo([(10.5, 13.5), (30, -6)], W4, ponta='redondo'))
+    return U([placa, cabeca])
+
+def luz_seta(cheio=False):
+    if not cheio:
+        return U([tubo([(12, 5), (19, 12), (12, 19)], W4, ponta='redondo', canto='redondo'), tubo([(4, 12), (19, 12)], W4, ponta='redondo')])
+    tri = Polygon([(11, 5), (19, 12), (11, 19)]).buffer(W4 / 2, join_style='round', quad_segs=Q)
+    return U([tri, tubo([(4, 12), (12, 12)], W4, ponta='redondo')])
+
+def luz_local(cheio=False):
+    cx, cy, r = 12, 8.5, 5.25
+    ty = cy + r * math.sqrt(5)                                 # pernas na inclinação 2 para 1, a do A do @
+    tl, al, tr, ar = alfinete(cx, cy, r, ty)
+    contorno = caminho(arco(cx, cy, r, al, ar + 360 if ar < al else ar), (12, ty), tl)
+    ponto = Point(cx, cy).buffer(1.75, quad_segs=Q)
+    if not cheio:
+        eixo = linha(contorno)
+        t = eixo.difference(Point(tl).buffer(2.25, quad_segs=Q)).buffer(W4 / 2, cap_style='round', join_style='round', quad_segs=Q)
+        return U([t, ponto])
+    return Polygon(contorno).buffer(W4 / 2, join_style='round', quad_segs=Q).difference(Point(cx, cy).buffer(2, quad_segs=Q))
+
+def luz_pessoa(cheio=False):
+    if not cheio:
+        torso = tubo(arco(12, 21, 6.75, 180, 360), W4, ponta='redondo')
+        cab = Point(12, 6.5).buffer(3 + W4 / 2, quad_segs=Q).difference(Point(12, 6.5).buffer(3 - W4 / 2, quad_segs=Q))
+        return U([torso, cab])
+    corpo = arredonda(Polygon(arco(12, 21, 8, 180, 360)).buffer(0), 1)
+    return U([corpo, Point(12, 6.5).buffer(4.25, quad_segs=Q)])
+
+for nome, f in [('link-externo', luz_link), ('seta', luz_seta), ('local', luz_local), ('pessoa', luz_pessoa)]:
+    grava('luz-negra', nome + '-traco', f())
+    grava('luz-negra', nome + '-cheio', f(True))

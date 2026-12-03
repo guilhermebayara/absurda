@@ -1,5 +1,5 @@
 ---
-// Página temporária da ABS-16 (só na branch tst-icones-ideias): três ideias da festa para a família de
+// Página temporária da ABS-16 (só na branch tst-icones-ideias): três ideias da festa e um meio-termo para a família de
 // ícones, quatro ícones cada, em traço e cheio. Sem índice, fora do sitemap e sem link de outra página.
 // Os SVGs saem de src/icones-conceito/gera.py. Nada daqui vai para a homologação.
 import Base from '../layouts/Base.astro';
@@ -25,7 +25,7 @@ const IDEIAS = [
     id: 'neon', n: 1, nome: 'Letreiro de neon',
     vem: 'O letreiro aceso na parede da festa. Um tubo só, que dobra em curva e nunca encosta em outro tubo: onde chega perto, para a 2 de distância, como o tubo que entra no suporte.',
     regras: [
-      'Tubo de 2, ponta redonda, curva no lugar do canto (raio 4 no quadrado, 1,5 na cabeça da seta).',
+      'Tubo de 2, ponta redonda, curva no lugar do canto (raio 4 no quadrado, 1,5 na cabeça do link).',
       'Peça não encosta em peça. O vão entre duas pontas redondas é de 2.',
       'O vão fica onde uma linha do próprio ícone manda: a haste prolongada corta o canto do quadrado; a perna do alfinete encontra o anel e ali ele se abre, como o anel do @; os ombros abrem a cabeça.',
       'Cheio: a placa acesa. O miolo vira uma peça só, com os cantos redondos, e a haste fica vazada.',
@@ -57,6 +57,18 @@ const IDEIAS = [
     logo: 'O alfinete tem a ponta do A do @. No link, a faixa sem tinta é a haste prolongada. Fora isso, a logo quase não aparece: o peso fala mais alto que o corte.',
     falhou: 'Borda gasta: mordida redonda e raspão raso pareciam defeito em 96 px; a borda tremida comia os vãos de 2 e sumia em 24 px. Sem o gasto, a ideia vira "ícone negrito", e o carimbo se perde.',
   },
+  {
+    id: 'luz-negra', n: 4, nome: 'Carimbo de luz negra',
+    vem: 'O meio-termo entre o neon e o carimbo: o carimbo de tinta UV no pulso, que acende na luz negra da pista. Do neon vem o tubo de ponta redonda; do carimbo, o peso e a tinta que enche onde as peças se encontram.',
+    regras: [
+      'Traço de 2,5, entre o 2 do neon e o 3 do carimbo. Ponta redonda e curva no lugar do canto, como no neon.',
+      'Peça encontra peça e a tinta enche o encontro, como no carimbo: a haste chega na cabeça, a seta é uma peça só.',
+      'Só há vão onde a logo manda ou onde a leitura pede: a haste prolongada abre o canto do quadrado, o alfinete se abre onde a perna encontra o anel, como o @, e a cabeça fica solta do corpo. Vão de 2.',
+      'Cheio: o do carimbo, com o canto redondo do neon (raio 1). O miolo entra inteiro e só o que a leitura pede fica vazado.',
+    ],
+    logo: 'A haste prolongada abre o canto do link, como no exemplo do Gui. O alfinete tem a ponta do A do @ e se abre como o anel do @.',
+    falhou: 'O primeiro link tinha a haste solta, como no neon, e a seta parecia de outra família; a haste passou a encostar na cabeça. O traço de 2,5 deixa as bordas internas fora da grade (em .25 e .75): em 24 px a borda fica um pouco mais macia que no neon e no carimbo.',
+  },
 ];
 
 // Contraste: o ícone usa a cor do texto (currentColor). Conta de scripts/cores-temas.mjs, em todos os temas.
@@ -80,19 +92,20 @@ const LEITURA: Record<string, Record<string, string>> = {
   neon: { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim)' },
   fita: { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim; de camisa)' },
   carimbo: { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim)' },
+  'luz-negra': { 'link-externo': 'abrir fora, link (sim)', seta: 'seta, avançar (sim)', local: 'local, mapa (sim)', pessoa: 'pessoa, perfil (sim)' },
 };
 
 const grade = `<svg class="guia" viewBox="0 0 24 24" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<path d="M${i} 0V24M0 ${i}H24" stroke-opacity="${[2, 12, 22].includes(i) ? 0.45 : 0.14}"/>`).join('')}<circle cx="12" cy="12" r="10"/><rect x="3" y="3" width="18" height="18"/><rect x="2" y="4" width="20" height="16"/><rect x="4" y="2" width="16" height="20"/></svg>`;
 ---
-<Base titulo="Ícones, três ideias" descricao="Conceito da família de ícones da @bsurda: neon, fita e carimbo." tema={CLARO} temas={[CLARO]} semIndice>
+<Base titulo="Ícones, quatro ideias" descricao="Conceito da família de ícones da @bsurda: neon, fita, carimbo e carimbo de luz negra." tema={CLARO} temas={[CLARO]} semIndice>
   <header class="abre abre-cima">
     <h1 class="t-gigante">Ícones</h1>
-    <p class="t-apoio">Três ideias da festa para a família de ícones, quatro ícones em cada, traço e cheio. É conceito: a gente escolhe a ideia antes de desenhar o resto.</p>
+    <p class="t-apoio">Três ideias da festa para a família de ícones e um meio-termo entre o neon e o carimbo, quatro ícones em cada, traço e cheio. É conceito: a gente escolhe a ideia antes de desenhar o resto.</p>
   </header>
 
   <section class="secao" id="lado-a-lado">
     <h2 class="titulo-secao">Lado a lado</h2>
-    <p class="t-apoio">As três ideias em traço, no tamanho real (24 px) e ampliadas, com o exemplo do Gui redesenhado na grade à esquerda.</p>
+    <p class="t-apoio">As quatro ideias em traço, ampliadas e no tamanho real (24 px, traço e cheio), com o exemplo do Gui redesenhado na grade à esquerda.</p>
     <div class="topo">
       <figure class="col">
         <figcaption class="etiqueta">Exemplo do Gui, recalibrado</figcaption>
