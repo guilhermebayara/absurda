@@ -116,6 +116,28 @@ ideia concreta ("rabisco de caneta no verso da foto"). Daqui em diante:
   é cortado sem uma linha do próprio ícone que justifique, e a forma de sempre continua lida.
 - O próximo passo é só conceito (ABS-16): as três ideias, quatro ícones cada, com a regra acima.
 
+## Escolha do Gui depois da ABS-16 (2/12, 23h30)
+
+A ABS-16 (PR #28, rascunho, só referência) mostrou quatro ideias: neon, fita e adesivo, carimbo e uma
+quarta, pedida pelo Gui durante a sessão, o **carimbo de luz negra** (a tinta UV do carimbo no pulso,
+que brilha na luz negra da pista). Prévia: https://tst-icones-ideias.festaabsurda.com/icones-conceito
+- **A família segue a luz negra**, com pequenos ajustes. O primeiro é um corte na seta; o Gui desenha o
+  exemplo, como fez no link externo, e o ajuste parte dele.
+- **Traço de 2,5**, como está. As bordas em .25 e .75 são aceitas como exceção ao princípio 5.
+- **Cheio do link externo:** a placa com o canto chanfrado e a haste vazada, como está.
+- **Sem mistura com a fita.**
+- **O anel do site continua** (o círculo cortado, inspirado no @) e é recriado na lógica da família:
+  mesmo traço e mesma ponta da luz negra, com o corte nascendo de uma linha do próprio desenho. O anel
+  nunca vira círculo inteiro. O anel é o do `Botao.astro`: o anel aberto do @, com a seta no lugar do A.
+
+**Seta (Gui, 3/12, 7h30).** Exemplo em `icones-exemplo-seta.png`, ao lado deste brief: a seta de
+referência à esquerda (o rótulo diz "neon", mas é a seta atual da luz negra; Gui, 3/12) e dois
+conceitos, cada um em traço e cheio. Segue o de cima. O braço de baixo da
+cabeça fica inteiro e passa da ponta; ele corta o braço de cima e o fim da haste com um vão paralelo a
+ele. Esse braço sobe para a direita, na direção da barra do @ e da haste do link externo, então os
+cortes da família seguem a mesma direção. Nas setas em outras direções (cima, baixo, esquerda,
+diagonais), o corte pode mudar de posição, desde que nasça de uma linha da própria seta.
+
 ## Amostra do conceito (12, igual nas duas propostas, cada um em traço e cheio)
 
 Seta (botão), link externo, mais, fechar, local, câmera (crédito de foto), data, ingresso, Instagram,
