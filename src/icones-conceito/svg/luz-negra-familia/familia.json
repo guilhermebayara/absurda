@@ -88,7 +88,7 @@
    "nome": "Mais",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte: nenhuma linha dele sobe para a direita, e cortar um mais é o que a ABS-14 mostrou que não lê.",
+   "corte": "Sem corte: nenhuma linha sobe para a direita, e o mais partido da ABS-14 lia como divisão.",
    "leitura": "mais, adicionar",
    "nota": ""
   },
@@ -98,7 +98,7 @@
    "nome": "Menos",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte.",
+   "corte": "Sem corte: é uma linha só.",
    "leitura": "menos, recolher",
    "nota": ""
   },
@@ -108,7 +108,7 @@
    "nome": "Fechar",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte. Testado com a linha que sobe para a direita inteira e a outra aberta em volta dela: em 24 px lia como %.",
+   "corte": "A linha que sobe para a direita fica inteira; a outra se abre só do lado de cima dela, com o vão de 2,5, como o braço de cima da seta. Aberta dos dois lados, lia como %.",
    "leitura": "fechar, x",
    "nota": ""
   },
@@ -118,7 +118,7 @@
    "nome": "Menu",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte.",
+   "corte": "Sem corte: três linhas paralelas, nenhuma atravessa outra.",
    "leitura": "menu",
    "nota": ""
   },
@@ -128,7 +128,7 @@
    "nome": "Busca",
    "marca": "fica",
    "motivo": "",
-   "corte": "O aro abre no alto à direita, numa faixa que sai do centro e sobe para a direita: o brilho do vidro. É a regra dos círculos de vidro (lupa e lente).",
+   "corte": "O cabo entra até a linha do aro e o abre, com o vão paralelo a ele, como a haste do link externo abre o quadrado. O cabo desce para a direita (\\): o corte segue a linha que existe. No cheio, o aro engrossa para 4,5 (o vidro cheio virava pirulito).",
    "leitura": "busca, lupa",
    "nota": ""
   },
@@ -138,7 +138,7 @@
    "nome": "Filtro",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte: o funil precisa do contorno inteiro para ser lido.",
+   "corte": "Sem corte. Testado em dois lugares: o lado direito prolongado abrindo o canto do bico (o bico virava um Y torto) e o lado direito inteiro cortando a borda de cima, pela regra da seta (lia como Y).",
    "leitura": "filtro, funil",
    "nota": ""
   },
@@ -148,7 +148,7 @@
    "nome": "Ordenar",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte: braços curtos demais, como no link externo.",
+   "corte": "Sem corte. Testado com as setas da família (o corte do Gui em cada cabeça): com braços de 4,5, as pontas viravam pedaços soltos.",
    "leitura": "ordenar, subir e descer",
    "nota": ""
   },
@@ -168,7 +168,7 @@
    "nome": "Apagar",
    "marca": "fica",
    "motivo": "",
-   "corte": "A tampa solta do corpo, como se abre uma lixeira; sem o corte em /.",
+   "corte": "A tampa sobe para a direita e passa inteira; o corpo se abre embaixo dela, com a boca paralela à tampa e o vão de 2,5.",
    "leitura": "apagar, lixeira",
    "nota": ""
   },
@@ -178,7 +178,7 @@
    "nome": "Copiar",
    "marca": "fica",
    "motivo": "",
-   "corte": "O papel de trás se abre onde o da frente passa por cima: nasce do contorno do da frente.",
+   "corte": "O papel de trás é cortado numa reta que sobe para a direita, paralela à diagonal do da frente, como as letras da logo são cortadas no ângulo do @. As pontas cortadas são retas.",
    "leitura": "copiar",
    "nota": ""
   },
@@ -188,7 +188,7 @@
    "nome": "Baixar",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte: braços curtos demais.",
+   "corte": "O braço da direita da seta sobe para a direita; prolongado, ele abre o canto de baixo da bandeja, como a haste do link externo abre o quadrado. A cabeça fica sem o corte da seta: braços curtos demais.",
    "leitura": "baixar, download",
    "nota": ""
   },
@@ -208,7 +208,7 @@
    "nome": "Confirmar",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte. Testado com a regra da seta (a perna longa inteira passa do vértice e o vão corta a curta): em 16 px a perna curta virava um ponto, mesmo mais longa.",
+   "corte": "Sem corte. Testado duas vezes com a regra da seta (a perna longa inteira passa do vértice e o vão corta a curta), a segunda com a perna curta mais longa: em 16 px ela continuava um ponto.",
    "leitura": "confirmar, ok",
    "nota": ""
   },
