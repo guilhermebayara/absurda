@@ -216,10 +216,11 @@ Cloudflare; com gatilho de push, `paths-ignore` de documentação (`notas/**`, `
   fica entre as marcas `>>> conta das cores` e `<<< conta das cores`. Não tire as marcas.
 - `npm run confere:camarim`: confere o ocultamento, o conteúdo de exemplo, os arquivos da marca,
   as peças e os valores WCAG de `/camarim` (ver "Camarim").
-- `npm run confere:calmo`: abre cada página num navegador com movimento reduzido, em celular e
-  desktop, e falha se uma entrada ou um eco ficar escondido ou se algo se mexer sozinho. Usa o
-  Playwright (na primeira vez numa máquina: `npx playwright install chromium`). O que nasce
-  escondido de propósito entra na lista `DE_PROPOSITO` do script.
+- `npm run confere:calmo`: abre cada página no Chromium e o Sobre também no WebKit, com movimento
+  reduzido, em celular e desktop. Falha se uma entrada ou um eco ficar escondido ou se algo se mexer
+  sozinho. No Sobre, também confere se os anos da lista dos Marcos aparecem no celular sem
+  JavaScript. Usa o Playwright (na primeira vez: `npx playwright install chromium webkit`). O que
+  nasce escondido de propósito entra na lista `DE_PROPOSITO` do script.
 - `npm run confere:parede`: abre a Home em várias telas de celular e desktop e falha se alguma
   fileira da parede de palavras não cobrir a tela inteira. No celular cada fileira tem dois grupos
   e não três (com três, o Safari do iPhone ficava sem memória e as palavras piscavam todas

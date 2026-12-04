@@ -5,8 +5,8 @@
 // Com movimento reduzido a animação é desligada, e aí mora o risco: desligar a animação e
 // esquecer de devolver o estado final deixa o conteúdo invisível justamente para quem pediu calma.
 //
-// O que a conferência faz: abre cada página do build num navegador com movimento reduzido, em
-// celular e em desktop, rola do topo ao fim e, a cada parada, falha se encontrar:
+// O que a conferência faz: abre cada página do build no Chromium e o Sobre também no WebKit,
+// com movimento reduzido, em celular e desktop. Rola do topo ao fim e, a cada parada, falha se encontrar:
 //   - entrada ou eco ainda escondido, recortado ou deslocado;
 //   - texto na tela com opacidade zero;
 //   - animação por tempo em curso (as ligadas à rolagem só seguram posição e não contam;
@@ -15,9 +15,10 @@
 //   - erro de script na página.
 // Uma página com achado é aberta de novo: só vale o que se repetir, para carregamento lento de
 // imagem ou fonte não virar alarme falso.
+// No Sobre, também confere se os anos da lista dos Marcos aparecem no celular sem JavaScript.
 //
 // Uso (depois de npm run build):  npm run confere:calmo
-// Precisa do navegador do Playwright. Na primeira vez:  npx playwright install chromium
+// Precisa dos navegadores do Playwright. Na primeira vez:  npx playwright install chromium webkit
 import { createServer } from 'node:http';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
@@ -83,15 +84,8 @@ const servidor = createServer((pedido, resposta) => {
 await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
 const BASE = `http://127.0.0.1:${servidor.address().port}`;
 
-// Navegador. Nas sessões na nuvem ele já vem instalado num caminho fixo.
-let chromium;
-try { ({ chromium } = await import('playwright')); } catch { console.log('Falta o Playwright. Rode npm install.'); process.exit(1); }
-let navegador;
-try { navegador = await chromium.launch(); } catch (erro) {
-  const fixo = '/opt/pw-browsers/chromium';
-  if (existsSync(fixo)) navegador = await chromium.launch({ executablePath: fixo });
-  else { console.log('Não consegui abrir o navegador do Playwright. Rode: npx playwright install chromium\n' + String(erro.message).split('\n')[0]); process.exit(1); }
-}
+let chromium, webkit;
+try { ({ chromium, webkit } = await import('playwright')); } catch { console.log('Falta o Playwright. Rode npm install.'); process.exit(1); }
 
 // Roda dentro da página, a cada parada da rolagem.
 const olha = async ({ deProposito, ignoraMovimento }) => {
@@ -164,25 +158,60 @@ const visita = async (contexto, tela, rota) => {
 };
 
 const problemas = [];
-for (const tela of TELAS) {
-  const contexto = await navegador.newContext({ viewport: { width: tela.largura, height: tela.altura }, isMobile: tela.movel, hasTouch: tela.movel, reducedMotion: 'reduce' });
-  const fila = [...paginas];
-  await Promise.all(Array.from({ length: JUNTAS }, async () => {
-    for (let rota; (rota = fila.shift()) !== undefined;) {
-      const primeira = await visita(contexto, tela, rota);
-      if (primeira.size === 0) continue;
-      const segunda = await visita(contexto, tela, rota);
-      const repetidos = [...primeira].filter((a) => segunda.has(a));
-      if (repetidos.length) problemas.push({ onde: `${rota} (${tela.nome})`, achados: repetidos });
+for (const { motor, rotas, fixo } of [
+  { motor: chromium, rotas: paginas, fixo: '/opt/pw-browsers/chromium' },
+  { motor: webkit, rotas: ['/sobre'] },
+]) {
+  const nome = motor.name();
+  let navegador;
+  try { navegador = await motor.launch(); } catch (erro) {
+    // Nas sessões na nuvem, o Chromium pode vir instalado num caminho fixo.
+    if (fixo && existsSync(fixo)) navegador = await motor.launch({ executablePath: fixo });
+    else {
+      console.log(`Não consegui abrir o ${nome} do Playwright. Rode: npx playwright install ${nome}\n${erro.message}`);
+      process.exit(1);
     }
-  }));
-  await contexto.close();
+  }
+  for (const tela of TELAS) {
+    const viewport = { width: tela.largura, height: tela.altura };
+    const aparelho = { viewport, isMobile: tela.movel, hasTouch: tela.movel };
+    const contexto = await navegador.newContext({ ...aparelho, reducedMotion: 'reduce' });
+    const fila = [...rotas];
+    await Promise.all(Array.from({ length: JUNTAS }, async () => {
+      for (let rota; (rota = fila.shift()) !== undefined;) {
+        const primeira = await visita(contexto, tela, rota);
+        if (primeira.size === 0) continue;
+        const segunda = await visita(contexto, tela, rota);
+        const repetidos = [...primeira].filter((a) => segunda.has(a));
+        if (repetidos.length) problemas.push({ onde: `${rota} (${nome}, ${tela.nome})`, achados: repetidos });
+      }
+    }));
+    await contexto.close();
+
+    if (tela.movel) {
+      const semScript = await navegador.newContext({ ...aparelho, javaScriptEnabled: false });
+      const pagina = await semScript.newPage();
+      try {
+        await pagina.goto(BASE + '/sobre', { waitUntil: 'domcontentloaded' });
+        const anos = await pagina.locator('.marcos-lista .marcos-rotulo').evaluateAll((rotulos) => ({
+          total: rotulos.length,
+          escondidos: rotulos.filter((r) => !r.getClientRects().length).map((r) => r.textContent.trim()),
+        }));
+        const onde = `/sobre (${nome}, celular sem JavaScript)`;
+        if (!anos.total) problemas.push({ onde, achados: ['a lista dos Marcos ficou sem rótulos de ano'] });
+        if (anos.escondidos.length) problemas.push({ onde, achados: [`anos escondidos na lista dos Marcos: ${anos.escondidos.join(', ')}`] });
+      } finally {
+        await semScript.close();
+      }
+    }
+  }
+  await navegador.close();
 }
-await navegador.close();
 servidor.close();
 
 if (problemas.length === 0) {
-  console.log(`Movimento reduzido em ordem: ${paginas.length} páginas, em celular e desktop, sem nada escondido nem em movimento.`);
+  console.log(`Movimento reduzido em ordem: ${paginas.length} páginas no Chromium e Sobre no WebKit, em celular e desktop.`);
+  console.log('Anos da lista dos Marcos visíveis no celular sem JavaScript, no Chromium e no WebKit.');
   process.exit(0);
 }
 problemas.sort((a, b) => a.onde.localeCompare(b.onde));
