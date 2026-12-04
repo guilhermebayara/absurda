@@ -1,6 +1,9 @@
-// A página é um catálogo público pelo endereço direto, com exemplos inventados.
+// O Camarim são três páginas escondidas: /camarim (abertura e índice), /camarim/marca (o manual de
+// marca, mandado a quem é de fora) e /camarim/site (o sistema do site). Públicas pelo endereço
+// direto, com exemplos inventados. Esta conferência roda no build e trava a publicação.
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import { relative, join } from 'node:path';
+import { crc32 } from 'node:zlib';
 import { confereTabelas } from './confere-camarim-tabelas.mjs';
 import { temas } from './cores-temas.mjs';
 
@@ -33,10 +36,18 @@ const entidades = (texto) => texto.replace(/&(?:#(x[\da-f]+|\d+)|(nbsp|amp|quot|
   return { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', dollar: '$' }[nome.toLowerCase()];
 });
 
-if (!existsSync(join(dist, 'camarim.html'))) {
-  console.error('Falta /camarim no build. Rode npm run build.');
-  process.exit(1);
+const PAGINAS = { indice: '/camarim', marca: '/camarim/marca', site: '/camarim/site' };
+const PACOTE = 'absurda-marca.zip';
+for (const caminho of Object.values(PAGINAS)) {
+  if (!existsSync(join(dist, caminho.slice(1) + '.html'))) {
+    console.error(`Falta ${caminho} no build. Rode npm run build.`);
+    process.exit(1);
+  }
 }
+// Ids de cada página e marcas de estilo (data-astro-cid-...) de cada componente.
+const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
+const cids = (html) => new Set([...html.matchAll(/\sdata-astro-cid-([a-z0-9]+)/g)].map(([, cid]) => cid));
+const htmlDe = Object.fromEntries(Object.entries(PAGINAS).map(([parte, caminho]) => [parte, ler(join(dist, caminho.slice(1) + '.html'))]));
 
 const mapa = ler(join(dist, 'sitemap.xml'));
 for (const [, href] of mapa.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
@@ -45,6 +56,7 @@ for (const [, href] of mapa.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
 
 const logos = readdirSync('notas/camarim/logo').filter((nome) => nome.endsWith('.svg'));
 const downloads = logos.flatMap((nome) => [nome, nome.replace('.svg', '-1000.png'), nome.replace('.svg', '-3000.png')]);
+const pastaNoPacote = (nome) => 'absurda-marca/' + (nome.endsWith('.svg') ? 'svg' : nome.endsWith('-1000.png') ? 'png-1000-tela' : 'png-3000-impressao') + '/' + nome;
 for (const nome of logos) {
   const original = readFileSync(join('notas/camarim/logo', nome));
   for (const pasta of ['public/marca', 'dist/marca']) {
@@ -54,13 +66,12 @@ for (const nome of logos) {
 }
 
 function conferePngs(html) {
+  // Cada link de PNG anuncia a medida em data-medida, e o rótulo diz o lado maior.
   const anunciadas = new Map();
-  for (const [versao] of html.matchAll(/<li\b[^>]*\sclass="versao"[^>]*>[\s\S]*?<\/li>/g)) {
-    const medidas = versao.match(/PNG\s+(\d+ × \d+) e (\d+ × \d+) px/);
-    if (!medidas) continue;
-    for (const [, nome, lado] of versao.matchAll(/\shref="\/marca\/([^"]+-(1000|3000)\.png)"/g)) {
-      anunciadas.set(nome, medidas[lado === '1000' ? 1 : 2]);
-    }
+  for (const [tag] of html.matchAll(/<a\b[^>]*>/g)) {
+    const href = atributo(tag, 'href');
+    const nome = href?.match(/^\/marca\/([^"]+-(?:1000|3000)\.png)$/)?.[1];
+    if (nome) anunciadas.set(nome, entidades(atributo(tag, 'data-medida') ?? ''));
   }
   for (const nome of downloads.filter((nome) => nome.endsWith('.png'))) {
     const arquivo = join(dist, 'marca', nome);
@@ -131,29 +142,120 @@ for (const arquivo of listarHtml(dist)) {
 
   const baixaveis = links.filter((tag) => /\sdownload(?:[\s=>]|$)/i.test(tag)).map((tag) => atributo(tag, 'href'));
   for (const href of baixaveis) {
-    if (!href?.startsWith('/marca/') || !downloads.includes(href.slice('/marca/'.length)) || !existsSync(join(dist, href))) problemas.push(`${caminho} aponta para um download ausente.`);
+    if (!href?.startsWith('/marca/') || ![...downloads, PACOTE].includes(href.slice('/marca/'.length)) || !existsSync(join(dist, href))) problemas.push(`${caminho} aponta para um download ausente.`);
   }
-  problemas.push(...confereTabelas(html).map((problema) => `${caminho} · ${problema}`));
 
-  if (caminho === '/camarim') {
+  if (caminho === PAGINAS.marca) {
     conferePngs(html);
-    for (const id of ['indice', 'marca', 'site', 'logo', 'cores-da-marca', 'a-definir', 'temas', 'tipo', 'espaco', 'movimento', 'pecas']) {
-      if (!html.includes(`id="${id}"`)) problemas.push(`Falta a âncora #${id}.`);
+    for (const id of ['indice', 'logo', 'cores-da-marca', 'a-definir']) {
+      if (!html.includes(`id="${id}"`)) problemas.push(`Falta a âncora #${id} na Marca.`);
+    }
+    for (const nome of [...downloads, PACOTE]) {
+      if (!baixaveis.includes('/marca/' + nome)) problemas.push(`Falta o download de ${nome} na Marca.`);
+    }
+    // A Marca vai para quem é de fora: o texto não fala de bastidor.
+    const bastidor = (texto + ' ' + rotulos).match(/\bGui\b|\bABS-\d|\bbuild\b|reposit[oó]rio|\bnotas\/|\bpublic\/|\bsess(?:ão|ões)\b|\bconfere:|\bcommit\b|\bbranch\b/i);
+    if (bastidor) problemas.push(`A Marca fala de bastidor: "${bastidor[0]}".`);
+    // Cada capítulo da Marca fecha com a volta ao índice.
+    for (const [secao] of html.matchAll(/<section\b[^>]*class="secao"[\s\S]*?<\/section>/g)) {
+      if (!/<a\b[^>]*href="#indice"[^>]*>[\s\S]*?Voltar ao índice/.test(secao)) problemas.push('Capítulo da Marca sem volta ao índice.');
+    }
+    // As principais vêm antes e são exatamente duas; as alternativas dizem que não substituem.
+    const principais = html.match(/class="versao versao-principal"/g)?.length ?? 0;
+    const alternativas = html.match(/class="versao versao-alternativa"/g)?.length ?? 0;
+    if (principais !== 2 || alternativas !== logos.length / 2 - 2) problemas.push(`A Marca deve ter 2 versões principais e ${logos.length / 2 - 2} alternativas (tem ${principais} e ${alternativas}).`);
+    if (!/não substituem as principais/.test(texto)) problemas.push('O capítulo Logo precisa dizer que as alternativas não substituem as principais.');
+  }
+
+  if (caminho === PAGINAS.site) {
+    problemas.push(...confereTabelas(html).map((problema) => `${caminho} · ${problema}`));
+    for (const id of ['indice', 'temas', 'tipo', 'espaco', 'movimento', 'pecas', 'arquivos-da-marca']) {
+      if (!html.includes(`id="${id}"`)) problemas.push(`Falta a âncora #${id} no Site.`);
     }
     for (const [, lista] of html.matchAll(/\sdata-pecas="([^"]+)"/g)) {
       for (const peca of lista.split(' ')) faltamPecas.delete(peca);
     }
-    for (const nome of downloads) {
-      if (!baixaveis.includes('/marca/' + nome)) problemas.push(`Falta o download de ${nome}.`);
-    }
+  }
+
+  if (caminho === PAGINAS.indice) {
+    // As âncoras de quando Marca e Site moravam em /camarim levam à rota nova.
+    const lista = html.match(/<script type="application\/json" id="ancoras-da-marca">([\s\S]*?)<\/script>/)?.[1];
+    if (!lista || !/location\.replace\(/.test(html)) problemas.push('Falta em /camarim o redirecionamento das âncoras antigas.');
+    else confereRedirecionamento(JSON.parse(lista));
   }
 }
 
+// Âncoras antigas: as da Marca estão na lista e existem em /camarim/marca; as do Site não estão na
+// lista (vão para /camarim/site) e nenhuma das páginas novas tem âncora que o índice prenderia.
+function confereRedirecionamento(daMarca) {
+  const daPagina = { indice: ids(htmlDe.indice), marca: ids(htmlDe.marca), site: ids(htmlDe.site) };
+  const comuns = new Set([...daPagina.marca].filter((id) => daPagina.site.has(id)));
+  for (const id of daMarca) {
+    if (id !== 'marca' && !daPagina.marca.has(id)) problemas.push(`Âncora antiga #${id} leva à Marca, que não a tem.`);
+    if (daPagina.site.has(id) && !comuns.has(id)) problemas.push(`Âncora #${id} é do Site e está na lista da Marca.`);
+  }
+  for (const id of daPagina.marca) {
+    if (comuns.has(id) || id.endsWith('-titulo')) continue;
+    if (!daMarca.includes(id)) problemas.push(`Âncora #${id} da Marca falta na lista de redirecionamento de /camarim.`);
+  }
+  for (const id of [...daPagina.marca, ...daPagina.site]) {
+    if (!comuns.has(id) && daPagina.indice.has(id)) problemas.push(`Âncora #${id} existe em /camarim e não seria redirecionada.`);
+  }
+}
+
+// Quem abre a Marca não baixa nada da parte Site: nenhum estilo de componente do Site no CSS da
+// Marca, e nenhuma imagem fora da logo.
+const soDoSite = [...cids(htmlDe.site)].filter((cid) => !cids(htmlDe.marca).has(cid));
+const cssDaMarca = [
+  ...[...htmlDe.marca.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(([, css]) => css),
+  ...[...htmlDe.marca.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag)
+    .filter((tag) => atributo(tag, 'rel') === 'stylesheet')
+    .map((tag) => ler(join(dist, atributo(tag, 'href')))),
+].join('\n');
+const vazou = soDoSite.filter((cid) => cssDaMarca.includes('data-astro-cid-' + cid));
+if (!soDoSite.length) problemas.push('Não achei os estilos próprios do Site para comparar com a Marca.');
+if (vazou.length) problemas.push(`A Marca carrega estilos da parte Site (${vazou.join(', ')}).`);
+for (const [tag] of htmlDe.marca.matchAll(/<img\b[^>]*>/g)) {
+  if (!atributo(tag, 'src')?.startsWith('/marca/')) problemas.push(`A Marca carrega uma imagem de fora da logo: ${atributo(tag, 'src')}.`);
+}
+
+// O pacote: um ZIP que se abre, com todos os downloads soltos, cada um igual ao arquivo servido.
+function conferePacote() {
+  const arquivo = join(dist, 'marca', PACOTE);
+  if (!existsSync(arquivo)) return problemas.push(`Falta o pacote ${arquivo}.`);
+  const zip = readFileSync(arquivo);
+  const fim = zip.length - 22;
+  if (fim < 0 || zip.readUInt32LE(fim) !== 0x06054b50) return problemas.push(`${arquivo} não é um ZIP legível.`);
+  const total = zip.readUInt16LE(fim + 10);
+  let posicao = zip.readUInt32LE(fim + 16);
+  const achados = new Map();
+  for (let i = 0; i < total; i++) {
+    if (zip.readUInt32LE(posicao) !== 0x02014b50) return problemas.push(`${arquivo}: diretório do ZIP quebrado.`);
+    const tamanhoNome = zip.readUInt16LE(posicao + 28);
+    const extra = zip.readUInt16LE(posicao + 30);
+    const comentario = zip.readUInt16LE(posicao + 32);
+    achados.set(zip.toString('utf8', posicao + 46, posicao + 46 + tamanhoNome), { crc: zip.readUInt32LE(posicao + 16), tamanho: zip.readUInt32LE(posicao + 24) });
+    posicao += 46 + tamanhoNome + extra + comentario;
+  }
+  const esperados = downloads.map(pastaNoPacote);
+  for (const nome of esperados) {
+    const achado = achados.get(nome);
+    const solto = join(dist, 'marca', nome.split('/').pop());
+    if (!achado) problemas.push(`O pacote não tem ${nome}.`);
+    else if (existsSync(solto)) {
+      const dados = readFileSync(solto);
+      if (achado.crc !== crc32(dados) || achado.tamanho !== dados.length) problemas.push(`${nome} no pacote difere do download solto.`);
+    }
+  }
+  for (const nome of achados.keys()) if (!esperados.includes(nome)) problemas.push(`O pacote tem um arquivo a mais: ${nome}.`);
+}
+conferePacote();
+
 if (faltamPecas.size) problemas.push(`Peças sem amostra: ${[...faltamPecas].join(', ')}.`);
-if (paginas !== 1) problemas.push('O Camarim deve ter uma única página.');
+if (paginas !== 3) problemas.push(`O Camarim deve ter três páginas (${Object.values(PAGINAS).join(', ')}); tem ${paginas}.`);
 
 if (problemas.length) {
   console.error(problemas.join('\n'));
   process.exit(1);
 }
-console.log(`Camarim em ordem: ${paginas} página(s) fora do índice, ${temas.length} temas por página, peças completas, ${logos.length} SVGs oficiais e ${downloads.length} downloads.`);
+console.log(`Camarim em ordem: ${paginas} páginas fora do índice, âncoras antigas redirecionadas, a Marca sem nada do Site, ${temas.length} temas, peças completas, ${logos.length} SVGs oficiais, ${downloads.length} downloads e o pacote com todos.`);

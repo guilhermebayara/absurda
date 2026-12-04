@@ -16,7 +16,7 @@ const dia = (e: Ev) => `${e.data.slice(8, 10)}${e.ate ? ` a ${e.ate.slice(8, 10)
 // (a conta e a etiqueta "em breve" saem do mesmo corte).
 const aindaVai = (e: Ev) => !jaAcabou({ data: `${e.ate ?? e.data}T20:00:00-03:00` });
 interface Props {
-  tituloComo?: 'h2' | 'h5';
+  tituloComo?: 'h2' | 'h4';
   series?: Serie[];
   datas?: Ev[];
   idTitulo?: string;
@@ -33,7 +33,7 @@ const projetos = series.map((s) => {
 <section class="secao faz-wig" aria-labelledby={idTitulo}>
   <Titulo id={idTitulo} class="titulo-secao" data-anima="sobe">O que a WIG faz</Titulo>
   <div class="faz-lista">
-    {projetos.map((s) => <ProjetoWig tituloComo={Titulo === 'h5' ? 'h6' : 'h3'} nome={s.nome} texto={s.texto} nota={s.nota} link={s.link}
+    {projetos.map((s) => <ProjetoWig tituloComo={Titulo === 'h4' ? 'h5' : 'h3'} nome={s.nome} texto={s.texto} nota={s.nota} link={s.link}
       resumoDatas={s.coproducao ? 'Datas' : `${s.feitos} ${s.palavra ?? (s.feitos === 1 ? 'edição' : 'edições')}`} periodo={s.periodo}
       datas={s.eventos.map((e) => ({ nome: e.nome, data: dia(e), local: e.local, url: e.url, breve: aindaVai(e) }))} />)}
   </div>

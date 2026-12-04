@@ -20,21 +20,6 @@ Como usar:
 
 - **Família de ícones da @bsurda (Gui, 2 dez 2026).** Conceito em duas propostas e parada para a
   escolha (ABS-14); depois, a construção da família inteira. Brief em `notas/briefs/icones.md`.
-- **Camarim em duas rotas, Marca para quem é de fora (Gui, 4 dez 2026, crítica ABS-7).**
-  - `/camarim` fica só com a abertura e o índice dos dois cartões. A Marca vai para `/camarim/marca` e o
-    Site para `/camarim/site`, as duas ocultas como hoje (`noindex`, fora do sitemap, sem links de fora).
-    Quem recebe o link da Marca não baixa a parte Site. O `confere:camarim` acompanha. Âncoras antigas
-    (`/camarim#logo` e outras) levam à rota nova.
-  - A Marca fala com quem é de fora: sem bastidor no texto (nome do Gui como quem decide, número de
-    sessão, build, repositório, pastas). Esse bastidor vai para a parte Site ou fica no repositório.
-  - As duas versões principais são as de uso real. As outras quatro são alternativas para cenários
-    específicos e nunca substituem as principais; a página diz isso no topo do capítulo Logo e em cada
-    versão. Os usos de cada uma continuam "a definir" até o Gui especificar.
-  - Downloads: rótulo que diz tamanho e uso (por exemplo "PNG 1000 px, para tela" e "PNG 3000 px, para
-    impressão"), alvo de pelo menos 24 px e peso visual de ação, maior que o "a definir". Um pacote
-    `.zip` com a marca inteira, gerado no build com cache, como os PNGs.
-  - No celular, o desenho de cada versão vem antes da ficha.
-  - Volta ao índice ao fim de cada capítulo, sem nada preso na tela.
 - **Home: a capa do destaque mostra que é tocável (Gui, 4 dez 2026, crítica ABS-7).** A abertura fica
   como está. A capa do painel de destaque já é link para o ingresso; ela ganha um sinal visível de que
   leva ao ingresso, no idioma do site.

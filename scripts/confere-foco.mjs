@@ -202,7 +202,7 @@ try {
         await pg.goto(origem + rota, { waitUntil: 'load' });
         await pg.evaluate(() => document.fonts.ready);
         await pg.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
-        if (rota === '/camarim') await pg.locator('details.paleta').evaluateAll(es => es.forEach(e => { e.open = true; }));
+        if (rota === '/camarim/site') await pg.locator('details.paleta').evaluateAll(es => es.forEach(e => { e.open = true; }));
         if (!await percorrer(pg, contexto)) throw new Error('Nenhum elemento recebeu foco por Tab.');
         const abre = pg.locator('.menu-abre');
         if (await abre.isVisible()) {

@@ -214,8 +214,8 @@ Cloudflare; com gatilho de push, `paths-ignore` de documentação (`notas/**`, `
   pessoa, sair da regra de contraste. Olha também as cores que a página calcula (subtema vivo,
   `--destaque-texto`, `--suave`, `--enfeite`), executando o próprio trecho de `Base.astro` que
   fica entre as marcas `>>> conta das cores` e `<<< conta das cores`. Não tire as marcas.
-- `npm run confere:camarim`: confere o ocultamento, o conteúdo de exemplo, os arquivos da marca,
-  as peças e os valores WCAG de `/camarim` (ver "Camarim").
+- `npm run confere:camarim`: confere o ocultamento, o conteúdo de exemplo, os arquivos e o pacote da
+  marca, as âncoras antigas, as peças e os valores WCAG das três páginas do Camarim (ver "Camarim").
 - `npm run confere:calmo`: abre cada página num navegador com movimento reduzido, em celular e
   desktop, e falha se uma entrada ou um eco ficar escondido ou se algo se mexer sozinho. Usa o
   Playwright (na primeira vez numa máquina: `npx playwright install chromium`). O que nasce
@@ -361,21 +361,43 @@ projetos vivos, da altura dos adormecidos e ao lado deles no desktop (nunca maio
 
 ## Camarim
 
-- `/camarim` é estático, com `noindex`, fora do sitemap e sem links de outras páginas. Desenho da ABS-5
-  (27 nov 2026): abre como as páginas internas (título gigante com eco e frase de apoio) e um índice em
-  dois cartões sólidos, um por parte. Cada parte começa com uma faixa, o título gigante com eco embaixo
-  (como "Já rolou" na Agenda) e a lista dos seus capítulos. Capítulo é uma `.secao` com `titulo-secao`
-  numerado, uma frase em `t-apoio`, o conteúdo e as regras no fim, com a barra inclinada na frente.
-- **Duas partes, duas pastas.** `src/pages/camarim.astro` só abre a página e monta o índice. A Marca
-  mora em `src/components/camarim/marca/` e o Site em `src/components/camarim/site/`, cada uma com o
-  seu `capitulos.ts`, dados e estilos, sem nada em comum. Para virarem duas páginas, basta mover cada
-  pasta para uma rota. Âncoras: `#marca`, `#site` e as de cada capítulo.
+- O Camarim são três páginas estáticas, com `noindex`, fora do sitemap e sem links de outras páginas
+  (ABS-20, 4 dez 2026): `/camarim` (abertura e índice em dois cartões sólidos, um por parte),
+  `/camarim/marca` e `/camarim/site`. Cada parte abre como as páginas internas (faixa, etiqueta
+  "Camarim" com link para o índice, título gigante com eco em `h1` e frase de apoio) e lista os seus
+  capítulos num `nav#indice`. Capítulo é uma `.secao` com `titulo-secao` (`h2`) numerado, uma frase em
+  `t-apoio`, o conteúdo, as regras no fim, com a barra inclinada na frente, e um link "Voltar ao índice"
+  para `#indice`, comum, sem nada preso na tela.
+- **Duas partes, duas pastas, duas rotas.** `src/pages/camarim.astro` só abre o Camarim e monta o índice;
+  `src/pages/camarim/marca.astro` e `site.astro` só chamam a parte. A Marca mora em
+  `src/components/camarim/marca/` e o Site em `src/components/camarim/site/`, cada uma com o seu
+  `capitulos.ts` e estilos. Quem abre a Marca não baixa nada do Site: nenhum estilo, script ou imagem.
+  O Site lê os dados da Marca (`marca/dados.ts`) no capítulo "Arquivos da marca"; a Marca nunca lê o Site.
+- **Âncoras antigas.** De quando as duas partes moravam em `/camarim`: um script pequeno de
+  `camarim.astro` lê a âncora e redireciona. As da Marca estão em `ancorasDaMarca` (`marca/dados.ts`,
+  tiradas dos capítulos e das versões) e vão para `/camarim/marca`; qualquer outra que não exista no
+  índice vai para `/camarim/site`. `#marca` e `#site` levam ao topo da parte. Sem JavaScript, o índice
+  aparece normalmente. Âncora nova na Marca entra na lista sozinha se for capítulo ou versão; outra
+  qualquer precisa entrar à mão (o `confere:camarim` avisa).
+- **A Marca fala com quem é de fora.** É a versão web do manual de marca e o link mandado a quem precisa
+  dos arquivos. Texto no tom de `notas/tom.md`, sem bastidor: nada de nome de quem decide, sessão,
+  build, repositório ou pasta. O que serve para quem constrói fica no capítulo "Arquivos da marca" do
+  Site. "O que falta definir" é curto e é o último capítulo.
+- **Principais e alternativas.** As duas versões principais (Completo e Arroba) são as de uso real; as
+  outras quatro são alternativas para cenários específicos e nunca substituem as principais. A página
+  diz isso no topo do capítulo Logo e em cada versão, e o peso mostra a diferença: principais com a
+  linha inteira e prancha grande, alternativas duas por linha no desktop, com prancha e nome menores.
+- **Downloads.** Cada arquivo é uma linha de ação com rótulo que diz formato, tamanho e uso ("SVG, vetor
+  original", "PNG 1000 px, para tela", "PNG 3000 px, para impressão"), a medida exata em `data-medida` e
+  alvo de pelo menos 44 px de altura. Pesa mais que o "A definir", que é informação. O botão principal do
+  capítulo baixa o pacote `/marca/absurda-marca.zip`, com os 36 arquivos em três pastas (`svg`,
+  `png-1000-tela`, `png-3000-impressao`). No celular, o desenho de cada versão vem antes da ficha.
 - **Versão de logo:** guarde os SVGs oficiais escuro e branco em `notas/camarim/logo/`, copie para
-  `public/marca/` sem edição e acrescente a versão na lista de `marca/Marca.astro` (nome, categoria e
-  uma frase que descreve o desenho, nunca o uso). O build gera PNGs transparentes de 1000 e 3000 px
-  pelo `scripts/logos-camarim.mjs`, com cache em `node_modules/.astro/absurda-logos`. Uso, área de
-  proteção, tamanho mínimo e o que não fazer ficam em "O que falta definir" até o Gui decidir; cada
-  versão diz "Quando usar: a definir".
+  `public/marca/` sem edição e acrescente a versão em `marca/dados.ts` (nome, principal ou alternativa e
+  uma frase que descreve o desenho, nunca o uso). O build gera os PNGs transparentes de 1000 e 3000 px e
+  o pacote pelo `scripts/logos-camarim.mjs`, com cache em `node_modules/.astro/absurda-logos`. Uso, área
+  de proteção, tamanho mínimo, o que não fazer e as cores de impressão ficam em "O que falta definir"
+  até o Gui decidir; cada versão diz "Quando usar: a definir".
 - **Cor e contraste:** tudo sai de `scripts/cores-temas.mjs`, que executa o trecho marcado de
   `Base.astro`, a mesma conta do `confere:temas`. Lá moram também os nomes de cada par (`USOS`) e de
   cada paleta (`PALETAS`): paleta ou par novo precisa de nome nos dois. "Provar um tema" e "Comparar um
@@ -389,8 +411,11 @@ projetos vivos, da altura dos adormecidos e ao lado deles no desktop (nunca maio
   uma linha de uso. O seletor de Peças troca o tema de todas as amostras; use as capas de
   `public/exemplos/` e dados fictícios. Componentes desligados moram em `src/components/guardado/`.
 - **Conferência:** `npm run confere:camarim` lê o HTML depois do build e trava a publicação se
-  falharem o ocultamento, a triagem de nomes e conteúdo privado, os downloads oficiais, as amostras
-  ou as tabelas de contraste (mesma razão, mesma coluna, mesmo nome de uso que o `confere:temas`).
+  falharem o ocultamento das três páginas, a triagem de nomes e conteúdo privado, os downloads oficiais
+  e o pacote (um ZIP legível com cada download igual ao solto), as âncoras e o redirecionamento das
+  antigas, a Marca sem bastidor no texto, sem estilo nem imagem do Site, com as duas principais, a frase
+  das alternativas e a volta ao índice em cada capítulo, as amostras ou as tabelas de contraste (mesma
+  razão, mesma coluna, mesmo nome de uso que o `confere:temas`).
 - Capturas da página ficam fora do repositório.
 
 ## Contato (do Gui, 22 nov 2026)
@@ -470,6 +495,10 @@ números de antes estão em `notas/leveza-auditoria.md` (Sessão J); as correç�
     na prévia `homologa`. Cada prévia nomeada tem a sua configuração; ao criar outra, repita. Na base,
     salvar sem "Apply to existing Previews", que pode levar a base (sem o token do Shotgun) para a
     homologação.
+  - Downloads da Marca (`scripts/logos-camarim.mjs`): os PNGs de 1000 e 3000 px e o pacote
+    `absurda-marca.zip` (uns 2,2 MB, 36 arquivos) saem dos SVGs oficiais a cada build, com cache em
+    `node_modules/.astro/absurda-logos`: sem mudança na logo, o build só copia. O pacote existe para
+    quem é de fora baixar a marca inteira num link só, sem 36 cliques. Não roda com `SEM_FOTOS=1`.
   - Chamadas externas no build: a produção (`/estado.json`, guarda), as listas do Shotgun e uma capa
     pequena de cada evento futuro, para as cores. Nada mais (a "segunda imagem" saiu em 23 nov 2026).
 - **Fotos:** toda foto passa por `foto()` (ver "Fotos, ícones e prévia de compartilhamento"),

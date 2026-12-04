@@ -1,18 +1,16 @@
 ---
-// Página escondida da marca e do sistema visual (CLAUDE.md, "Camarim"). Esta rota só abre a página
-// e aponta para as duas partes. Marca e Site moram cada uma na sua pasta, com dados e estilos
-// próprios, para virarem duas páginas quando o Gui decidir: basta mover cada parte para o seu endereço.
+// Página escondida da marca e do sistema visual (CLAUDE.md, "Camarim"). Esta rota só abre o Camarim
+// e aponta para as duas partes, cada uma no seu endereço: /camarim/marca e /camarim/site.
 import Base from '../layouts/Base.astro';
-import Marca from '../components/camarim/marca/Marca.astro';
-import Site from '../components/camarim/site/Site.astro';
 import { capitulos as daMarca } from '../components/camarim/marca/capitulos';
+import { ancorasDaMarca } from '../components/camarim/marca/dados';
 import { capitulos as doSite } from '../components/camarim/site/capitulos';
 import { TEMAS_DO_SITE } from '../lib/temas';
 import { temas } from '../../scripts/cores-temas.mjs';
 
 const partes = [
-  { id: 'marca', nome: 'Marca', texto: 'A logo em todas as versões, as duas cores e o que ainda falta decidir.', capitulos: daMarca },
-  { id: 'site', nome: 'Site', texto: `Cor e contraste dos ${temas.length} temas, tipo, espaço, movimento e cada peça do site.`, capitulos: doSite },
+  { id: 'marca', rota: '/camarim/marca', nome: 'Marca', texto: 'A logo em todas as versões, as duas cores e o que ainda falta decidir.', capitulos: daMarca },
+  { id: 'site', rota: '/camarim/site', nome: 'Site', texto: `Cor e contraste dos ${temas.length} temas, tipo, espaço, movimento e cada peça do site.`, capitulos: doSite },
 ];
 ---
 <Base titulo="Camarim" descricao="A marca e o sistema visual da @bsurda." tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
@@ -22,22 +20,37 @@ const partes = [
   </header>
   <nav class="indice" id="indice" aria-label="Índice do Camarim">
     <ol>
-      {partes.map(({ id, nome, texto, capitulos }, i) => (
+      {partes.map(({ id, rota, nome, texto, capitulos }, i) => (
         <li class:list={['parte', 'parte-' + id]}>
           <p class="etiqueta">Parte {i + 1}</p>
-          <a class="parte-nome" href={'#' + id}>{nome}</a>
+          <a class="parte-nome" href={rota}>{nome}</a>
           <p class="parte-texto">{texto}</p>
           <ol class="parte-capitulos">
             {capitulos.map(({ id: ancora, titulo }, n) => (
-              <li><a href={'#' + ancora}><span class="etiqueta">{String(n + 1).padStart(2, '0')}</span>{titulo}</a></li>
+              <li><a href={`${rota}#${ancora}`}><span class="etiqueta">{String(n + 1).padStart(2, '0')}</span>{titulo}</a></li>
             ))}
           </ol>
         </li>
       ))}
     </ol>
   </nav>
-  <Marca />
-  <Site />
+  <script type="application/json" id="ancoras-da-marca" set:html={JSON.stringify(ancorasDaMarca)} />
+  <script is:inline>
+    // Âncoras de quando Marca e Site moravam aqui (/camarim#logo, /camarim#temas...): cada uma vai para a
+    // rota nova. As da Marca vêm da lista acima; qualquer outra que não seja desta página vai para o Site.
+    // Sem JavaScript, o índice aparece normalmente.
+    (function () {
+      var marca = JSON.parse(document.getElementById('ancoras-da-marca').textContent);
+      function ir() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        if (!id || document.getElementById(id)) return;
+        var rota = marca.indexOf(id) >= 0 ? '/camarim/marca' : '/camarim/site';
+        location.replace(rota + (id === 'marca' || id === 'site' ? '' : '#' + encodeURIComponent(id)));
+      }
+      ir();
+      window.addEventListener('hashchange', ir);
+    })();
+  </script>
 </Base>
 
 <style>
