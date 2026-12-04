@@ -242,7 +242,8 @@ def compartilhar(cheio=False):
     abre = faixa((12, 0), (12, 30), W + 2 * VAO)
     if not cheio:
         return U([seta, tubo(cx, W, canto='redondo', fechado=True).difference(abre.intersection(box(0, 0, 24, 13)))])
-    return U([seta, cheio_de(cx).difference(abre.intersection(box(0, 0, 24, 14.5 + W / 2 + VAO)))])
+    # A abertura leva canto redondo dentro e na boca, como a placa do link externo (arredonda 1).
+    return U([seta, arredonda(cheio_de(cx).difference(abre.intersection(box(0, 0, 24, 14.5 + W / 2 + VAO))), 1)])
 icone(G, 'compartilhar', 'Compartilhar', compartilhar(), compartilhar(True),
       corte='A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada. Cheio refeito do zero: a caixa enche e continua aberta em volta da haste, e a seta fica com o traço, como a cabeça no cheio do link externo (com a seta de 4,5, virava um bloco).',
       leitura='compartilhar, enviar')
