@@ -71,7 +71,7 @@ família de ícones entra com a ABS-19.
 | Enfeite pode ousar no contraste (3:1), texto de leitura não (4,5:1) | Regra do Gui; a parede de palavras da Home depende disso |
 | Recorte da capa do evento em 16:9 no cartão | O Gui aceitou o recorte (20 nov 2026) |
 | Objetos físicos (crachá, pulseira) são sempre sólidos | Regra do Gui (subtema "vivo") |
-| O local do evento sai como o Shotgun manda: só endereço, sem o nome do espaço, ou sem local, não é achado | Escolha de divulgação feita no Shotgun (Gui, 4 dez 2026) |
+| O local do evento sai como o Shotgun manda: só endereço, sem o nome do espaço, não é achado | Escolha de divulgação feita no Shotgun (Gui, 4 dez 2026) |
 
 **Premissas abertas (a sessão pode cavar):**
 
