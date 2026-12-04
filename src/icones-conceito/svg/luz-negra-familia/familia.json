@@ -221,6 +221,156 @@
    "corte": "Sem corte: braços curtos demais.",
    "leitura": "desfazer, voltar",
    "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "data",
+   "nome": "Data",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O canto de baixo se dobra numa reta que sobe para a direita e fica separado pelo vão, como o canto da bandeja no baixar.",
+   "leitura": "calendário, data",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "hora",
+   "nome": "Hora",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O ponteiro curto sobe para a direita; prolongado, ele abre o mostrador, e o círculo não fecha.",
+   "leitura": "relógio, hora",
+   "nota": "No cheio, o ponteiro e a abertura podem ler como um visto."
+  },
+  {
+   "grupo": "festa",
+   "id": "local",
+   "nome": "Local",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O da ABS-16, sem mudança: o contorno se abre onde a perna da esquerda encontra a cabeça.",
+   "leitura": "local, mapa",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "ingresso",
+   "nome": "Ingresso",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O canhoto se destaca numa reta que sobe para a direita: o corte da @bsurda rasga o ingresso.",
+   "leitura": "ingresso, entrada",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "lista",
+   "nome": "Lista",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte, como o menu.",
+   "leitura": "lista de nomes",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "aniversario",
+   "nome": "Aniversário",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Com a vela abrindo a cobertura, o bolo lia como o botão de ligar.",
+   "leitura": "bolo, aniversário",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "musica",
+   "nome": "Música ou DJ",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: o arco já é aberto.",
+   "leitura": "fone, música, DJ",
+   "nota": "Fone no lugar da nota musical: a nota é de toda música; o fone é de quem toca."
+  },
+  {
+   "grupo": "festa",
+   "id": "palco",
+   "nome": "Palco",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: o suporte já é aberto.",
+   "leitura": "microfone, palco",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "drag",
+   "nome": "Drag",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A ponta do batom é cortada na reta que sobe para a direita: a barra da marca no próprio objeto.",
+   "leitura": "batom, drag",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "foto",
+   "nome": "Foto",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: a moldura fechada é o que faz ler foto. No cheio, a montanha e o sol são vazados.",
+   "leitura": "foto, imagem",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "video",
+   "nome": "Vídeo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Filmadora, e não o play numa caixa, que é o desenho do YouTube.",
+   "leitura": "vídeo, filmar",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "camera",
+   "nome": "Câmera",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A lente se abre no alto à direita, no brilho que sobe para a direita, e o círculo não fecha.",
+   "leitura": "câmera, fotografia",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "cracha",
+   "nome": "Crachá",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Em pé e com o furo em cima, como o crachá da @bsurda. Com o cordão em V, lia como TV.",
+   "leitura": "crachá, equipe",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "pulseira",
+   "nome": "Pulseira",
+   "marca": "sai",
+   "motivo": "Não tem uma forma de sempre: em 16 px lia como telefone ou como \"CO\". O ingresso cobre a entrada, e o crachá, a credencial.",
+   "corte": "A fita se abre em volta da trava.",
+   "leitura": "(não se reconhece)",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "bebida",
+   "nome": "Bebida",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado da direita da taça sobe para a direita, fica inteiro e passa da borda; a borda é cortada pelo vão paralelo a ele, como na seta.",
+   "leitura": "drink, bar",
+   "nota": ""
   }
  ]
 }

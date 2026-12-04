@@ -273,8 +273,197 @@ icone(G, 'voltar', 'Voltar', voltar(W), voltar(WC), marca='sai',
       motivo='Repetido: no site, voltar é a seta para a esquerda. A seta em curva lê como "desfazer", que o site não tem.',
       corte='Sem corte: braços curtos demais.', leitura='desfazer, voltar')
 
-if __name__ == '__main__' and 'so' not in sys.argv:
-    pass
+# =====================================================================================
+# 2. Festa e evento
+# =====================================================================================
+G = 'festa'
+
+def contorno(pts, w=W):
+    return tubo(pts, w, canto='redondo', fechado=True)
+
+def corta_canto(geom, c, vao=VAO):
+    """Corte da @bsurda no canto de baixo à direita: uma reta / (x + y = c) separa o canto com um vão."""
+    return U([geom.intersection(lado(c, True)), geom.intersection(lado(c + vao * S2, False))])
+
+# Data: o calendário. O canto de baixo se dobra numa reta / e fica separado pelo vão, como o canto da
+# bandeja no baixar.
+def data(cheio=False):
+    cx = caixa(3.5, 5.5, 20.5, 20.5)
+    arg = U([t([(8, 2.75), (8, 6)]), t([(16, 2.75), (16, 6)])])
+    if not cheio:
+        corpo = U([contorno(cx), t([(3.5, 10.5), (20.5, 10.5)])])
+        return U([arg, corta_canto(corpo, 34)])
+    corpo = cheio_de(cx).difference(box(0, 9.25, 24, 9.25 + VAO))
+    return U([arg, corta_canto(corpo, 34)])
+
+# Hora: o relógio. O ponteiro curto sobe para a direita e, prolongado, abre o mostrador (o brilho).
+def hora(cheio=False):
+    cx, cy, r = 12, 12, 8.25
+    m = (cx + 2.25, cy - 2.25)
+    if not cheio:
+        ponteiros = t([(cx, cy - 3.75), (cx, cy), m])
+        return U([ponteiros, anel_eixo(cx, cy, r).difference(raio((cx, cy), m, VAO))])
+    disco = Point(cx, cy).buffer(r + W / 2, quad_segs=Q * 2)
+    return disco.difference(t([(cx, cy - 3.75), (cx, cy)])).difference(raio((cx, cy), m, W))
+
+def ingresso_eixo():
+    corpo = Polygon(caixa(2.5, 6.25, 21.5, 17.75, 2.5))
+    for x in (2.5, 21.5):
+        corpo = corpo.difference(Point(x, 12).buffer(2.25, quad_segs=Q))
+    return corpo
+
+# Ingresso: o canhoto se destaca numa reta / (o corte da @bsurda).
+def ingresso(cheio=False):
+    e = ingresso_eixo()
+    g = e.buffer(W / 2, join_style='round', quad_segs=Q)
+    if not cheio:
+        g = g.difference(e.buffer(-W / 2, join_style='round', quad_segs=Q))
+    f = faixa((15.5, 12), (16.5, 11), VAO)
+    return g.difference(f)
+
+def lista(cheio=False):
+    if not cheio:
+        return U([U([Point(5, y).buffer(1.75, quad_segs=Q), t([(10, y), (19.5, y)])]) for y in (6, 12, 18)])
+    return U([U([Point(5, y).buffer(2.25, quad_segs=Q), t([(11.75, y), (19.25, y)], WC)]) for y in (5.25, 12, 18.75)])
+
+# Aniversário: o bolo com a vela e o recheio.
+def aniversario(cheio=False):
+    chama = Point(12, 3.25).buffer(1.5, quad_segs=Q)
+    vela = t([(12, 8), (12, 11.5)])
+    cx = caixa(4, 11.5, 20, 20.5, 2.5)
+    if not cheio:
+        return U([chama, vela, contorno(cx), t([(4, 16), (20, 16)])])
+    return U([chama, vela, cheio_de(cx).difference(box(0, 16 - VAO / 2, 24, 16 + VAO / 2))])
+
+def fone(cheio=False):
+    w = WC if cheio else W
+    arco_ = t(caminho((4.5, 15), arco(12, 12.5, 7.5, 180, 360), (19.5, 15)), w)
+    if not cheio:
+        conchas = U([contorno(caixa(4.5, 14, 8.5, 20.5, 2)), contorno(caixa(15.5, 14, 19.5, 20.5, 2))])
+    else:
+        conchas = U([cheio_de(caixa(4.5, 14, 8.5, 20.5, 2)), cheio_de(caixa(15.5, 14, 19.5, 20.5, 2))])
+    return U([arco_, conchas])
+
+def microfone(cheio=False):
+    cap = caixa(9, 2.75, 15, 13.25, 3)
+    suporte = t(caminho(arco(12, 10.5, 7.5, 0, 180)))
+    pe = U([t([(12, 18), (12, 20.75)]), t([(8.5, 20.75), (15.5, 20.75)])])
+    corpo = contorno(cap) if not cheio else cheio_de(cap)
+    return U([corpo, suporte, pe])
+
+# Drag: o batom. A ponta cortada sobe para a direita: é a barra da marca.
+def batom(cheio=False):
+    ponta = [(9.5, 10.75), (9.5, 8), (14.5, 3), (14.5, 10.75)]
+    tubo_ = caixa(6.5, 15.25, 17.5, 21, 2.5)
+    if not cheio:
+        return U([contorno(ponta), contorno(tubo_)])
+    return U([cheio_de(ponta), cheio_de(tubo_)])
+
+# Foto: a moldura com a montanha e o sol. A encosta / da montanha, prolongada, abre o canto de baixo.
+def foto(cheio=False):
+    cx = caixa(3.5, 4.5, 20.5, 19.5)
+    mont = [(3.5, 19.5 - 0.0), (10, 13), (14, 17), (16.5, 14.5), (20.5, 18.5)]
+    sol = Point(15.5, 9.25).buffer(1.5 if not cheio else 1.75, quad_segs=Q)
+    if not cheio:
+        return U([contorno(cx), t([(6.5, 16.5), (10, 13), (14, 17), (16.5, 14.5), (19, 17)]), sol])
+    return cheio_de(cx).difference(sol).difference(t([(6.5, 16.5), (10, 13), (14, 17), (16.5, 14.5), (19, 17)]))
+
+def video(cheio=False):
+    corpo = caixa(2.5, 6.5, 15.5, 17.5, 2.75)
+    lente = [(15.5, 10.25), (21.5, 7), (21.5, 17), (15.5, 13.75)]
+    if not cheio:
+        return U([contorno(corpo), t(lente)])
+    return U([cheio_de(corpo), cheio_de(lente).difference(box(0, 0, 15.5 + W / 2 + VAO - 1.25, 24)).difference(cheio_de(corpo).buffer(VAO))])
+
+def camera(cheio=False):
+    corpo = caixa(3, 6.25, 21, 20.75, 3)
+    topo = t([(8, 6.25), (9.5, 3.75), (14.5, 3.75), (16, 6.25)])
+    cx, cy, r = 12, 13.5, 2.75
+    if not cheio:
+        return U([contorno(corpo), topo, anel_eixo(cx, cy, r).difference(brilho(cx, cy, r))])
+    c = U([cheio_de(corpo), topo.buffer(0)]).union(cheio_de([(8, 6.25), (9.5, 3.75), (14.5, 3.75), (16, 6.25)]))
+    return c.difference(anel_eixo(cx, cy, r).difference(brilho(cx, cy, r)))
+
+# Crachá: o da @bsurda, em pé, com o furo em cima e a pessoa.
+def cracha(cheio=False):
+    cx = caixa(5, 2.5, 19, 22, 3)
+    fenda = t([(10, 7), (14, 7)])
+    cabeca = Point(12, 12.25).buffer(2, quad_segs=Q)
+    ombro = caminho(arco(12, 22, 4.25, 180, 360))
+    if not cheio:
+        return U([contorno(cx), fenda, cabeca, t(ombro)])
+    ombros = Polygon(ombro).buffer(W / 2, join_style='round', quad_segs=Q)
+    return cheio_de(cx).difference(U([fenda, cabeca, ombros.intersection(box(0, 0, 24, 21.25))]))
+
+# Pulseira: a fita da festa vista de lado, com a trava; a fita se abre em volta da trava.
+def pulseira(cheio=False):
+    from shapely import affinity
+    w = WC if cheio else W
+    el = affinity.scale(Point(10.5, 12).buffer(1, quad_segs=Q * 2), 7.5, 5)
+    anel = el.buffer(w / 2, quad_segs=Q).difference(el.buffer(-w / 2, quad_segs=Q))
+    tr = caixa(15, 8, 21, 16, 2)
+    trava = contorno(tr) if not cheio else cheio_de(tr)
+    return U([anel.difference(cheio_de(tr).buffer(VAO, quad_segs=Q)), trava])
+
+# Bebida: a taça. O lado da direita sobe para a direita, fica inteiro e passa da borda; a borda é cortada
+# pelo vão paralelo a ele, como na seta.
+def bebida(cheio=False):
+    w = WC if cheio else W
+    v = (12, 13)
+    lado_d = t([v, (21, 4)], w)
+    if not cheio:
+        resto = t([v, (3.5, 4.5), (20.5, 4.5)], w)
+    else:
+        resto = cheio_de([v, (4, 5), (20, 5)])
+    c = v[0] + v[1]
+    borda = c - w / 2 * S2
+    resto = resto.intersection(lado(borda - VAO * S2, True))
+    haste = U([t([v, (12, 20.25)], w), t([(7.5, 20.25), (16.5, 20.25)], w)])
+    return U([lado_d, resto, haste])
+
+icone(G, 'data', 'Data', data(), data(True),
+      corte='O canto de baixo se dobra numa reta que sobe para a direita e fica separado pelo vão, como o canto da bandeja no baixar.',
+      leitura='calendário, data')
+icone(G, 'hora', 'Hora', hora(), hora(True),
+      corte='O ponteiro curto sobe para a direita; prolongado, ele abre o mostrador, e o círculo não fecha.',
+      leitura='relógio, hora', nota='No cheio, o ponteiro e a abertura podem ler como um visto.')
+icone(G, 'local', 'Local', luz_local(), luz_local(True),
+      corte='O da ABS-16, sem mudança: o contorno se abre onde a perna da esquerda encontra a cabeça.',
+      leitura='local, mapa')
+icone(G, 'ingresso', 'Ingresso', ingresso(), ingresso(True),
+      corte='O canhoto se destaca numa reta que sobe para a direita: o corte da @bsurda rasga o ingresso.',
+      leitura='ingresso, entrada')
+icone(G, 'lista', 'Lista', lista(), lista(True), corte='Sem corte, como o menu.', leitura='lista de nomes')
+icone(G, 'aniversario', 'Aniversário', aniversario(), aniversario(True),
+      corte='Sem corte. Com a vela abrindo a cobertura, o bolo lia como o botão de ligar.',
+      leitura='bolo, aniversário')
+icone(G, 'musica', 'Música ou DJ', fone(), fone(True),
+      corte='Sem corte: o arco já é aberto.', leitura='fone, música, DJ',
+      nota='Fone no lugar da nota musical: a nota é de toda música; o fone é de quem toca.')
+icone(G, 'palco', 'Palco', microfone(), microfone(True),
+      corte='Sem corte: o suporte já é aberto.', leitura='microfone, palco')
+icone(G, 'drag', 'Drag', batom(), batom(True),
+      corte='A ponta do batom é cortada na reta que sobe para a direita: a barra da marca no próprio objeto.',
+      leitura='batom, drag')
+icone(G, 'foto', 'Foto', foto(), foto(True),
+      corte='Sem corte: a moldura fechada é o que faz ler foto. No cheio, a montanha e o sol são vazados.',
+      leitura='foto, imagem')
+icone(G, 'video', 'Vídeo', video(), video(True),
+      corte='Sem corte. Filmadora, e não o play numa caixa, que é o desenho do YouTube.',
+      leitura='vídeo, filmar')
+icone(G, 'camera', 'Câmera', camera(), camera(True),
+      corte='A lente se abre no alto à direita, no brilho que sobe para a direita, e o círculo não fecha.',
+      leitura='câmera, fotografia')
+icone(G, 'cracha', 'Crachá', cracha(), cracha(True),
+      corte='Sem corte. Em pé e com o furo em cima, como o crachá da @bsurda. Com o cordão em V, lia como TV.',
+      leitura='crachá, equipe')
+icone(G, 'pulseira', 'Pulseira', pulseira(), pulseira(True), marca='sai',
+      motivo='Não tem uma forma de sempre: em 16 px lia como telefone ou como "CO". O ingresso cobre a entrada, e o crachá, a credencial.',
+      corte='A fita se abre em volta da trava.', leitura='(não se reconhece)')
+icone(G, 'bebida', 'Bebida', bebida(), bebida(True),
+      corte='O lado da direita da taça sobe para a direita, fica inteiro e passa da borda; a borda é cortada pelo vão paralelo a ele, como na seta.',
+      leitura='drink, bar')
+
 
 json.dump({'grupos': [dict(id=g, nome=n) for g, n in GRUPOS], 'icones': ICONES},
           open(os.path.join(SAI, PASTA, 'familia.json'), 'w'), ensure_ascii=False, indent=1)
