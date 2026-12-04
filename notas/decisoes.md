@@ -514,4 +514,7 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
     contínua sem atalhos, e o bloco de posição fala "a gente".
   Por quê: a crítica mediu que quem chega pela Marca baixa a parte Site inteira, que o ano da barra
   não bate com o marco logo abaixo e que nada mostra que a capa leva ao ingresso.
-
+- **2026-12-04, local do evento como o Shotgun manda (Gui).** Evento só com endereço, sem o nome do
+  espaço, não é problema: é escolha feita na hora de divulgar no Shotgun. Crítica e QA não levantam
+  isso como achado. Por quê: a crítica ABS-7 levantou e virou tarefa para o Gui (GUI-275), que o Gui
+  já tinha respondido antes. (`notas/critica.md`, seção 5.)
