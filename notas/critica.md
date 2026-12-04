@@ -27,8 +27,15 @@ medida de toques e rolagens até a ação principal.
 | Projetos | Menu | Celular e desktop | Entender o que a @bsurda faz além da festa |
 | Parcerias | Marca ou patrocinador, por indicação | Desktop e celular | Ver o que a @bsurda oferece e mandar mensagem pelo Instagram |
 | Sobre | Menu | Celular, iPhone com WebKit | Conhecer a história (Marcos, Trio, Lugares Improváveis) |
+| Camarim | Link direto mandado pelo Gui ou pelo Ed (fica oculto) | Desktop e celular | Achar a versão da logo, a cor ou a peça do site e baixar o que precisa |
 
 Confirmado pelo Gui (27 nov 2026): o Instagram é a origem da maior parte das visitas, e o celular é o aparelho principal.
+
+**Camarim (Gui, 4 dez 2026):** quem usa hoje é o Gui, o Ed e quem faz peça para a festa (equipe e
+designers parceiros). A parte Marca vai ganhar o PDF do manual e virar a versão web do manual de marca
+(GUI-20, depois das regras da logo, GUI-19). Passa a ser o link mandado a qualquer pessoa que precise de
+assets da marca, inclusive de fora. A parte Site segue como referência de construção. O capítulo da
+família de ícones entra com a ABS-19.
 
 ## 3. Objetivos visuais e onde estão escritos
 
