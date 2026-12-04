@@ -336,12 +336,12 @@ def aniversario(cheio=False):
     return U([chama, vela, cheio_de(cx).difference(box(0, 16 - VAO / 2, 24, 16 + VAO / 2))])
 
 def fone(cheio=False):
-    w = WC if cheio else W
-    arco_ = t(caminho((4.5, 15), arco(12, 12.5, 7.5, 180, 360), (19.5, 15)), w)
+    """No cheio, o arco fica com o traço (com 4,5, o fone virava um bloco) e as conchas enchem e crescem."""
+    arco_ = t(caminho((4.5, 15), arco(12, 12.5, 7.5, 180, 360), (19.5, 15)), W)
     if not cheio:
         conchas = U([contorno(caixa(4.5, 14, 8.5, 20.5, 2)), contorno(caixa(15.5, 14, 19.5, 20.5, 2))])
     else:
-        conchas = U([cheio_de(caixa(4.5, 14, 8.5, 20.5, 2)), cheio_de(caixa(15.5, 14, 19.5, 20.5, 2))])
+        conchas = U([cheio_de(caixa(4.25, 13.5, 9, 20.75, 2.25)), cheio_de(caixa(15, 13.5, 19.75, 20.75, 2.25))])
     return U([arco_, conchas])
 
 def microfone(cheio=False):
@@ -438,7 +438,7 @@ icone(G, 'aniversario', 'Aniversário', aniversario(), aniversario(True),
       corte='Sem corte. Com a vela abrindo a cobertura, o bolo lia como o botão de ligar.',
       leitura='bolo, aniversário')
 icone(G, 'musica', 'Música ou DJ', fone(), fone(True),
-      corte='Sem corte: o arco já é aberto.', leitura='fone, música, DJ',
+      corte='Sem corte: o arco já é aberto. Cheio refeito: o arco fica com o traço e as conchas enchem (com o arco de 4,5, virava um bloco).', leitura='fone, música, DJ',
       nota='Fone no lugar da nota musical: a nota é de toda música; o fone é de quem toca.')
 icone(G, 'palco', 'Palco', microfone(), microfone(True),
       corte='Sem corte: o suporte já é aberto.', leitura='microfone, palco')
@@ -542,22 +542,22 @@ def mensagem(cheio=False):
         g = g.difference(e.buffer(-W / 2, join_style='round', quad_segs=Q))
     return g
 
-# Site: o globo. O círculo se abre no alto à direita (o brilho), como a lente da câmera. Cheio: o aro
-# engrossa para 4,5 e o meridiano e o equador ficam com o traço (pintar o globo partia em seis pedaços).
+# Site: o globo. O equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca.
+# Cheio: o aro engrossa para 4,5 e o meridiano e o equador ficam com o traço.
 def site(cheio=False):
     from shapely import affinity
-    cx, cy, r = 12, 12, 8.75 if not cheio else 8.25
+    cx, cy, r = 12, 12, 8.75 if not cheio else 8.5
     w = WC if cheio else W
     mer = affinity.scale(Point(cx, cy).buffer(1, quad_segs=Q * 2), 3.75 if not cheio else 3.25, r)
     meridiano = mer.buffer(W / 2, quad_segs=Q).difference(mer.buffer(-W / 2, quad_segs=Q))
     equador = t([(cx - r, cy), (cx + r, cy)])
     aro = Point(cx, cy).buffer(r + w / 2, quad_segs=Q * 2).difference(Point(cx, cy).buffer(r - w / 2, quad_segs=Q * 2))
-    return U([aro.difference(brilho(cx, cy, r)), meridiano, equador])
+    return U([aro.difference(faixa((0, cy), (24, cy), W + 2 * VAO)), meridiano, equador])
 
 icone(G, 'email', 'E-mail', email(), email(True), corte='Sem corte: nenhuma linha sobe para a direita. A aba fica solta dentro, e o cheio a guarda vazada.', leitura='e-mail, envelope')
 icone(G, 'mensagem', 'Mensagem', mensagem(), mensagem(True), corte='Sem corte. Com o lado do bico abrindo a borda, o balão se desfazia em 16 px.', leitura='mensagem, conversa')
 icone(G, 'site', 'Site', site(), site(True),
-      corte='O círculo se abre no alto à direita, no brilho que sobe para a direita, como a lente da câmera. Cheio: o aro engrossa e as linhas de dentro ficam com o traço (pintar o globo partia em seis pedaços).',
+      corte='Refeito: o equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca (com o brilho no alto, ficava estranho). Cheio: o aro engrossa e as linhas de dentro ficam com o traço.',
       leitura='site, internet')
 
 # =====================================================================================
@@ -613,21 +613,22 @@ def pagamento(cheio=False):
         return U([contorno(cx), faixa_, chip])
     return cheio_de(cx).difference(box(0, 9.75 - VAO / 2, 24, 9.75 + VAO / 2)).difference(chip)
 
+# Saldo: a balança. Refeita do zero (a carteira lia como um C).
 def saldo(cheio=False):
-    cx = caixa(3, 5, 21, 19.5)
-    aba = caixa(14, 9.5, 21, 15, 2)
-    if not cheio:
-        return U([contorno(cx), contorno(aba)])
-    entalhe = U([cheio_de(aba), box(17, 9.5 - W / 2, 24, 15 + W / 2)])
-    return U([cheio_de(cx).difference(entalhe.buffer(VAO, quad_segs=Q)), Point(17.5, 12.25).buffer(1.25, quad_segs=Q)])
+    w = WC if cheio else W
+    def prato(cx):
+        e = caminho(arco(cx, 12, 3, 0, 180))
+        return contorno(e) if not cheio else cheio_de(e)
+    return U([t([(12, 4), (12, 20.5)]), t([(7.5, 20.5), (16.5, 20.5)], w), t([(4, 7), (20, 7)]), prato(4.5), prato(19.5)])
 
-# Pessoa: a cabeça se abre no alto à direita (o brilho), como a lente da câmera.
+# Pessoa: a cabeça se abre no alto à direita (o brilho), como a lente da câmera. No cheio, a cabeça é
+# inteira: o vão num disco cheio parecia erro.
 def pessoa_g(cx=12, hy=7, hr=3.5, ry=21.75, rr=6.75, cheio=False):
     if not cheio:
         cab = anel_eixo(cx, hy, hr).difference(brilho(cx, hy, hr))
         omb = t(caminho(arco(cx, ry, rr, 180, 360)))
     else:
-        cab = Point(cx, hy).buffer(hr + W / 2, quad_segs=Q * 2).difference(brilho(cx, hy, hr - 1.25))
+        cab = Point(cx, hy).buffer(hr + W / 2, quad_segs=Q * 2)
         omb = Polygon(caminho(arco(cx, ry, rr, 180, 360))).buffer(W / 2, join_style='round', quad_segs=Q)
     return U([cab, omb])
 
@@ -651,16 +652,20 @@ def aviso(cheio=False):
     if not cheio:
         tri = corta_seta([bl, a], t([a, br, bl]), ext=0, perto=box(0, 0, 24, 10))
         return U([tri, excl])
-    tri = corta_seta([bl, a], cheio_de([a, br, bl]), ext=0, w=W, perto=box(0, 0, 24, 7.5))
-    return tri.difference(excl)
+    return cheio_de([a, br, bl]).difference(excl)
 
+# Plano: a lista de tarefas, com o visto no lugar do ponto. Refeito do zero (a prancheta lia como
+# documento).
 def plano(cheio=False):
-    cx = caixa(4.5, 4.5, 19.5, 21.5, 3)
-    clip = caixa(8.5, 2.5, 15.5, 6.5, 1.75)
-    linhas = U([t([(9, 12), (15, 12)]), t([(9, 16.5), (12.75, 16.5)])])
+    def visto_(y):
+        return t([(4, y), (5.75, y + 1.5), (9, y - 1.75)])
     if not cheio:
-        return U([contorno(cx).difference(cheio_de(clip).buffer(VAO, quad_segs=Q)), contorno(clip), linhas])
-    return U([cheio_de(cx).difference(cheio_de(clip).buffer(VAO, quad_segs=Q)).difference(linhas), cheio_de(clip)])
+        ys = (5.5, 12, 18.5)
+        return U([visto_(ys[0]), visto_(ys[1]), Point(5.75, ys[2]).buffer(1.25, quad_segs=Q)] +
+                 [t([(13.5, y), (20.5, y)]) for y in ys])
+    ys = (5.25, 12, 18.75)
+    return U([visto_(ys[0]), visto_(ys[1]), Point(5.75, ys[2]).buffer(1.75, quad_segs=Q)] +
+             [t([(14.25, y), (20, y)], WC) for y in ys])
 
 def negociacao(cheio=False):
     w = WC if cheio else W
@@ -679,19 +684,19 @@ icone(G, 'recebido', 'Recebido', recebido(), recebido(True),
       corte='A mesma seta da despesa, entrando: ela desce para a esquerda e a moeda se abre onde ela passa.',
       leitura='entrada, recebido')
 icone(G, 'saldo', 'Saldo', saldo(), saldo(True),
-      corte='Sem corte. No cheio, a aba vira um entalhe com o botão dentro (com a aba solta, a carteira lia como um C).',
-      leitura='carteira, saldo')
+      corte='Sem corte. Refeito do zero: a carteira lia como um C. No cheio, os pratos e a base enchem.',
+      leitura='balança, saldo')
 icone(G, 'pessoa', 'Pessoa', pessoa(), pessoa(True),
-      corte='Refeita: a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha.',
+      corte='Refeita: no traço, a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha. No cheio, a cabeça é inteira: o vão num disco cheio parecia erro.',
       leitura='pessoa, perfil')
 icone(G, 'equipe', 'Equipe', equipe(), equipe(True),
-      corte='A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %.',
+      corte='A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %. No cheio, sem o brilho (parecia erro).',
       leitura='equipe, grupo')
 icone(G, 'aviso', 'Aviso', aviso(), aviso(True),
-      corte='O lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta.',
+      corte='No traço, o lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta. No cheio, sem o corte (parecia uma rachadura).',
       leitura='aviso, atenção', nota='O ponto de exclamação fica a 1,7 dos lados (o mínimo é 2): o triângulo é estreito no alto.')
 icone(G, 'plano', 'Plano', plano(), plano(True),
-      corte='A presilha abre a borda de cima da prancheta, separada pelo vão.', leitura='plano, prancheta')
+      corte='Sem corte, como o menu e a lista. Refeito do zero: a prancheta lia como documento.', leitura='plano, lista de tarefas')
 icone(G, 'negociacao', 'Negociação', negociacao(), negociacao(True),
       corte='Sem corte, como o ordenar: com o corte da seta, as pontas viram pedaços soltos.', leitura='troca, negociação')
 

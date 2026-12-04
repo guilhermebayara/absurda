@@ -288,7 +288,7 @@
    "nome": "Música ou DJ",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte: o arco já é aberto.",
+   "corte": "Sem corte: o arco já é aberto. Cheio refeito: o arco fica com o traço e as conchas enchem (com o arco de 4,5, virava um bloco).",
    "leitura": "fone, música, DJ",
    "nota": "Fone no lugar da nota musical: a nota é de toda música; o fone é de quem toca."
   },
@@ -448,7 +448,7 @@
    "nome": "Site",
    "marca": "fica",
    "motivo": "",
-   "corte": "O círculo se abre no alto à direita, no brilho que sobe para a direita, como a lente da câmera. Cheio: o aro engrossa e as linhas de dentro ficam com o traço (pintar o globo partia em seis pedaços).",
+   "corte": "Refeito: o equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca (com o brilho no alto, ficava estranho). Cheio: o aro engrossa e as linhas de dentro ficam com o traço.",
    "leitura": "site, internet",
    "nota": ""
   },
@@ -498,8 +498,8 @@
    "nome": "Saldo",
    "marca": "fica",
    "motivo": "",
-   "corte": "Sem corte. No cheio, a aba vira um entalhe com o botão dentro (com a aba solta, a carteira lia como um C).",
-   "leitura": "carteira, saldo",
+   "corte": "Sem corte. Refeito do zero: a carteira lia como um C. No cheio, os pratos e a base enchem.",
+   "leitura": "balança, saldo",
    "nota": ""
   },
   {
@@ -508,7 +508,7 @@
    "nome": "Pessoa",
    "marca": "fica",
    "motivo": "",
-   "corte": "Refeita: a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha.",
+   "corte": "Refeita: no traço, a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha. No cheio, a cabeça é inteira: o vão num disco cheio parecia erro.",
    "leitura": "pessoa, perfil",
    "nota": ""
   },
@@ -518,7 +518,7 @@
    "nome": "Equipe",
    "marca": "fica",
    "motivo": "",
-   "corte": "A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %.",
+   "corte": "A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %. No cheio, sem o brilho (parecia erro).",
    "leitura": "equipe, grupo",
    "nota": ""
   },
@@ -528,7 +528,7 @@
    "nome": "Aviso",
    "marca": "fica",
    "motivo": "",
-   "corte": "O lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta.",
+   "corte": "No traço, o lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta. No cheio, sem o corte (parecia uma rachadura).",
    "leitura": "aviso, atenção",
    "nota": "O ponto de exclamação fica a 1,7 dos lados (o mínimo é 2): o triângulo é estreito no alto."
   },
@@ -538,8 +538,8 @@
    "nome": "Plano",
    "marca": "fica",
    "motivo": "",
-   "corte": "A presilha abre a borda de cima da prancheta, separada pelo vão.",
-   "leitura": "plano, prancheta",
+   "corte": "Sem corte, como o menu e a lista. Refeito do zero: a prancheta lia como documento.",
+   "leitura": "plano, lista de tarefas",
    "nota": ""
   },
   {
