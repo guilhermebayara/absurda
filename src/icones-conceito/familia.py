@@ -465,6 +465,276 @@ icone(G, 'bebida', 'Bebida', bebida(), bebida(True),
       leitura='drink, bar')
 
 
+# =====================================================================================
+# 3. Comunicação e redes
+# =====================================================================================
+G = 'redes'
+
+# Redes: o desenho oficial de cada marca (princípio 11), sem mudança. Os arquivos de origem ficam em
+# oficiais/, tirados dos pacotes das marcas (o do YouTube foi convertido do PDF da marca com o pdftocairo).
+import re, io
+import cairosvg
+from PIL import Image
+
+OFICIAIS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oficiais')
+
+def oficial(arquivo, alvo=20):
+    """Põe o desenho oficial da marca na tela de 24, sem mudar nada nele: só escala e centraliza na área
+    útil (alvo), e a cor passa a vir do tema (currentColor)."""
+    txt = open(os.path.join(OFICIAIS, arquivo)).read()
+    vx, vy, vw, vh = [float(v) for v in re.search(r'viewBox="([^"]+)"', txt).group(1).replace(',', ' ').split()]
+    k = 2000 / max(vw, vh)
+    png = cairosvg.svg2png(bytestring=txt.encode(), output_width=round(vw * k), output_height=round(vh * k))
+    x0, y0, x1, y1 = Image.open(io.BytesIO(png)).getchannel('A').getbbox()
+    bx, by, bw, bh = vx + x0 / k, vy + y0 / k, (x1 - x0) / k, (y1 - y0) / k
+    s = alvo / max(bw, bh)
+    tx, ty = 12 - s * (bx + bw / 2), 12 - s * (by + bh / 2)
+    caminhos = []
+    for m in re.finditer(r'<path\b([^>]*?)/?>', txt):
+        at = m.group(1)
+        d = re.search(r'\sd="([^"]+)"', at).group(1)
+        tr = re.search(r'transform="([^"]+)"', at)
+        fr = re.search(r'fill-rule="([^"]+)"', at)
+        extra = (f' transform="{tr.group(1)}"' if tr else '') + (f' fill-rule="{fr.group(1)}"' if fr else '')
+        caminhos.append(f'<path{extra} d="{d}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+            f'<g transform="matrix({s:.6f} 0 0 {s:.6f} {tx:.4f} {ty:.4f})">{"".join(caminhos)}</g></svg>\n')
+
+def grava_oficial(id_, svg):
+    """O oficial tem uma versão só: vale para o traço e para o cheio."""
+    os.makedirs(os.path.join(SAI, PASTA), exist_ok=True)
+    for v in ('traco', 'cheio'):
+        open(os.path.join(SAI, PASTA, f'{id_}-{v}.svg'), 'w').write(svg)
+
+def rede(id_, nome, arq, nota):
+    grava_oficial(id_, oficial(arq))
+    ICONES.append(dict(grupo=G, id=id_, nome=nome, marca='fica', motivo='',
+                       corte='Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.',
+                       leitura=nome, nota=nota))
+
+rede('instagram', 'Instagram', 'instagram.svg',
+     'Glifo preto do pacote da marca. A cor do tema vale: a marca aceita qualquer cor sólida. Tamanho mínimo da marca: 29 px; em 16 e 24 px fica abaixo.')
+rede('tiktok', 'TikTok', 'tiktok.svg',
+     'Nota simplificada oficial (2025). A marca só aceita preto ou branco: num tema de cor, sai da regra. Tamanho mínimo: 30 px.')
+rede('youtube', 'YouTube', 'youtube.svg',
+     'Ícone oficial (versão quase preta). A marca aceita vermelho, #212121 ou branco, sempre com o retângulo: num tema de cor, sai da regra.')
+rede('spotify', 'Spotify', 'spotify.svg',
+     'Logo principal oficial. A marca aceita verde, preto ou branco: num tema de cor, sai da regra. Tamanho mínimo: 21 px.')
+rede('whatsapp', 'WhatsApp', 'whatsapp.svg',
+     'Glifo oficial de 2026. A marca não aceita mudança de cor: num tema de cor, sai da regra.')
+
+# E-mail: o envelope, com a aba solta dentro.
+def email(cheio=False):
+    cx = caixa(3, 5, 21, 19)
+    aba = [(7.5, 9.5), (12, 13.25), (16.5, 9.5)]
+    if not cheio:
+        return U([contorno(cx), t(aba)])
+    return cheio_de(cx).difference(t(aba))
+
+# Mensagem: o balão com o bico.
+def balao_eixo():
+    return Polygon(caixa(3, 3.5, 21, 16.5)).union(Polygon([(5, 15), (5, 21), (11, 15)]))
+
+def mensagem(cheio=False):
+    e = balao_eixo()
+    g = e.buffer(W / 2, join_style='round', quad_segs=Q)
+    if not cheio:
+        g = g.difference(e.buffer(-W / 2, join_style='round', quad_segs=Q))
+    return g
+
+# Site: o globo. O círculo se abre no alto à direita (o brilho), como a lente da câmera. Cheio: o aro
+# engrossa para 4,5 e o meridiano e o equador ficam com o traço (pintar o globo partia em seis pedaços).
+def site(cheio=False):
+    from shapely import affinity
+    cx, cy, r = 12, 12, 8.75 if not cheio else 8.25
+    w = WC if cheio else W
+    mer = affinity.scale(Point(cx, cy).buffer(1, quad_segs=Q * 2), 3.75 if not cheio else 3.25, r)
+    meridiano = mer.buffer(W / 2, quad_segs=Q).difference(mer.buffer(-W / 2, quad_segs=Q))
+    equador = t([(cx - r, cy), (cx + r, cy)])
+    aro = Point(cx, cy).buffer(r + w / 2, quad_segs=Q * 2).difference(Point(cx, cy).buffer(r - w / 2, quad_segs=Q * 2))
+    return U([aro.difference(brilho(cx, cy, r)), meridiano, equador])
+
+icone(G, 'email', 'E-mail', email(), email(True), corte='Sem corte: nenhuma linha sobe para a direita. A aba fica solta dentro, e o cheio a guarda vazada.', leitura='e-mail, envelope')
+icone(G, 'mensagem', 'Mensagem', mensagem(), mensagem(True), corte='Sem corte. Com o lado do bico abrindo a borda, o balão se desfazia em 16 px.', leitura='mensagem, conversa')
+icone(G, 'site', 'Site', site(), site(True),
+      corte='O círculo se abre no alto à direita, no brilho que sobe para a direita, como a lente da câmera. Cheio: o aro engrossa e as linhas de dentro ficam com o traço (pintar o globo partia em seis pedaços).',
+      leitura='site, internet')
+
+# =====================================================================================
+# 4. Gestão (Bastidores). O chat do Bastidores confere esta parte antes da construção.
+# =====================================================================================
+G = 'gestao'
+
+def corta_seta(inteiro_pts, outros, ext=0, w=W, perto=None):
+    """A linha inteira (de a para b) passa da ponta b por ext; o resto que encosta nela é cortado por um
+    vão paralelo a ela, de face reta (a regra da seta, em qualquer inclinação)."""
+    (ax, ay), (bx, by) = inteiro_pts
+    d = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / d, (by - ay) / d
+    linha_ = t([(ax, ay), (bx + ux * ext, by + uy * ext)], w)
+    f = faixa((ax, ay), (bx, by), w + 2 * VAO)
+    if perto is not None:
+        f = f.intersection(perto)
+    return U([linha_, outros.difference(f)])
+
+# Festa: o lança-confete. O cone aponta para baixo à esquerda e o confete sai para cima à direita (/).
+def festa(cheio=False):
+    cone = [(3.5, 20.5), (7, 9.5), (14.5, 17)]
+    corpo = contorno(cone) if not cheio else cheio_de(cone)
+    confete = U([t([(12.75, 8.75), (15.75, 5.75)]), Point(10, 4).buffer(1.5, quad_segs=Q), Point(20, 13).buffer(1.5, quad_segs=Q),
+                 t([(15.5, 13), (19.5, 9)]) if False else Point(20, 3.5).buffer(1.25, quad_segs=Q)])
+    return U([corpo, confete])
+
+def moeda_seta(sai=True, cheio=False):
+    cx, cy, r = 9.5, 14.5, 6
+    w = WC if cheio else W
+    aro = anel_eixo(cx, cy, r) if not cheio else Point(cx, cy).buffer(r + W / 2, quad_segs=Q * 2)
+    if sai:
+        ponta, ini = (20, 4), (cx, cy)
+        seta = U([t([ini, ponta], w), t([(ponta[0] - 6, ponta[1]), ponta, (ponta[0], ponta[1] + 6)], w)])
+    else:
+        ponta, ini = (cx + 1.5, cy - 1.5), (20.5, 3.5)
+        seta = U([t([ini, ponta], w), t([(ponta[0], ponta[1] - 5.5), ponta, (ponta[0] + 5.5, ponta[1])], w)])
+    abre = U([seta.buffer(VAO, quad_segs=Q)])
+    if cheio:
+        return U([aro.difference(abre), seta])
+    return U([aro.difference(abre), seta])
+
+def despesa(cheio=False):
+    return moeda_seta(True, cheio)
+
+def recebido(cheio=False):
+    return moeda_seta(False, cheio)
+
+def pagamento(cheio=False):
+    cx = caixa(2.5, 5, 21.5, 19, 3)
+    faixa_ = t([(2.5, 9.75), (21.5, 9.75)])
+    chip = t([(7, 14.5), (10.5, 14.5)])
+    if not cheio:
+        return U([contorno(cx), faixa_, chip])
+    return cheio_de(cx).difference(box(0, 9.75 - VAO / 2, 24, 9.75 + VAO / 2)).difference(chip)
+
+def saldo(cheio=False):
+    cx = caixa(3, 5, 21, 19.5)
+    aba = caixa(14, 9.5, 21, 15, 2)
+    if not cheio:
+        return U([contorno(cx), contorno(aba)])
+    entalhe = U([cheio_de(aba), box(17, 9.5 - W / 2, 24, 15 + W / 2)])
+    return U([cheio_de(cx).difference(entalhe.buffer(VAO, quad_segs=Q)), Point(17.5, 12.25).buffer(1.25, quad_segs=Q)])
+
+# Pessoa: a cabeça se abre no alto à direita (o brilho), como a lente da câmera.
+def pessoa_g(cx=12, hy=7, hr=3.5, ry=21.75, rr=6.75, cheio=False):
+    if not cheio:
+        cab = anel_eixo(cx, hy, hr).difference(brilho(cx, hy, hr))
+        omb = t(caminho(arco(cx, ry, rr, 180, 360)))
+    else:
+        cab = Point(cx, hy).buffer(hr + W / 2, quad_segs=Q * 2).difference(brilho(cx, hy, hr - 1.25))
+        omb = Polygon(caminho(arco(cx, ry, rr, 180, 360))).buffer(W / 2, join_style='round', quad_segs=Q)
+    return U([cab, omb])
+
+def pessoa(cheio=False):
+    return pessoa_g(cheio=cheio)
+
+def equipe(cheio=False):
+    frente = pessoa_g(cx=8.5, hy=7.75, hr=3.25, ry=21.75, rr=6.25, cheio=cheio)
+    if not cheio:
+        tras = U([Point(17.25, 6.5).buffer(2.25, quad_segs=Q * 2), t(caminho(arco(17.25, 19.5, 5, 250, 360)))])
+    else:
+        tras = U([Point(17.25, 6.5).buffer(2.25, quad_segs=Q * 2),
+                  Polygon(caminho(arco(17.25, 19.5, 5, 180, 360))).buffer(W / 2, join_style='round', quad_segs=Q)])
+    return U([frente, tras.difference(frente.buffer(2, quad_segs=Q))])
+
+# Aviso: o triângulo. O lado da esquerda sobe para a direita, fica inteiro e passa do vértice; o da
+# direita é cortado pelo vão paralelo a ele, como na seta.
+def aviso(cheio=False):
+    a, bl, br = (12, 2), (1.5, 21.75), (22.5, 21.75)
+    excl = U([t([(12, 11), (12, 13)]), Point(12, 17.25).buffer(1.25, quad_segs=Q)])
+    if not cheio:
+        tri = corta_seta([bl, a], t([a, br, bl]), ext=0, perto=box(0, 0, 24, 10))
+        return U([tri, excl])
+    tri = corta_seta([bl, a], cheio_de([a, br, bl]), ext=0, w=W, perto=box(0, 0, 24, 7.5))
+    return tri.difference(excl)
+
+def plano(cheio=False):
+    cx = caixa(4.5, 4.5, 19.5, 21.5, 3)
+    clip = caixa(8.5, 2.5, 15.5, 6.5, 1.75)
+    linhas = U([t([(9, 12), (15, 12)]), t([(9, 16.5), (12.75, 16.5)])])
+    if not cheio:
+        return U([contorno(cx).difference(cheio_de(clip).buffer(VAO, quad_segs=Q)), contorno(clip), linhas])
+    return U([cheio_de(cx).difference(cheio_de(clip).buffer(VAO, quad_segs=Q)).difference(linhas), cheio_de(clip)])
+
+def negociacao(cheio=False):
+    w = WC if cheio else W
+    a = 3.5
+    y1, y2 = (7.5, 16.5) if not cheio else (6.75, 17.25)
+    return U([t([(4, y1), (20, y1)], w), t([(20 - a, y1 - a), (20, y1), (20 - a, y1 + a)], w),
+              t([(20, y2), (4, y2)], w), t([(4 + a, y2 - a), (4, y2), (4 + a, y2 + a)], w)])
+
+icone(G, 'festa', 'Festa', festa(), festa(True),
+      corte='Sem vão: o confete sai na reta que sobe para a direita, a direção do corte.', leitura='festa, comemoração')
+icone(G, 'despesa', 'Despesa', despesa(), despesa(True),
+      corte='A seta sai da moeda subindo para a direita, e a moeda se abre onde ela passa, como o quadrado do link externo.',
+      leitura='saída, despesa')
+icone(G, 'pagamento', 'Pagamento', pagamento(), pagamento(True), corte='Sem corte.', leitura='cartão, pagamento')
+icone(G, 'recebido', 'Recebido', recebido(), recebido(True),
+      corte='A mesma seta da despesa, entrando: ela desce para a esquerda e a moeda se abre onde ela passa.',
+      leitura='entrada, recebido')
+icone(G, 'saldo', 'Saldo', saldo(), saldo(True),
+      corte='Sem corte. No cheio, a aba vira um entalhe com o botão dentro (com a aba solta, a carteira lia como um C).',
+      leitura='carteira, saldo')
+icone(G, 'pessoa', 'Pessoa', pessoa(), pessoa(True),
+      corte='Refeita: a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha.',
+      leitura='pessoa, perfil')
+icone(G, 'equipe', 'Equipe', equipe(), equipe(True),
+      corte='A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %.',
+      leitura='equipe, grupo')
+icone(G, 'aviso', 'Aviso', aviso(), aviso(True),
+      corte='O lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta.',
+      leitura='aviso, atenção', nota='O ponto de exclamação fica a 1,7 dos lados (o mínimo é 2): o triângulo é estreito no alto.')
+icone(G, 'plano', 'Plano', plano(), plano(True),
+      corte='A presilha abre a borda de cima da prancheta, separada pelo vão.', leitura='plano, prancheta')
+icone(G, 'negociacao', 'Negociação', negociacao(), negociacao(True),
+      corte='Sem corte, como o ordenar: com o corte da seta, as pontas viram pedaços soltos.', leitura='troca, negociação')
+
+# =====================================================================================
+# 5. O que falta na lista (proposta da sessão)
+# =====================================================================================
+G = 'falta'
+
+# Favorito: o coração. O lado da direita do bico sobe para a direita, fica inteiro e passa do bico; o da
+# esquerda é cortado pelo vão paralelo a ele, como na seta.
+def coracao_eixo():
+    return U([Point(7.75, 9.25).buffer(4.5, quad_segs=Q * 2), Point(16.25, 9.25).buffer(4.5, quad_segs=Q * 2),
+              Polygon([(3.6, 11), (12, 20.25), (20.4, 11), (12, 8)])])
+
+def favorito(cheio=False):
+    e = coracao_eixo()
+    g = e.buffer(W / 2, join_style='round', quad_segs=Q)
+    if not cheio:
+        g = g.difference(e.buffer(-W / 2, join_style='round', quad_segs=Q))
+    return corta_seta([(12, 20.25), (20.4, 11)], g, ext=0, perto=box(0, 17, 24, 24)) if not cheio else \
+        corta_seta([(12, 20.25), (20.4, 11)], g, ext=0, w=W, perto=box(0, 17, 24, 24))
+
+def play(cheio=False):
+    tri = [(7, 4.5), (19.5, 12), (7, 19.5)]
+    if not cheio:
+        g = contorno(tri)
+    else:
+        g = cheio_de(tri)
+    return corta_seta([(7, 19.5), (19.5, 12)], g, ext=1.5, perto=box(13, 0, 24, 24))
+
+def pausa(cheio=False):
+    w = WC if cheio else W
+    return U([t([(8.5, 5), (8.5, 19)], w), t([(15.5, 5), (15.5, 19)], w)])
+
+icone(G, 'favorito', 'Favorito', favorito(), favorito(True),
+      corte='O lado da direita do bico sobe para a direita e fica inteiro; perto do bico, o da esquerda é cortado pelo vão paralelo a ele, como na seta.',
+      leitura='favorito, curtir', nota='Falta na lista: salvar uma festa ou uma pessoa.')
+icone(G, 'play', 'Play', play(), play(True),
+      corte='O lado de baixo sobe para a direita, fica inteiro e passa da ponta; o de cima é cortado pelo vão paralelo a ele, como na seta.',
+      leitura='play, tocar', nota='Falta na lista: vídeos e sets.')
+icone(G, 'pausa', 'Pausa', pausa(), pausa(True), corte='Sem corte.', leitura='pausa',
+      nota='Falta na lista: par do play.')
+
 json.dump({'grupos': [dict(id=g, nome=n) for g, n in GRUPOS], 'icones': ICONES},
           open(os.path.join(SAI, PASTA, 'familia.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(ICONES), 'ícones')

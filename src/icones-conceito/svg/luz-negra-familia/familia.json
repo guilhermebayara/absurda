@@ -371,6 +371,216 @@
    "corte": "O lado da direita da taça sobe para a direita, fica inteiro e passa da borda; a borda é cortada pelo vão paralelo a ele, como na seta.",
    "leitura": "drink, bar",
    "nota": ""
+  },
+  {
+   "grupo": "redes",
+   "id": "instagram",
+   "nome": "Instagram",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "Instagram",
+   "nota": "Glifo preto do pacote da marca. A cor do tema vale: a marca aceita qualquer cor sólida. Tamanho mínimo da marca: 29 px; em 16 e 24 px fica abaixo."
+  },
+  {
+   "grupo": "redes",
+   "id": "tiktok",
+   "nome": "TikTok",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "TikTok",
+   "nota": "Nota simplificada oficial (2025). A marca só aceita preto ou branco: num tema de cor, sai da regra. Tamanho mínimo: 30 px."
+  },
+  {
+   "grupo": "redes",
+   "id": "youtube",
+   "nome": "YouTube",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "YouTube",
+   "nota": "Ícone oficial (versão quase preta). A marca aceita vermelho, #212121 ou branco, sempre com o retângulo: num tema de cor, sai da regra."
+  },
+  {
+   "grupo": "redes",
+   "id": "spotify",
+   "nome": "Spotify",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "Spotify",
+   "nota": "Logo principal oficial. A marca aceita verde, preto ou branco: num tema de cor, sai da regra. Tamanho mínimo: 21 px."
+  },
+  {
+   "grupo": "redes",
+   "id": "whatsapp",
+   "nome": "WhatsApp",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "WhatsApp",
+   "nota": "Glifo oficial de 2026. A marca não aceita mudança de cor: num tema de cor, sai da regra."
+  },
+  {
+   "grupo": "redes",
+   "id": "email",
+   "nome": "E-mail",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: nenhuma linha sobe para a direita. A aba fica solta dentro, e o cheio a guarda vazada.",
+   "leitura": "e-mail, envelope",
+   "nota": ""
+  },
+  {
+   "grupo": "redes",
+   "id": "mensagem",
+   "nome": "Mensagem",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Com o lado do bico abrindo a borda, o balão se desfazia em 16 px.",
+   "leitura": "mensagem, conversa",
+   "nota": ""
+  },
+  {
+   "grupo": "redes",
+   "id": "site",
+   "nome": "Site",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O círculo se abre no alto à direita, no brilho que sobe para a direita, como a lente da câmera. Cheio: o aro engrossa e as linhas de dentro ficam com o traço (pintar o globo partia em seis pedaços).",
+   "leitura": "site, internet",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "festa",
+   "nome": "Festa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem vão: o confete sai na reta que sobe para a direita, a direção do corte.",
+   "leitura": "festa, comemoração",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "despesa",
+   "nome": "Despesa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A seta sai da moeda subindo para a direita, e a moeda se abre onde ela passa, como o quadrado do link externo.",
+   "leitura": "saída, despesa",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "pagamento",
+   "nome": "Pagamento",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte.",
+   "leitura": "cartão, pagamento",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "recebido",
+   "nome": "Recebido",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A mesma seta da despesa, entrando: ela desce para a esquerda e a moeda se abre onde ela passa.",
+   "leitura": "entrada, recebido",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "saldo",
+   "nome": "Saldo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. No cheio, a aba vira um entalhe com o botão dentro (com a aba solta, a carteira lia como um C).",
+   "leitura": "carteira, saldo",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "pessoa",
+   "nome": "Pessoa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Refeita: a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha.",
+   "leitura": "pessoa, perfil",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "equipe",
+   "nome": "Equipe",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %.",
+   "leitura": "equipe, grupo",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "aviso",
+   "nome": "Aviso",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta.",
+   "leitura": "aviso, atenção",
+   "nota": "O ponto de exclamação fica a 1,7 dos lados (o mínimo é 2): o triângulo é estreito no alto."
+  },
+  {
+   "grupo": "gestao",
+   "id": "plano",
+   "nome": "Plano",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A presilha abre a borda de cima da prancheta, separada pelo vão.",
+   "leitura": "plano, prancheta",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "negociacao",
+   "nome": "Negociação",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte, como o ordenar: com o corte da seta, as pontas viram pedaços soltos.",
+   "leitura": "troca, negociação",
+   "nota": ""
+  },
+  {
+   "grupo": "falta",
+   "id": "favorito",
+   "nome": "Favorito",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado da direita do bico sobe para a direita e fica inteiro; perto do bico, o da esquerda é cortado pelo vão paralelo a ele, como na seta.",
+   "leitura": "favorito, curtir",
+   "nota": "Falta na lista: salvar uma festa ou uma pessoa."
+  },
+  {
+   "grupo": "falta",
+   "id": "play",
+   "nome": "Play",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado de baixo sobe para a direita, fica inteiro e passa da ponta; o de cima é cortado pelo vão paralelo a ele, como na seta.",
+   "leitura": "play, tocar",
+   "nota": "Falta na lista: vídeos e sets."
+  },
+  {
+   "grupo": "falta",
+   "id": "pausa",
+   "nome": "Pausa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte.",
+   "leitura": "pausa",
+   "nota": "Falta na lista: par do play."
   }
  ]
 }
