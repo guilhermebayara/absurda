@@ -128,7 +128,7 @@
    "nome": "Busca",
    "marca": "fica",
    "motivo": "",
-   "corte": "O cabo entra até a linha do aro e o abre, com o vão paralelo a ele, como a haste do link externo abre o quadrado. O cabo desce para a direita (\\): o corte segue a linha que existe. No cheio, o aro engrossa para 4,5 (o vidro cheio virava pirulito).",
+   "corte": "O cabo, prolongado, atravessa o vidro e abre o aro do outro lado, no alto à esquerda, como a haste prolongada do link externo abre o quadrado. Refeita do zero: na versão anterior o cabo abria o aro dos dois lados e lia como Q.",
    "leitura": "busca, lupa",
    "nota": ""
   },
@@ -198,7 +198,7 @@
    "nome": "Compartilhar",
    "marca": "fica",
    "motivo": "",
-   "corte": "A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada.",
+   "corte": "A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada. Cheio refeito do zero: a caixa enche e continua aberta em volta da haste, e a seta fica com o traço, como a cabeça no cheio do link externo (com a seta de 4,5, virava um bloco).",
    "leitura": "compartilhar, enviar",
    "nota": ""
   },

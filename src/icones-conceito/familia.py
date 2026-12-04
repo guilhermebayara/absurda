@@ -148,18 +148,20 @@ def menu(w):
     return U([t([(4.5, y), (19.5, y)], w) for y in ys])
 icone(G, 'menu', 'Menu', menu(W), menu(WC), corte='Sem corte: três linhas paralelas, nenhuma atravessa outra.', leitura='menu')
 
-# Busca: a lupa. O cabo fica inteiro, entra até a linha do aro e o abre, com o vão paralelo a ele, como
-# a haste do link externo abre o quadrado. (A primeira versão abria o aro no alto à direita, como um
-# brilho; não nascia de nenhuma linha do desenho.)
+# Busca: a lupa (refeita do zero, 4/12). O cabo, prolongado, atravessa o vidro e abre o aro do outro
+# lado, no alto à esquerda, como a haste prolongada do link externo abre o canto do quadrado. O cabo
+# encosta no aro e a tinta enche o encontro. Cheio: o aro engrossa para 4,5 (o vidro cheio virava pirulito).
+# Descartadas: o cabo abrindo o aro dos dois lados (lia como Q), um lado só (parecia cabo solto) e o
+# brilho no alto à direita (não nascia de linha nenhuma).
 def busca(cheio=False):
     cx, cy, r = 10.5, 10.5, 6.25
     w = WC if cheio else W
     cabo = t([(cx + r / S2, cy + r / S2), (19.5, 19.5)], w)
     aro = Point(cx, cy).buffer(r + w / 2, quad_segs=Q * 2).difference(Point(cx, cy).buffer(r - w / 2, quad_segs=Q * 2))
-    corte = faixa((cx, cy), (19.5, 19.5), w + 2 * VAO).intersection(lado(cx + cy + 3, False))
-    return U([cabo, aro.difference(corte)])
+    abre = faixa((cx, cy), (19.5, 19.5), VAO).intersection(lado(cx + cy, True))
+    return U([cabo, aro.difference(abre)])
 icone(G, 'busca', 'Busca', busca(), busca(True),
-      corte='O cabo entra até a linha do aro e o abre, com o vão paralelo a ele, como a haste do link externo abre o quadrado. O cabo desce para a direita (\\): o corte segue a linha que existe. No cheio, o aro engrossa para 4,5 (o vidro cheio virava pirulito).',
+      corte='O cabo, prolongado, atravessa o vidro e abre o aro do outro lado, no alto à esquerda, como a haste prolongada do link externo abre o quadrado. Refeita do zero: na versão anterior o cabo abria o aro dos dois lados e lia como Q.',
       leitura='busca, lupa')
 
 # Filtro: o funil.
@@ -231,16 +233,18 @@ icone(G, 'baixar', 'Baixar', baixar(), baixar(True), corte='O braço da direita 
 # Compartilhar: a caixa aberta em cima e a seta que sai por ela. A caixa se abre na linha da haste,
 # como o quadrado do link externo se abre na haste prolongada.
 def compartilhar(cheio=False):
-    w = WC if cheio else W
+    """A caixa aberta em cima e a seta que sai por ela. A caixa se abre na linha da haste, como o quadrado
+    do link externo se abre na haste prolongada. Cheio (refeito do zero, 4/12): a caixa enche e continua
+    aberta em volta da haste, e a seta fica com o traço, como a cabeça no cheio do link externo."""
     a = 3.5; topo = 3.25
-    seta = U([t([(12, topo), (12, 14.5)], w), t([(12 - a, topo + a), (12, topo), (12 + a, topo + a)], w)])
+    seta = U([t([(12, topo), (12, 14.5)], W), t([(12 - a, topo + a), (12, topo), (12 + a, topo + a)], W)])
     cx = caixa(4.25, 11.25, 19.75, 19.75, 3)
-    corte = faixa((12, 0), (12, 30), w + 2 * VAO).intersection(box(0, 0, 24, 13))
+    abre = faixa((12, 0), (12, 30), W + 2 * VAO)
     if not cheio:
-        return U([seta, tubo(cx, W, canto='redondo', fechado=True).difference(corte)])
-    return U([seta, cheio_de(cx).difference(faixa((12, 0), (12, 30), w + 2 * VAO).intersection(box(0, 0, 24, 15.5)))])
+        return U([seta, tubo(cx, W, canto='redondo', fechado=True).difference(abre.intersection(box(0, 0, 24, 13)))])
+    return U([seta, cheio_de(cx).difference(abre.intersection(box(0, 0, 24, 14.5 + W / 2 + VAO)))])
 icone(G, 'compartilhar', 'Compartilhar', compartilhar(), compartilhar(True),
-      corte='A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada.',
+      corte='A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada. Cheio refeito do zero: a caixa enche e continua aberta em volta da haste, e a seta fica com o traço, como a cabeça no cheio do link externo (com a seta de 4,5, virava um bloco).',
       leitura='compartilhar, enviar')
 
 # Confirmar: o visto. A perna longa sobe para a direita: fica inteira e passa do vértice, e a curta é
