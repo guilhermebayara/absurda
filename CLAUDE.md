@@ -229,7 +229,9 @@ Cloudflare; com gatilho de push, `paths-ignore` de documentação (`notas/**`, `
   Falha se a barra sair do alto da tela na rolagem ou ao tocar num ano do atalho, se o trajeto
   dela usar a altura da tela, se algo animar por tempo dentro dela enquanto a página rola, se a
   fila de anos deixar de ser arrastável, se o toque não levar ao ano ou se houver `sticky` ou
-  `fixed` no toque. Precisa também do WebKit (`npx playwright install --with-deps webkit`), que é quem mostra
+  `fixed` no toque. Nos Marcos do Sobre, rola de 120 em 120 px em 375 x 667, 375 x 812 e 393 x 852 e falha
+  se o ano da barra não for o do grupo de marcos logo abaixo dela (fora o instante em que o ano vira).
+  Precisa também do WebKit (`npx playwright install --with-deps webkit`), que é quem mostra
   o pulo do toque. A barra de endereço do Safari e a rolagem com inércia só se conferem no iPhone.
 - `npm run confere:pilha`: abre o Sobre num iPhone emulado (375 x 667, 375 x 812 e 393 x 852), no
   Chromium e no WebKit, e rola pela pilha de polaroides do Trio. Falha se a pilha sair do lugar
@@ -670,6 +672,14 @@ vira pergunta ao Gui. Quando o chat mudar uma decisão ou uma premissa, atualiza
   no toque: os anos da Agenda abrem e fecham de uma vez, só o conteúdo entra de leve. Com a altura
   animada, a barra pulava e o conteúdo piscava. A fila de anos vai ao ano marcado na hora,
   deslizando, e nunca com o dedo em cima dela. `npm run confere:barra` guarda a regra.
+- **Ano dos Marcos no celular (Gui, 4 dez 2026):** o ano da barra presa é o do grupo de marcos que
+  encosta logo abaixo dela, e não o do marco aceso no meio da tela. O script de `sobre.astro` acha a base
+  da barra pela conta (topo do trecho, preso em 0 e limitado ao fim do trecho), e não pela posição
+  desenhada, que no toque vem da animação ligada à rolagem. O marco aceso continua o mais perto do meio
+  da tela, e no desktop o ano segue o marco aceso. `npm run confere:barra` guarda a regra.
+- **Capa do destaque só clicável (Gui, 4 dez 2026):** a capa de `PainelEvento.astro` é link para o
+  ingresso, sem ícone, botão nem adesivo por cima. O padrão já é conhecido e o público é nativo digital.
+  O caminho acessível continua sendo o botão de ingressos ao lado.
 - **Cartão de evento não cresce com a capa (Gui, 19 nov 2026):** o cartão de `CartaoEvento.astro`
   (Home e Agenda) mantém sempre a capa em 16:9, com `object-fit: cover`. Capa em retrato ou quadrada
   é recortada no centro, nunca esticada, e o cartão não muda de altura. Conferido com as 73 capas reais
@@ -705,6 +715,9 @@ vira pergunta ao Gui. Quando o chat mudar uma decisão ou uma premissa, atualiza
   terceiros, número interno que não pode sair ou conversa privada nas notas.
 - **Trecho de posicionamento do Sobre:** usa a paleta fechada `TEMAS_DE_POSICAO` em
   `src/lib/temas.ts`. As regras de cor estão comentadas lá.
+- **Textos do Sobre (Gui, 4 dez 2026):** o bloco de posição fala "a gente" (o "Obrigado pelo apoio e
+  pelo incentivo!" aos vereadores fica), e o fecho "A próxima página dessa história já tem data." só
+  aparece quando há evento próximo (`proximos` de `getEventos`). Sem nota de "em construção" nas listas.
 - Os produtores dizem **"Trio da @bsurda"**, nunca "bloco".
 - **Tom dos textos (do Gui):** texto corrido do site segue `notas/tom.md`, tirado das legendas do
   Instagram e das descrições antigas dos eventos: perto, animado, com humor de pista, sem tom de

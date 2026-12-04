@@ -518,3 +518,14 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   espaço, não é problema: é escolha feita na hora de divulgar no Shotgun. Crítica e QA não levantam
   isso como achado. Por quê: a crítica ABS-7 levantou e virou tarefa para o Gui (GUI-275), que o Gui
   já tinha respondido antes. (`notas/critica.md`, seção 5.)
+- **2026-12-04, capa do destaque da Home só clicável (Gui).** A capa do painel de destaque continua sendo
+  link para o ingresso e não ganha ícone, botão nem adesivo por cima. Revê a parte da crítica ABS-7 que
+  pedia um sinal visível. A ABS-21 chegou a montar duas propostas (anel do "@" e adesivo "Ingressos"),
+  que saíram sem ir ao ar. Por quê: o padrão de capa clicável já é conhecido e o público é nativo
+  digital. (CLAUDE.md, "Cuidados que já custaram tempo"; Linear GUI-274.)
+- **2026-12-04, ABS-21: barra dos Marcos e texto do Sobre (Gui).** No celular, o ano da barra dos Marcos
+  é o do grupo que encosta logo abaixo dela; o marco aceso continua o mais perto do meio da tela. No
+  Sobre sai "Listas em construção.", o bloco de posição fala "a gente" e o fecho "A próxima página dessa
+  história já tem data." só aparece com evento próximo. Por quê: a crítica ABS-7 mediu o ano da barra
+  desencontrado do marco abaixo dela em 50% a 74% das posições. (CLAUDE.md, "Cuidados que já custaram
+  tempo" e `confere:barra`; Linear GUI-274.)

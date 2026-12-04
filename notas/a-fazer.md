@@ -35,16 +35,6 @@ Como usar:
     `.zip` com a marca inteira, gerado no build com cache, como os PNGs.
   - No celular, o desenho de cada versão vem antes da ficha.
   - Volta ao índice ao fim de cada capítulo, sem nada preso na tela.
-- **Home: a capa do destaque mostra que é tocável (Gui, 4 dez 2026, crítica ABS-7).** A abertura fica
-  como está. A capa do painel de destaque já é link para o ingresso; ela ganha um sinal visível de que
-  leva ao ingresso, no idioma do site.
-- **Sobre: a barra dos Marcos segue o grupo que encosta nela (Gui, 4 dez 2026, crítica ABS-7).** No
-  celular, o ano da barra presa é o do grupo de marcos logo abaixo dela, e não o do marco aceso no meio
-  da tela. Sem `sticky` nem `fixed`; o `confere:barra` continua passando e ganha esta regra.
-- **Sobre: texto (Gui, 4 dez 2026, crítica ABS-7).** Sai a nota "Listas em construção." do fim da cena de
-  BH. O bloco de posição passa a falar "a gente" em vez de "fizemos", "fomos", "apoiamos" e "para nós";
-  o "Obrigado pelo apoio e pelo incentivo!" aos vereadores fica. O fecho "A próxima página dessa
-  história já tem data." só aparece quando houver evento próximo.
 
 Não fazer agora: **e-mail de contato.** O Gui pausou; ainda decide quais formas de contato o site
 oferece. Não acrescentar e-mail nem o pix do trio ao site.
