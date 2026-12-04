@@ -10,7 +10,7 @@ import { atributo } from '../lib/temas';
 import Botao from './Botao.astro';
 import Arroba from './marca/Arroba.astro';
 import { foto } from '../lib/imagens';
-interface Props { tituloComo?: 'h2' | 'h5'; evento: Evento; destaque?: boolean; trocaTema?: boolean }
+interface Props { tituloComo?: 'h2' | 'h4'; evento: Evento; destaque?: boolean; trocaTema?: boolean }
 const { tituloComo: Titulo = 'h2', evento, destaque = false, trocaTema = true } = Astro.props;
 const d = partesDaData(evento.data);
 const emPe = (evento.proporcao ?? 1.78) < 1;

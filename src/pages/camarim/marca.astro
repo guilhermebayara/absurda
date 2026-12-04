@@ -1,0 +1,10 @@
+---
+// Parte Marca do Camarim (CLAUDE.md, "Camarim"): a versão web do manual de marca, o link mandado a quem
+// precisa dos arquivos. Escondida como o resto do Camarim: noindex, fora do sitemap, sem links de fora.
+import Base from '../../layouts/Base.astro';
+import Marca from '../../components/camarim/marca/Marca.astro';
+import { TEMAS_DO_SITE } from '../../lib/temas';
+---
+<Base titulo="Marca" descricao="A logo da @bsurda em todas as versões, pra ver e baixar." tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
+  <Marca />
+</Base>

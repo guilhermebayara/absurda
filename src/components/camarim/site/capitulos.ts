@@ -5,4 +5,5 @@ export const capitulos = [
   { id: 'espaco', titulo: 'Espaço e forma' },
   { id: 'movimento', titulo: 'Movimento' },
   { id: 'pecas', titulo: 'Peças' },
+  { id: 'arquivos-da-marca', titulo: 'Arquivos da marca' },
 ];

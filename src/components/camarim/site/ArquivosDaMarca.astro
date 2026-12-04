@@ -1,0 +1,36 @@
+---
+// O bastidor da parte Marca: de onde vêm os arquivos que /camarim/marca serve e como entra uma versão
+// nova. A Marca fala com quem é de fora e não mostra nada disso.
+import Capitulo from './Capitulo.astro';
+import { cores, PACOTE, versoes } from '../marca/dados';
+---
+<Capitulo id="arquivos-da-marca" abre="De onde vêm os arquivos que a Marca serve. A página da Marca fala com quem é de fora, então o bastidor fica aqui.">
+  <ul class="arquivos">
+    {versoes.map(({ id, nome, grupo }) => (
+      <li>
+        <span class="arquivo-nome">{nome}</span>
+        <span class="etiqueta">{grupo === 'principal' ? 'Principal' : 'Alternativa'}</span>
+        <span class="arquivo-codigo">{cores.map(({ sufixo }) => <code>absurda_{id}{sufixo}.svg</code>)}</span>
+      </li>
+    ))}
+  </ul>
+  <Fragment slot="regras">
+    <li>Os SVGs oficiais moram em <code>notas/camarim/logo/</code> e vão para <code>public/marca/</code> sem edição.</li>
+    <li>Os PNGs de 1000 e 3000 px e o pacote <code>{PACOTE}</code> saem desses SVGs a cada build, com cache em <code>node_modules/.astro/absurda-logos</code>, e não entram no repositório.</li>
+    <li>Versão nova: os dois SVGs nas duas pastas e uma linha em <code>src/components/camarim/marca/dados.ts</code>, dizendo se é principal ou alternativa e com uma frase que descreve o desenho, nunca o uso.</li>
+    <li>Quando usar cada versão, área de proteção e tamanho mínimo ficam "a definir" até o Gui decidir. As duas principais são as de uso real; as alternativas nunca substituem as principais.</li>
+    <li>O texto da Marca não fala de bastidor: nada de nome de quem decide, sessão, build, repositório ou pasta. O <code>confere:camarim</code> trava.</li>
+  </Fragment>
+</Capitulo>
+
+<style>
+  .arquivos { max-width: 60rem; border-top: 2px solid var(--texto); }
+  .arquivos li { display: grid; grid-template-columns: minmax(10rem, 1fr) 8rem minmax(0, 2fr); align-items: baseline; gap: 0.35rem 1rem; padding-block: 0.7rem; border-bottom: 1px solid var(--linha); }
+  .arquivo-nome { font-size: var(--t-3); font-weight: 800; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.02em; }
+  .arquivo-codigo { display: grid; gap: 0.2rem; }
+  .arquivo-codigo code { overflow-wrap: anywhere; }
+  @media (max-width: 720px) {
+    .arquivos li { grid-template-columns: minmax(0, 1fr) auto; }
+    .arquivo-codigo { grid-column: 1 / -1; }
+  }
+</style>

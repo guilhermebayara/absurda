@@ -38,7 +38,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
   <p class="t-pequeno fonte">A razão é a da <a href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 2.2</a> (1.4.3, 1.4.6 e 1.4.11), com duas casas. As cores vêm de <code>src/lib/temas.ts</code> e as calculadas, de <code>src/layouts/Base.astro</code>.</p>
 
   <section class="bloco" aria-labelledby="provar-tema">
-    <h4 id="provar-tema" class="t-medio">Provar um tema</h4>
+    <h3 id="provar-tema" class="t-medio">Provar um tema</h3>
     <p class="bloco-texto">Escolha a paleta e o tema. As peças de baixo vestem as nove cores dele, e a lista ao lado mede cada par.</p>
     <noscript><p class="t-pequeno">A prova precisa de JavaScript. As cores e as medidas de todos os temas estão logo abaixo, em As seis paletas.</p></noscript>
     <div class="prova" data-prova hidden>
@@ -81,7 +81,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
   </section>
 
   <section class="bloco" aria-labelledby="comparar-uso">
-    <h4 id="comparar-uso" class="t-medio">Comparar um uso</h4>
+    <h3 id="comparar-uso" class="t-medio">Comparar um uso</h3>
     <p class="bloco-texto">O mesmo par em todos os temas de uma paleta, separado entre quem cumpre a regra do site e quem fica abaixo dela.</p>
     <div class="comparar" data-comparar hidden>
       <div class="controles">
@@ -99,7 +99,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
   </section>
 
   <section class="bloco" id="paletas" aria-labelledby="paletas-titulo">
-    <h4 id="paletas-titulo" class="t-medio">As seis paletas</h4>
+    <h3 id="paletas-titulo" class="t-medio">As seis paletas</h3>
     <p class="bloco-texto">Abra uma paleta para ver cada tema com as nove cores e o código de cada uma, e a tabela de contraste: um tema por linha, um par por coluna.</p>
     <nav class="atalhos" aria-label="Paletas">
       {blocos.map(({ nome, ancora, linhas }) => <a href={'#' + ancora}>{nome} <span>{linhas.length}</span></a>)}
@@ -107,7 +107,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
     {blocos.map(({ id, nome, onde, ancora, linhas }) => (
       <details class="paleta" id={ancora}>
         <summary>
-          <h5 class="paleta-nome">{nome}</h5>
+          <h4 class="paleta-nome">{nome}</h4>
           <span class="etiqueta paleta-conta">{linhas.length} temas</span>
           <span class="paleta-fita" aria-hidden="true">
             {linhas.map(({ cores }) => <i style={`background:${cores.fundo};border-color:${cores.destaque}`}></i>)}
@@ -198,7 +198,7 @@ const json = (cores: Record<string, string>) => JSON.stringify(cores);
   .fonte { margin-top: var(--e-3); }
 
   .bloco { margin-top: var(--e-5); }
-  .bloco > h4 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; }
+  .bloco > h3 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; }
   .bloco-texto { max-width: 38em; margin-block: var(--e-1) var(--e-3); }
 
   /* Controles: o select do site, com o rótulo em etiqueta. */

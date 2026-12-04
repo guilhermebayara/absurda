@@ -1,0 +1,10 @@
+---
+// Parte Site do Camarim (CLAUDE.md, "Camarim"): o sistema visual do site para quem constrói. Escondida
+// como o resto do Camarim: noindex, fora do sitemap, sem links de fora.
+import Base from '../../layouts/Base.astro';
+import Site from '../../components/camarim/site/Site.astro';
+import { TEMAS_DO_SITE } from '../../lib/temas';
+---
+<Base titulo="Site · Camarim" descricao="O sistema visual de festaabsurda.com, peça por peça." tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
+  <Site />
+</Base>

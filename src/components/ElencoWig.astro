@@ -13,7 +13,7 @@ const creditoSessao = `foto ${wig.creditos.foto} · retoques ${wig.creditos.reto
 const creditoDe = (p: (typeof wig.elenco)[number]) =>
   !('foraDaSessao' in p && p.foraDaSessao) && p.papel !== 'bastidores' ? creditoSessao : undefined;
 interface Props {
-  tituloComo?: 'h2' | 'h5';
+  tituloComo?: 'h2' | 'h4';
   pessoas?: ComponentProps<typeof CrachaWig>[];
   idTitulo?: string;
 }
