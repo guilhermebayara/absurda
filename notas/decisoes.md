@@ -503,3 +503,15 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   do @. Exemplo do Gui: no link externo, o corpo da seta corta o quadrado e a cabeça completa o canto.
   Próximo passo é só conceito (ABS-16). Por quê: as três rodadas partiram de algo abstrato e saíram
   amadoras. (`notas/briefs/icones.md`.)
+- **2026-12-04, crítica ABS-7: camarim, Home e Sobre (Gui).** Os detalhes estão em `notas/a-fazer.md`,
+  em "A construir".
+  - O camarim se divide em duas rotas. A Marca vai virar a versão web do manual de marca e o link
+    mandado a quem precisar de assets, então fala com quem é de fora.
+  - As duas versões principais da logo são as de uso real. As outras são alternativas para cenários
+    específicos e não substituem as principais.
+  - Na Home a abertura fica, e a capa do destaque mostra que é tocável.
+  - No Sobre a barra dos Marcos segue o grupo que encosta nela, a página continua uma narrativa
+    contínua sem atalhos, e o bloco de posição fala "a gente".
+  Por quê: a crítica mediu que quem chega pela Marca baixa a parte Site inteira, que o ano da barra
+  não bate com o marco logo abaixo e que nada mostra que a capa leva ao ingresso.
+
