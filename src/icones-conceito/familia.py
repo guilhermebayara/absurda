@@ -543,21 +543,24 @@ def mensagem(cheio=False):
     return g
 
 # Site: o globo. O equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca.
-# Cheio: o aro engrossa para 4,5 e o meridiano e o equador ficam com o traço.
+# Cheio: o disco cheio com o globo em negativo; o equador vazado atravessa o disco, como abre o aro no traço.
 def site(cheio=False):
     from shapely import affinity
-    cx, cy, r = 12, 12, 8.75 if not cheio else 8.5
-    w = WC if cheio else W
-    mer = affinity.scale(Point(cx, cy).buffer(1, quad_segs=Q * 2), 3.75 if not cheio else 3.25, r)
+    cx, cy, r = 12, 12, 8.75
+    if not cheio:
+        mer = affinity.scale(Point(cx, cy).buffer(1, quad_segs=Q * 2), 3.75, r)
+        meridiano = mer.buffer(W / 2, quad_segs=Q).difference(mer.buffer(-W / 2, quad_segs=Q))
+        aro = anel_eixo(cx, cy, r).difference(faixa((0, cy), (24, cy), W + 2 * VAO))
+        return U([aro, meridiano, t([(cx - r, cy), (cx + r, cy)])])
+    mer = affinity.scale(Point(cx, cy).buffer(1, quad_segs=Q * 2), 3.75, r - 2.25)
     meridiano = mer.buffer(W / 2, quad_segs=Q).difference(mer.buffer(-W / 2, quad_segs=Q))
-    equador = t([(cx - r, cy), (cx + r, cy)])
-    aro = Point(cx, cy).buffer(r + w / 2, quad_segs=Q * 2).difference(Point(cx, cy).buffer(r - w / 2, quad_segs=Q * 2))
-    return U([aro.difference(faixa((0, cy), (24, cy), W + 2 * VAO)), meridiano, equador])
+    disco = Point(cx, cy).buffer(r + W / 2, quad_segs=Q * 2)
+    return disco.difference(U([meridiano, faixa((0, cy), (24, cy), W)]))
 
 icone(G, 'email', 'E-mail', email(), email(True), corte='Sem corte: nenhuma linha sobe para a direita. A aba fica solta dentro, e o cheio a guarda vazada.', leitura='e-mail, envelope')
 icone(G, 'mensagem', 'Mensagem', mensagem(), mensagem(True), corte='Sem corte. Com o lado do bico abrindo a borda, o balão se desfazia em 16 px.', leitura='mensagem, conversa')
 icone(G, 'site', 'Site', site(), site(True),
-      corte='Refeito: o equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca (com o brilho no alto, ficava estranho). Cheio: o aro engrossa e as linhas de dentro ficam com o traço.',
+      corte='Refeito: o equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca (com o brilho no alto, ficava estranho). Cheio: o disco cheio com o globo em negativo, e o equador vazado atravessa o disco.',
       leitura='site, internet')
 
 # =====================================================================================
