@@ -205,6 +205,11 @@ Fluxo novo segue o mesmo modelo: um trabalho só, sem gatilho de push ou PR quan
 Cloudflare; com gatilho de push, `paths-ignore` de documentação (`notas/**`, `CLAUDE.md`,
 `README.md`); sempre `concurrency` e `timeout-minutes`.
 
+**Manutenção mensal (ABS-25, 5 dez 2026):** uma tarefa agendada, só leitura, roda o checklist de
+`notas/manutencao.md` no primeiro domingo do mês, às 16h47, e devolve um relatório. Ela não muda nada
+e não propõe correção: o que fazer com cada aviso é da conversa. Fluxo, conferência ou documento
+novo que o checklist deva olhar entra em `notas/manutencao.md` no mesmo PR.
+
 - `npm run confere:links`: falha se algum link interno, âncora ou imagem do próprio site
   apontar para algo que não existe. Link externo não entra.
 - `npm run confere:agenda`: falha se algum evento do arquivo não aparecer na Agenda montada. O
