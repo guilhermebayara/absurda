@@ -518,3 +518,15 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   espaço, não é problema: é escolha feita na hora de divulgar no Shotgun. Crítica e QA não levantam
   isso como achado. Por quê: a crítica ABS-7 levantou e virou tarefa para o Gui (GUI-275), que o Gui
   já tinha respondido antes. (`notas/critica.md`, seção 5.)
+- **2026-12-05, camarim: a separação fica, a execução da ABS-20 não (Gui).** Marca e Site em rotas
+  separadas é a direção. O PR #30 só redistribuiu o que existia, sem repensar nada por dentro, sem volta
+  clara ao `/camarim` e com os cartões do índice soltos, e fica sem merge. A crítica ABS-23 olha o camarim
+  inteiro (para onde vai, onde moram os ícones, cada exibição, navegação) e traz direções. Por quê: a
+  crítica ABS-7 tratou o camarim como um fluxo entre três e saiu rasa nele. (`notas/a-fazer.md`.)
+- **2026-12-05, Sobre: textos da ABS-21 aprovados (Gui).** O bloco de posição fica como a ABS-21 escreveu.
+  "Voltamos outras três" (Mineirão e Lugares improváveis) fica como está: o "a gente" vale só no bloco de
+  posição.
+- **2026-12-05, Home: a festa que acabou sai do destaque no navegador (Gui).** Entre as duas saídas da
+  ABS-22, o Gui escolheu a troca no navegador, pelo relógio do selo, e não o build extra. Por quê: o custo
+  fica no aparelho e é pequeno; o build extra gasta minutos da conta e ainda pode atrasar na fila.
+  (`notas/a-fazer.md`, "A construir".)
