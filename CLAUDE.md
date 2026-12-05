@@ -716,6 +716,17 @@ larguras e estados, gabarito do QA e prévias. Quem escreve o prompt de uma sess
 lê a ficha e entrega à sessão o que ela pede. A sessão não reabre decisão fechada: se parecer errada,
 vira pergunta ao Gui. Quando o chat mudar uma decisão ou uma premissa, atualiza a ficha no mesmo commit.
 
+## Peso de cada achado (do Gui, 5 dez 2026; vale em todos os projetos)
+
+Antes de decidir a próxima etapa, cada achado (defeito de revisão, caso de borda, pergunta de relatório, ideia de melhoria) é pesado. A meta é cobrir bem os usos que se repetem e seguir construindo, sem ficar preso em caso raro.
+
+- **Ação imediata:** o que grava dado errado, faz um texto do site afirmar algo falso ou quebra um uso que acontece de verdade. Segura o merge e vai para a sessão.
+- **Trava o que vem depois:** o que a próxima feature vai precisar ou piorar se ficar. Entra antes dela.
+- **Espera:** o resto. Vai com uma linha para "A construir" em `notas/a-fazer.md` e entra quando a tela ou a regra for mexida de novo.
+- Quanto mais de borda e menos crítico, mais dá para esperar e ver se o problema existe de fato.
+- Deixar um caso sem solução só vale se não cria débito (dado inconsistente, regra espalhada, conserto mais caro depois). Se cria, vira ação imediata.
+- A revisão, a crítica e o QA continuam procurando tudo; o peso decide só o que vira trabalho agora. Revisão nova depois de correção só quando a correção mexe além dos itens apontados.
+
 ## Cuidados que já custaram tempo
 
 - **Fundo da página no iPhone:** `<html>` tem a cor da página; `<body>` e `<main>` não têm
