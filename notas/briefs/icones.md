@@ -181,3 +181,11 @@ como a família de ícones e aceitou as recomendações:
 - **Defeito visto pelo chat:** na seta diagonal, o toco do braço em pé que fica abaixo do vão vira um
   ponto solto em 16 e 24 px. A ABS-18 corrige.
 
+
+## Lista fechada (Gui, 5/12, depois da ABS-18)
+
+A ABS-18 (PR #28, só referência, sem merge) desenhou os 56 ícones: os 53 da lista de partida mais favorito, play e pausa. SVGs e `familia.json` em `src/icones-conceito/svg/luz-negra-familia/` na branch `tst-icones-ideias`. O Gui fechou a lista com a proposta da sessão e estas escolhas:
+
+- **Ficam 54.** Saem a pulseira (em 16 e 24 px lê como "CO") e o voltar (a seta para a esquerda faz o papel dele).
+- **Hora:** um ponteiro só, no traço e no cheio. Com dois ponteiros o desenho lê como um visto dentro do círculo, nos dois. A ABS-19 redesenha e confere em 16 e 24 px antes de construir.
+- **Redes:** desenho e cor oficiais de cada marca (TikTok só em preto ou branco, YouTube com o retângulo). Vale sobre o princípio 11, pela decisão de 5/12 de que as redes seguem o desenho oficial e ficam fora do download da família.
