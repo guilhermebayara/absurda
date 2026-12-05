@@ -243,7 +243,19 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
       });
       let fechado: HTMLElement | null = null;
 
-      const trechos = document.querySelectorAll<HTMLElement>('[data-tema]');
+      const temaDe = (t: HTMLElement) => (t.dataset.tema === 'sorteio' ? raiz.dataset.temaSorteado ?? t.dataset.reserva : t.dataset.tema);
+      let trechos = document.querySelectorAll<HTMLElement>('[data-tema]');
+      const temaNoMeio = (excluir?: HTMLElement) => {
+        const meio = window.innerHeight / 2;
+        let anterior: HTMLElement | undefined;
+        for (const trecho of trechos) {
+          if (trecho === excluir) continue;
+          const r = trecho.getBoundingClientRect();
+          if (r.top <= meio && r.bottom >= meio) return temaDe(trecho);
+          if (r.top <= meio) anterior = trecho;
+        }
+        return anterior ? temaDe(anterior) : raiz.dataset.temaSorteado;
+      };
       if (trechos.length > 0) {
         const observador = new IntersectionObserver(
           (entradas) => {
@@ -251,16 +263,22 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
               if (!entrada.isIntersecting) continue;
               const alvo = entrada.target as HTMLElement;
               if (fechado) continue;
-              aplicar(alvo.dataset.tema === 'sorteio' ? raiz.dataset.temaSorteado ?? alvo.dataset.reserva : alvo.dataset.tema);
+              aplicar(temaDe(alvo));
             }
           },
           { rootMargin: '-45% 0px -45% 0px' },
         );
         trechos.forEach((trecho) => observador.observe(trecho));
+        // A agenda da Home troca painéis inteiros e a abertura muda de tema no mesmo lugar.
+        document.addEventListener('agenda:atualizada', () => {
+          observador.disconnect();
+          trechos = document.querySelectorAll<HTMLElement>('[data-tema]');
+          trechos.forEach((trecho) => observador.observe(trecho));
+          if (!fechado) aplicar(temaNoMeio());
+        });
       }
       // Um trecho de paleta fechada manda na página enquanto qualquer parte dele estiver
       // na tela, e não só quando chega ao meio: assim ele nunca aparece com as cores do vizinho.
-      const temaDe = (t: HTMLElement) => (t.dataset.tema === 'sorteio' ? raiz.dataset.temaSorteado ?? t.dataset.reserva : t.dataset.tema);
       const fechados = document.querySelectorAll<HTMLElement>('[data-tema-lista]');
       if (fechados.length > 0) {
         const guarda = new IntersectionObserver((entradas) => {
@@ -270,12 +288,8 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
             else if (fechado === alvo) {
               fechado = null;
               // Ao sair, volta para o tema do trecho que está no meio da tela.
-              const meio = window.innerHeight / 2;
               // Se o meio da tela não cai em nenhum trecho com tema, vale o último que ficou acima.
-              const outros = [...trechos].filter((t) => t !== alvo);
-              const atual = outros.find((t) => { const r = t.getBoundingClientRect(); return r.top <= meio && r.bottom >= meio; })
-                ?? outros.filter((t) => t.getBoundingClientRect().top <= meio).pop();
-              aplicar(atual ? temaDe(atual) : raiz.dataset.temaSorteado);
+              aplicar(temaNoMeio(alvo));
             }
           }
         });

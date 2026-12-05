@@ -101,10 +101,10 @@ const corMedia = '#' + media.map((v) => Math.round(v).toString(16).padStart(2, '
   };
   const raiz = document.documentElement;
   let ultimo = '';
-  const separar = () => {
+  const separar = (forcar = false) => {
     // Vale o valor pedido (no style do <html>), e não o do meio da transição de 0,7s.
     const fundo = raiz.style.getPropertyValue('--fundo').trim() || getComputedStyle(raiz).getPropertyValue('--fundo').trim();
-    if (fundo === ultimo) return;
+    if (!forcar && fundo === ultimo) return;
     ultimo = fundo;
     const lf = lum(fundo);
     document.querySelectorAll<HTMLElement>('.cartao[data-media]').forEach((cartao) => {
@@ -117,5 +117,7 @@ const corMedia = '#' + media.map((v) => Math.round(v).toString(16).padStart(2, '
     });
   };
   separar();
-  new MutationObserver(separar).observe(raiz, { attributes: true, attributeFilter: ['style'] });
+  new MutationObserver(() => separar()).observe(raiz, { attributes: true, attributeFilter: ['style'] });
+  // Na Home podem entrar cartões enquanto o fundo continua com a mesma cor.
+  document.addEventListener('agenda:atualizada', () => separar(true));
 </script>

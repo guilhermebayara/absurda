@@ -568,3 +568,4 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   oferece só o PNG da logo escura; a branca fica a um toque, na folha. (3) Comparar um uso segue com um
   tema por linha no celular. Por quê: o Espelho tinha cerca de 20 telas a 390 px, e as outras duas
   escolhas já liam bem. (CLAUDE.md, "Camarim".)
+- **2026-12-05, troca do destaque da Home construída (ABS-28).** O build guarda um painel em `<template>` por evento que ainda pode subir, e o mesmo relógio do selo reaproveita esses painéis e os cartões para manter a fila atualizada até o aviso vazio. Assim as capas dos painéis de reserva ficam inertes até a troca. (CLAUDE.md, "Leveza" e "Cuidados que já custaram tempo".)

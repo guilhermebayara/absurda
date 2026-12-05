@@ -135,8 +135,9 @@ Branch de sessão, de teste e de QA nasce sempre da `homologa` já igualada.
    não publica se ele falhar (ver "Conferências do site").
 3. `npm run confere:arquivo` passando.
 4. `npm run confere:calmo`, `npm run confere:parede`, `npm run confere:barra`,
-   `npm run confere:pilha`, `npm run confere:contraste` e `npm run confere:foco` passando: os testes de navegador, que não
-   rodam na Cloudflare.
+   `npm run confere:pilha`, `npm run confere:contraste`, `npm run confere:foco` e
+   `npm run confere:destaque` passando. Os testes de navegador rodam fora da Cloudflare e o do
+   destaque usa um build com exemplos.
 5. Só em rodadas, depois do QA, com o ok do Gui na prévia da `homologa`. **Antes da rodada, a
    conversa dispara o `confere-site.yml` na `homologa`** ("Run workflow" na aba Actions, ou pela
    ferramenta do GitHub) e só segue com ele verde. Então `main`, por fast-forward da `homologa`. A
@@ -175,7 +176,7 @@ Depois do merge, conferir se a prévia da `homologa` publicou. Quem apaga as bra
 
 ## Conferências do site
 
-Além das guardas do histórico, doze conferências rodam na máquina. Todas rodam depois do build.
+Além das guardas do histórico, treze conferências rodam na máquina. Todas rodam depois do build.
 
 **Onde cada uma roda (GitHub Actions enxuto, do Gui, 20 nov 2026):** o que precisa travar a
 publicação roda no build da Cloudflare, que já acontece a cada push com cota própria; o GitHub não
@@ -189,13 +190,14 @@ tem cota mensal de minutos.
   uns 7 segundos ao build, quase todos do `astro check`.
 - **No GitHub, só por disparo manual:** `.github/workflows/confere-site.yml` (`workflow_dispatch`)
   roda o `confere:arquivo`, o build e os testes de navegador (`confere:calmo`, `confere:parede`,
-  `confere:barra`, `confere:pilha`, `confere:contraste` e `confere:foco`). Não roda em push nem em PR. A conversa
+  `confere:barra`, `confere:pilha`, `confere:contraste`, `confere:foco` e `confere:destaque`), com
+  os eventos de exemplo no build. Não roda em push nem em PR. A conversa
   dispara na `homologa` antes de cada rodada para a `main` (ver "Levar para a `main`"); uma sessão
   pode disparar na própria branch quando o prompt pedir. Disparo novo na mesma branch cancela o
   anterior, os navegadores são restaurados no início e guardados no cache logo depois da
   instalação, antes dos testes (versão do Playwright na chave), e o trabalho tem `timeout-minutes`
   com folga para a rodada sem cache.
-- **Na máquina:** a sessão roda o build e as seis de navegador antes de cada push.
+- **Na máquina:** a sessão roda o build e as sete de navegador antes de cada push.
 - **Os outros fluxos:** `alarme-arquivo.yml` (cada push na `main`) e `escalacoes.yml` ficam como
   estavam (o alarme ganhou `timeout-minutes` e `paths-ignore` de documentação em 23 nov 2026, e
   fica sem `concurrency` de propósito: cada push é conferido). `atualiza-agenda.yml` é um trabalho
@@ -261,6 +263,11 @@ novo que o checklist deva olhar entra em `notas/manutencao.md` no mesmo PR.
   navegador sobre os pontos com fundo sólido, nos temas sorteáveis, nos temas fixos e nas seis
   paletas do Camarim. Falha se faltar contorno ou se a razão medida ficar abaixo de 3:1.
   Pontos sobre foto ou degradê ficam fora da conta.
+
+- `npm run confere:destaque`: adianta o relógio da Home no Chromium a 390 e 1440 px. Confere a
+  troca do destaque, o selo, os cartões, o painel único, o aviso vazio, a cor da abertura, o foco
+  sem rolagem e a página sem JavaScript. Rode depois de `WORKERS_CI_BRANCH=tst-destaque-fim npm run
+  build`, ou passe a URL de uma prévia com exemplos depois de `--`.
 
 - `npm run confere:exemplos`: falha se a `main` ou a homologação tiverem evento de exemplo (ver
   "Eventos de exemplo nas prévias de teste").
@@ -523,6 +530,12 @@ números de antes estão em `notas/leveza-auditoria.md` (Sessão J); as correç�
     temas montam a folha só ao abrir, de um JSON de três cores por tema, para 49 fichas não pesarem no
     HTML); o seletor de tema é montado só ao abrir e troca três variáveis, com as outras seis pela conta
     de `Base.astro`. Nada roda sozinho nem com a rolagem.
+  - Destaque da Home (ABS-28): o HTML extra guarda o aviso e as versões de painel e cartão que
+    podem entrar depois do fim de uma festa. Os `<template>` deixam as capas de reserva inertes
+    até o uso. Um só relógio acerta o selo e a agenda, e fica parado com a aba escondida. Com os
+    cinco exemplos, `mede:leveza` mediu cerca de 1,4 KB a mais de HTML transferido. Depois de rolar,
+    o total foi de 405 para 406 KB no celular e de 506 para 511 KB no desktop, onde o Chromium
+    também pediu a versão de 480 px de uma capa já presente na fila de cartões.
   - Chamadas externas no build: a produção (`/estado.json`, guarda), as listas do Shotgun e uma capa
     pequena de cada evento futuro, para as cores. Nada mais (a "segunda imagem" saiu em 23 nov 2026).
 - **Fotos:** toda foto passa por `foto()` (ver "Fotos, ícones e prévia de compartilhamento"),
@@ -732,6 +745,13 @@ vira pergunta ao Gui. Quando o chat mudar uma decisão ou uma premissa, atualiza
 - **Capa do destaque só clicável (Gui, 4 dez 2026):** a capa de `PainelEvento.astro` é link para o
   ingresso, sem ícone, botão nem adesivo por cima. O padrão já é conhecido e o público é nativo digital.
   O caminho acessível continua sendo o botão de ingressos ao lado.
+- **Fim do destaque da Home (Gui, 5 dez 2026):** o relógio do selo usa o mesmo término de `jaAcabou`.
+  Ao passar do fim, a Home tira os eventos que acabaram e mostra o primeiro restante em destaque, com
+  as cores dele na abertura. Um único seguinte usa o painel grande. De dois em diante, aparecem até
+  três cartões, com o atalho da Agenda na posição de cada desenho. Sem eventos restantes, entram o
+  aviso de agenda vazia e o primeiro tema do site. Se o foco estava no destaque que saiu, vai para o
+  título do novo painel ou para o aviso, sem rolar. Com movimento reduzido a troca é imediata. Sem
+  JavaScript, vale a agenda do build diário. `npm run confere:destaque` guarda a regra.
 - **Cartão de evento não cresce com a capa (Gui, 19 nov 2026):** o cartão de `CartaoEvento.astro`
   (Home e Agenda) mantém sempre a capa em 16:9, com `object-fit: cover`. Capa em retrato ou quadrada
   é recortada no centro, nunca esticada, e o cartão não muda de altura. Conferido com as 73 capas reais
