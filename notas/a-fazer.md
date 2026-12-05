@@ -33,7 +33,7 @@ resposta chegar lá, o item vira trabalho:
   manual de marca da @bsurda, com todas as regras que a marca precisa. Dois formatos do mesmo
   conteúdo: um PDF bem institucional, para baixar (a criar), e a própria página como versão do manual
   no estilo do site. Depende das regras que o Gui vai definir (quando usar cada versão da logo, área de
-  proteção, tamanho mínimo, o que não fazer, e o resto que entrar) e da parte Marca já no ar. Quando
+  proteção, tamanho mínimo, o que não fazer, CMYK e Pantone das duas cores se o PDF precisar, tipografia e tom de voz como partes do manual, e o resto que entrar). Também é do Gui a imagem de compartilhamento do link do camarim e da parte Marca já no ar. Quando
   as regras chegarem, vira brief.
 
 - **Parcerias: o que ainda falta da planilha.** Pessoas por edição, "Como uma marca entra" (as

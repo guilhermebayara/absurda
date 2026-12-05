@@ -376,8 +376,8 @@ projetos vivos, da altura dos adormecidos e ao lado deles no desktop (nunca maio
 
 ## Camarim
 
-Construção da ABS-26 (5 dez 2026), no conceito que o Gui escolheu depois da ABS-24
-(`notas/briefs/camarim.md`, "Conceito escolhido").
+Construção da ABS-26 (5 dez 2026), no conceito que o Gui escolheu depois da ABS-24. O Gui aprovou o
+camarim no ar em 5 dez 2026, e o brief saiu: as regras moram aqui.
 
 - **Três páginas, pelo que a pessoa veio fazer.** A **Arara** (`/camarim`) é para pegar: logo, cores e
   fonte. O **Manual** (`/camarim/manual`) tem as regras da marca em leitura corrida. O **Espelho**
@@ -389,6 +389,8 @@ Construção da ABS-26 (5 dez 2026), no conceito que o Gui escolheu depois da AB
   (`camarim.ts`: copiar, folha, vestir tema). Cada página tem a sua pasta: `arara/`, `manual/` e
   `espelho/`, cada uma com o seu `capitulos.ts`. As rotas (`src/pages/camarim.astro` e
   `src/pages/camarim/`) só montam a moldura com o conteúdo.
+- **Nomes (Gui, 5 dez 2026):** "Marca", "Site", "Oficina", "Balcão", "Pegar", "Regras" e "Construir" não
+  são nomes de lugar do camarim; os lugares são Arara, Manual e Espelho. Texto novo segue `notas/tom.md`.
 - **Barra comum:** os três lugares, o tema e os capítulos da página. Fica no modelo das barras presas
   (`data-trilho` e `data-barra`): `sticky` só com mouse; no toque, a animação ligada à rolagem.
 - **Um seletor de tema só**, na barra: veste o camarim inteiro e as amostras, e vale nas três páginas
