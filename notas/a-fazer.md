@@ -39,16 +39,6 @@ Como usar:
     `.zip` com a marca inteira, gerado no build com cache, como os PNGs.
   - No celular, o desenho de cada versão vem antes da ficha.
   - Volta ao índice ao fim de cada capítulo, sem nada preso na tela.
-- **Home: a capa do destaque mostra que é tocável (Gui, 4 dez 2026, crítica ABS-7).** A abertura fica
-  como está. A capa do painel de destaque já é link para o ingresso; ela ganha um sinal visível de que
-  leva ao ingresso, no idioma do site.
-- **Sobre: a barra dos Marcos segue o grupo que encosta nela (Gui, 4 dez 2026, crítica ABS-7).** No
-  celular, o ano da barra presa é o do grupo de marcos logo abaixo dela, e não o do marco aceso no meio
-  da tela. Sem `sticky` nem `fixed`; o `confere:barra` continua passando e ganha esta regra.
-- **Sobre: texto (Gui, 4 dez 2026, crítica ABS-7).** Sai a nota "Listas em construção." do fim da cena de
-  BH. O bloco de posição passa a falar "a gente" em vez de "fizemos", "fomos", "apoiamos" e "para nós";
-  o "Obrigado pelo apoio e pelo incentivo!" aos vereadores fica. O fecho "A próxima página dessa
-  história já tem data." só aparece quando houver evento próximo.
 - **Home: a festa que acabou sai do destaque no navegador (Gui, 5 dez 2026, ABS-22).** Hoje `jaAcabou`
   só roda no build, e a festa fica em destaque com o botão de ingresso até o build seguinte (até umas 4 h
   depois de uma festa que acaba às 5h). No navegador, o mesmo relógio que já esconde o selo troca o

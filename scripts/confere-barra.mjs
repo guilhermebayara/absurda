@@ -19,7 +19,11 @@
 // - no toque num ano do atalho, a barra sair do alto da tela em qualquer quadro até o ano terminar
 //   de abrir, ou o toque não levar ao ano (aberto, no alto da tela e marcado no atalho);
 // - a fila de anos deixar de ser arrastável com o dedo;
-// - existir elemento sticky ou fixed na página, no toque.
+// - existir elemento sticky ou fixed na página, no toque;
+// - nos Marcos do Sobre, o ano da barra não for o do grupo de marcos logo abaixo dela (Gui, 4 dez
+//   2026). A conta rola de 120 em 120 px pelo trecho, em 375 x 667, 375 x 812 e 393 x 852, e só
+//   deixa de fora a posição em que a borda de um grupo está a 2 px da base da barra (o instante em
+//   que o ano vira).
 //
 // O que ela não vê: a barra de endereço do Safari encolhendo, a rolagem com inércia do iPhone e a
 // banda atrás das barras. Isso só se confere no aparelho.
@@ -53,6 +57,7 @@ const varre = (pasta) => {
   }
 };
 varre(DIST);
+const lerPagina = (rota) => { const base = join(DIST, rota); return readFileSync(existsSync(base + '.html') ? base + '.html' : join(base, 'index.html'), 'utf8'); };
 if (paginas.length === 0) { console.log('Nenhuma página do build tem barra presa (data-trilho). Se as barras saíram do site, tire esta conferência.'); process.exit(1); }
 
 // Servidor do build, com a mesma regra de endereço da Cloudflare: /agenda entrega agenda.html.
@@ -137,6 +142,51 @@ const depoisDoToque = (id) => {
   const bloco = document.getElementById(id);
   const atalho = document.querySelector(`[data-barra] a[href="#${id}"]`);
   return { aberto: bloco.open === true, topo: +bloco.getBoundingClientRect().top.toFixed(1), margem: parseFloat(getComputedStyle(bloco).scrollMarginTop) || 0, marcado: atalho.hasAttribute('aria-current'), marcados: document.querySelectorAll('[data-barra] a[aria-current]').length };
+};
+
+// Ano da barra dos Marcos contra o grupo logo abaixo dela: o primeiro grupo que ainda passa da base
+// da barra (no vão entre dois grupos, o de baixo). Só conta com a barra presa no alto da tela.
+const anoDaBarra = () => {
+  const t = document.querySelector('.marcos [data-trilho]').getBoundingClientRect();
+  const barra = document.querySelector('.marcos [data-barra]').getBoundingClientRect();
+  const base = barra.bottom;
+  const grupos = [...document.querySelectorAll('.marcos-grupo')];
+  const abaixo = grupos.find((g) => g.getBoundingClientRect().bottom > base + 1);
+  return {
+    preso: t.top < -1 && t.bottom > barra.height + 1,
+    virando: grupos.some((g) => Math.abs(g.getBoundingClientRect().bottom - base) <= 2),
+    ano: document.querySelector('.marcos-num').textContent.trim(),
+    abaixo: abaixo?.dataset.ano,
+  };
+};
+const TELAS_DOS_MARCOS = [[375, 667], [375, 812], [393, 852]];
+const conferirAno = async (navegador, rota) => {
+  const problemas = [];
+  for (const [largura, altura] of TELAS_DOS_MARCOS) {
+    const contexto = await navegador.newContext({ ...APARELHO, viewport: { width: largura, height: altura } });
+    const pagina = await contexto.newPage();
+    try {
+      await pagina.goto(BASE + rota, { waitUntil: 'load' });
+      await pagina.evaluate(() => document.fonts.ready);
+      await pagina.waitForTimeout(500);
+      const { ini, fim } = await pagina.evaluate(() => { const t = document.querySelector('.marcos [data-trilho]').getBoundingClientRect(); return { ini: Math.round(t.top + scrollY), fim: Math.round(t.bottom + scrollY) }; });
+      let contadas = 0;
+      const erradas = [];
+      for (let y = ini - 240; y <= fim; y += 120) {
+        await pagina.evaluate((y) => scrollTo(0, y), y);
+        await pagina.waitForTimeout(140);
+        const r = await pagina.evaluate(anoDaBarra);
+        if (!r.preso || !r.abaixo || r.virando) continue;
+        contadas++;
+        if (r.ano !== r.abaixo) erradas.push(`${r.ano} sobre ${r.abaixo}`);
+      }
+      if (contadas < 10) problemas.push(`${largura} x ${altura}: só ${contadas} posição(ões) com a barra presa, e a conferência não mediu o bastante`);
+      if (erradas.length) problemas.push(`${largura} x ${altura}: o ano da barra não é o do grupo logo abaixo dela em ${erradas.length} de ${contadas} posições (${((100 * erradas.length) / contadas).toFixed(1)}%; por exemplo ${erradas.slice(0, 3).join(', ')})`);
+    } finally {
+      await contexto.close();
+    }
+  }
+  return problemas;
 };
 
 // ---- A leitura das medidas ----
@@ -288,6 +338,7 @@ try {
   for (const [motor, navegador] of motores) {
     for (const rota of paginas) {
       const problemas = await conferir(navegador, motor, rota);
+      if (lerPagina(rota).includes('marcos-grupo')) problemas.push(...(await conferirAno(navegador, rota)).map((p) => `ano dos Marcos, ${p}`));
       rodadas++;
       if (problemas.length) achados.push(`${rota} no ${motor}:\n  - ${problemas.join('\n  - ')}`);
     }
@@ -301,4 +352,4 @@ if (achados.length) {
   console.log(`A barra presa não passou:\n${achados.join('\n')}`);
   process.exit(1);
 }
-console.log(`Barras presas em ordem: ${paginas.join(', ')} em ${motores.map(([m]) => m).join(' e ')} (${rodadas} rodadas de rolagem${paginas.includes('/agenda') ? ' e toque' : ''}).`);
+console.log(`Barras presas em ordem: ${paginas.join(', ')} em ${motores.map(([m]) => m).join(' e ')} (${rodadas} rodadas de rolagem${paginas.includes('/agenda') ? ' e toque' : ''}; ano dos Marcos igual ao do grupo logo abaixo da barra em ${TELAS_DOS_MARCOS.map(([l, a]) => `${l} x ${a}`).join(', ')}).`);

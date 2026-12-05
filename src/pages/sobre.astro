@@ -14,6 +14,7 @@ import atracoes from '../data/atracoes.json';
 import { TEMAS_DE_POSICAO, TEMAS_DO_SITE, atributo } from '../lib/temas';
 import { lineup, totalDeLugares, cidades, numeros, palco } from '../lib/historia';
 import { getCollection } from 'astro:content';
+import { getEventos } from '../lib/eventos';
 
 // Quem tem página no site (Equipe): o nome, onde aparecer nas listas, leva até ela.
 // Sem foto no hover: a prévia taparia os nomes vizinhos.
@@ -177,6 +178,9 @@ const alem = [
   { titulo: 'Oficinas e cursos', texto: 'Vogue, drag e produção cultural para pessoas LGBTQIA+.' },
 ];
 
+// O fecho diz que a próxima página já tem data só quando há evento anunciado (Gui, 4 dez 2026).
+const temProximo = (await getEventos()).proximos.length > 0;
+
 const premios = [
   { titulo: 'Homenagem da Câmara Municipal de BH', de: '22 de junho de 2026, pela defesa dos direitos LGBTQIAPN+' },
   { titulo: 'Melhor balada LGBT de BH', de: 'Bhaz, 2017 e 2018' },
@@ -324,7 +328,6 @@ const premios = [
       })}
     </p>
     <p class="legenda"><i aria-hidden="true"></i>Equipe @bsurda: de hoje e de outras fases</p>
-    <p class="t-pequeno">Listas em construção.</p>
   </section>
 
   <!-- 8. Posicionamento. Paleta fechada (TEMAS_DE_POSICAO em lib/temas.ts): enquanto este trecho
@@ -344,9 +347,9 @@ const premios = [
     <div class="posicao-grade">
       <div class="posicao-texto" data-anima="surge">
         <p>Existir em público já é tomar posição, e a gente ocupa a pista e a rua desde 2009. Quando o país cobrou que cada um dissesse de que lado estava, a gente disse: contra o golpe que tirou Dilma e contra o governo Temer que saiu dele. Depois, contra Bolsonaro e tudo o que ele representou para quem é LGBTQIA+.</p>
-        <p>Nas eleições de 2022 e de 2026 fizemos campanha por Lula, e mais de uma vez fomos atração voluntária em manifestações nas ruas de Belo Horizonte. Apoiamos com frequência candidaturas do PT e do PSOL.</p>
+        <p>Nas eleições de 2022 e de 2026 a gente fez campanha por Lula, e mais de uma vez foi atração voluntária em manifestações nas ruas de Belo Horizonte. Com frequência, a gente também apoia candidaturas do PT e do PSOL.</p>
         <p>Em 22 de junho de 2026 a Câmara Municipal de BH homenageou a @bsurda, junto com outros projetos da cidade, pelo trabalho com a população LGBTQIAPN+. O certificado veio das mãos dos vereadores Iza Lourença, Pedro Patrus e Juhlia Santos. Obrigado pelo apoio e pelo incentivo!</p>
-        <p>É pelo mesmo motivo que já levamos o nosso trio para a Parada do Orgulho LGBTQIA+ de BH e que criamos a nossa própria Parada, em 2020. Festa, para nós, sempre foi um jeito de fazer política.</p>
+        <p>É pelo mesmo motivo que a gente já levou o nosso trio para a Parada do Orgulho LGBTQIA+ de BH e criou a nossa própria Parada, em 2020. Festa, pra gente, sempre foi um jeito de fazer política.</p>
       </div>
       <ul class="posicao-fotos" aria-label="Fotos de atos e Paradas">
         {([
@@ -382,17 +385,24 @@ const premios = [
     <figure class="janela janela-baixa" data-paralaxe>
       <img {...foto('/sobre/pista-1.jpg')} alt="Pista de uma festa da @bsurda" loading="lazy" />
     </figure>
-    <p class="t-grande">A próxima página dessa história já tem data.</p>
+    {temProximo && <p class="t-grande">A próxima página dessa história já tem data.</p>}
     <p class="fecho-botoes"><Botao href="/agenda" tipo="linha">Ver a agenda</Botao><Botao href="/equipe" tipo="linha">Quem faz a @bsurda</Botao></p>
   </section>
 </Base>
 
 <script>
-  // O número preso mostra o ano do grupo que está no meio da tela. Só os algarismos
-  // que mudam se movem, como um contador. O marco em leitura acende.
+  // O número preso mostra o ano da história. Só os algarismos que mudam se movem, como um
+  // contador. O marco em leitura (o mais perto do meio da tela) acende.
+  // No desktop o ano é o do marco aceso. No celular a barra fica no topo e o ano é o do grupo que
+  // encosta logo abaixo dela (Gui, 4 dez 2026): com o ano do marco aceso, a barra mostrava um ano
+  // e o marco embaixo dela era de outro.
   const num = document.querySelector<HTMLElement>('.marcos-num');
   const idade = document.querySelector<HTMLElement>('.marcos-idade');
-    const itens = [...document.querySelectorAll<HTMLElement>('.marcos-item')];
+  const itens = [...document.querySelectorAll<HTMLElement>('.marcos-item')];
+  const trilhoMarcos = document.querySelector<HTMLElement>('.marcos [data-trilho]');
+  const barraMarcos = trilhoMarcos?.querySelector<HTMLElement>(':scope > [data-barra]');
+  const grupos = [...document.querySelectorAll<HTMLElement>('.marcos-grupo')];
+  const estreita = window.matchMedia('(max-width: 820px)');
   if (num && itens.length > 0) {
     document.documentElement.classList.add('marcos-vivos');
     const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -422,12 +432,25 @@ const premios = [
         if (d < menor) { menor = d; perto = it; }
       }
       for (const it of itens) it.classList.toggle('aceso', it === perto);
-      // O ano do número é sempre o do marco aceso, para os dois nunca se desencontrarem.
-      mostrar(perto?.closest<HTMLElement>('.marcos-grupo')?.dataset.ano ?? atual);
+      if (estreita.matches && trilhoMarcos && barraMarcos) {
+        // A base da barra sai da conta, e não da posição desenhada: no toque a barra anda por animação
+        // ligada à rolagem e no resto por sticky, e nos dois ela fica no alto da tela enquanto o trecho
+        // passa, sem sair dele. O grupo logo abaixo é o primeiro que ainda passa da base da barra (no
+        // vão entre dois grupos, o de baixo).
+        const t = trilhoMarcos.getBoundingClientRect();
+        const alta = barraMarcos.offsetHeight;
+        const base = Math.min(Math.max(t.top, 0), t.bottom - alta) + alta;
+        const abaixo = grupos.find((g) => g.getBoundingClientRect().bottom > base + 1) ?? grupos[grupos.length - 1];
+        mostrar(abaixo?.dataset.ano ?? atual);
+      } else {
+        // O ano do número é o do marco aceso, para os dois nunca se desencontrarem.
+        mostrar(perto?.closest<HTMLElement>('.marcos-grupo')?.dataset.ano ?? atual);
+      }
     };
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(medir); };
     addEventListener('scroll', pedir, { passive: true });
     addEventListener('resize', pedir);
+    estreita.addEventListener('change', pedir);
     medir();
   }
 
@@ -711,7 +734,6 @@ const premios = [
   .nomes sup.memoria { padding: 0; border: 0; border-radius: 0; font-style: italic; font-weight: 600; letter-spacing: 0.02em; text-transform: lowercase; font-size: 1rem; }
   .nomes sup.memoria i { margin: 0 0.3em 0 0; font-size: 1.3em; font-weight: 700; font-style: normal; vertical-align: baseline; }
   .cena-titulo { margin-top: var(--e-5); max-width: 14em; }
-  .palco .t-pequeno { margin-top: var(--e-1); }
 
   /* ---------- Posicionamento ---------- */
   .posicao { padding-bottom: var(--e-6); }
