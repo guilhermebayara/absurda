@@ -40,10 +40,11 @@ O que o Gui disse ao escolher, e que vale como regra:
 - Os ícones de rede (Instagram, TikTok) seguem o desenho oficial de cada rede e não entram no download
   da família de ícones da @bsurda.
 
-Ponto de partida da direção C no esboço da ABS-23 (o conceito pode mudar nomes e rotas): `/camarim` como
-balcão (pegar a logo, as cores, os ícones), uma página de regras (o manual) e uma oficina (tokens,
-contraste, peças), com navegação comum às três. Ícones no balcão, com busca, os grupos do brief dos
-ícones, traço e cheio como uma chave só para a grade, e download numa folha que abre no toque.
+Ponto de partida da direção C no esboço da ABS-23, com os nomes que o Gui escolheu depois da ABS-24:
+`/camarim` abre na **Arara** (pegar a logo, as cores, a fonte e, com a ABS-19, os ícones), o **Manual**
+em `/camarim/manual` (as regras) e o **Espelho** em `/camarim/espelho` (tokens, contraste, peças), com
+uma barra comum às três. Ícones na Arara, com busca, os grupos do brief dos ícones, traço e cheio como
+uma chave só para a grade, e download numa folha que abre no toque.
 
 O que a crítica mandou preservar: os cartões de cor sólidos com copiar em um toque; o rótulo de download
 que diz formato, tamanho e uso; o pacote `.zip`; Provar um tema; Comparar um uso; Peças no tema com o
@@ -61,3 +62,30 @@ na homologação e na produção.
 
 Ainda é do Gui: a imagem de compartilhamento do link do camarim; tipografia e tom de voz como partes do
 manual; os usos de cada versão da logo (GUI-19).
+
+## Conceito escolhido (Gui, 5/12, depois da ABS-24)
+
+A ABS-24 (PR #32, rascunho, só referência) mostrou duas propostas na prévia
+https://tst-camarim-balcao.festaabsurda.com/camarim-conceito. A construção é a ABS-26 (GUI-322). Este
+brief fica até o Gui aprovar a prévia da construção.
+
+O que o Gui escolheu:
+- **Estrutura da proposta A:** três páginas com link próprio e uma barra comum a todas, que diz onde a
+  pessoa está e leva às outras duas sem rolar até o topo. Um seletor de tema só, que veste o camarim
+  inteiro.
+- **Da proposta B:** a folha por item (abre no toque, com o que pegar, a regra e o nome no código), a
+  busca e a peça que abre uma por vez.
+- **Nomes na lógica do camarim:** Arara (pegar: logo, cores, fonte; os ícones chegam na ABS-19), Manual
+  (as regras) e Espelho (construir: tokens, contraste, Provar um tema, Comparar um uso, tipo, espaço,
+  movimento, peças). "Marca", "Site", "Oficina", "Balcão", "Pegar", "Regras" e "Construir" saem como
+  nomes de lugar. Texto novo segue `notas/tom.md`.
+- **"Na próxima edição":** o que falta no manual aparece numa linha com esse rótulo no fim de cada
+  capítulo. Sai o capítulo "O que falta definir" e saem os "a definir" espalhados pela ficha da logo; a
+  ficha mostra só fatos do arquivo.
+- **Contraste:** a tabela completa continua no Espelho, uma por paleta, fechada por padrão, com o defeito
+  do desktop corrigido.
+
+Continuam valendo as regras de 5/12 acima: o manual oficial mora no camarim; a divisão entre marca e site
+é nebulosa; o manual não tem cores próprias e as cores do site são as recomendadas; o camarim segue
+oculto (`noindex` nas três páginas, fora do sitemap, sem link no site); as duas versões principais da
+logo vêm antes das alternativas; os usos de cada versão seguem para o Gui (GUI-19).
