@@ -21,6 +21,10 @@ Como usar:
 - **Família de ícones da @bsurda (Gui, 2 dez 2026).** Conceito em duas propostas e parada para a
   escolha (ABS-14); depois, a construção da família inteira. Brief em `notas/briefs/icones.md`.
 - **Camarim em duas rotas, Marca para quem é de fora (Gui, 4 dez 2026, crítica ABS-7).**
+  - **Parado (Gui, 5 dez 2026).** A ABS-20 construiu este item no PR #30, e a execução não foi aprovada:
+    só redistribuiu o que existia, sem repensar por dentro, sem volta clara ao `/camarim` e com os cartões
+    do índice soltos. A separação em Marca e Site fica. O resto deste item espera a crítica ABS-23 e a
+    direção que o Gui escolher; nenhuma sessão constrói daqui até lá.
   - `/camarim` fica só com a abertura e o índice dos dois cartões. A Marca vai para `/camarim/marca` e o
     Site para `/camarim/site`, as duas ocultas como hoje (`noindex`, fora do sitemap, sem links de fora).
     Quem recebe o link da Marca não baixa a parte Site. O `confere:camarim` acompanha. Âncoras antigas
@@ -35,6 +39,12 @@ Como usar:
     `.zip` com a marca inteira, gerado no build com cache, como os PNGs.
   - No celular, o desenho de cada versão vem antes da ficha.
   - Volta ao índice ao fim de cada capítulo, sem nada preso na tela.
+- **Home: a festa que acabou sai do destaque no navegador (Gui, 5 dez 2026, ABS-22).** Hoje `jaAcabou`
+  só roda no build, e a festa fica em destaque com o botão de ingresso até o build seguinte (até umas 4 h
+  depois de uma festa que acaba às 5h). No navegador, o mesmo relógio que já esconde o selo troca o
+  destaque na hora do fim: entra o próximo evento, ou o aviso de agenda vazia, nos desenhos que já existem
+  (nada de layout novo). O HTML do próximo evento e do aviso vem no build; sem JavaScript, vale o build
+  diário. Mede o peso a mais na Home com `npm run mede:leveza` e escreve o motivo em "Leveza".
 
 Não fazer agora: **e-mail de contato.** O Gui pausou; ainda decide quais formas de contato o site
 oferece. Não acrescentar e-mail nem o pix do trio ao site.
