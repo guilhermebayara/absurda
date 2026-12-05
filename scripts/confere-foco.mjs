@@ -11,6 +11,8 @@ const MINIMO = 3;
 const detalhe = process.argv.includes('--detalhes');
 const { paginas, servidor, origem } = await abrirSiteMontado(process.env.DIST_FOCO);
 const fila = TELAS.flatMap(({ nome, ...opcoes }) => paginas.map((rota) => ({ rota, nome, opcoes })));
+// O Espelho no celular passa também com as gavetas como a pessoa as encontra: fechadas.
+{ const { nome, ...opcoes } = TELAS[0]; if (paginas.includes('/camarim/espelho')) fila.push({ rota: '/camarim/espelho', nome: nome + ', gavetas fechadas', opcoes, fechadas: true }); }
 const falhas = new Set();
 const pioresTemas = new Map();
 const pioresAlvos = new Map();
@@ -184,7 +186,7 @@ const navegador = await chromium.launch();
 try {
   async function trabalhar() {
     for (let item = fila.shift(); item; item = fila.shift()) {
-      const { nome, rota, opcoes } = item;
+      const { nome, rota, opcoes, fechadas } = item;
       const contexto = `${rota} (${nome})`;
       const ctx = await navegador.newContext({ ...opcoes, reducedMotion: 'reduce' });
       const pg = await ctx.newPage();
@@ -193,7 +195,7 @@ try {
         await pg.evaluate(() => document.fonts.ready);
         await pg.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
         // No Camarim, as gavetas (paletas, versões, peças) abrem uma de cada vez: aqui abrem todas.
-        if (rota.startsWith('/camarim')) await pg.locator('details').evaluateAll(es => es.forEach(e => { e.removeAttribute('name'); e.open = true; }));
+        if (rota.startsWith('/camarim') && !fechadas) await pg.locator('details').evaluateAll(es => es.forEach(e => { e.removeAttribute('name'); e.open = true; }));
         if (!await percorrer(pg, contexto)) throw new Error('Nenhum elemento recebeu foco por Tab.');
         const abre = pg.locator('.menu-abre');
         if (await abre.isVisible()) {

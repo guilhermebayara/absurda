@@ -562,3 +562,9 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   tabela de contraste volta a formar colunas no desktop. Por quê: é o conceito que o Gui escolheu depois
   da ABS-24, e quem chega pela Arara pega a logo principal na primeira tela do celular sem baixar o resto.
   (CLAUDE.md, "Camarim"; `notas/briefs/camarim.md`, "Conceito escolhido".)
+- **2026-12-05, respostas do Gui ao relatório da ABS-26.** (1) No celular (abaixo de 768 px), Tipo,
+  Espaço e Movimento do Espelho ficam em gavetas fechadas que abrem uma de cada vez; no desktop nada
+  muda, e Peças continua aberta. Sem JavaScript, as gavetas ficam abertas. (2) A primeira tela da Arara
+  oferece só o PNG da logo escura; a branca fica a um toque, na folha. (3) Comparar um uso segue com um
+  tema por linha no celular. Por quê: o Espelho tinha cerca de 20 telas a 390 px, e as outras duas
+  escolhas já liam bem. (CLAUDE.md, "Camarim".)

@@ -421,7 +421,12 @@ Construção da ABS-26 (5 dez 2026), no conceito que o Gui escolheu depois da AB
   (o `confere:camarim` falha). No celular a tabela rola para o lado; a coluna do nome só fica presa com
   mouse.
 - **Tipo, espaço e movimento** leem as medidas de `Base.astro` no build (`espelho/base.ts`). Classe de
-  tipo ou token novo entra na lista de `espelho/Fundamentos.astro`.
+  tipo ou token novo entra na lista de `espelho/Fundamentos.astro`. No celular (abaixo de 768 px) os
+  três capítulos são gavetas fechadas que abrem uma de cada vez (`gaveta` em `espelho/Capitulo.astro`);
+  no desktop ficam abertos e sem botão, e sem JavaScript ficam abertos. Peças não vira gaveta. Endereço
+  para dentro de um capítulo abre a gaveta (Gui, 5 dez 2026).
+- **Primeira tela da Arara:** só o PNG da logo escura; a branca fica na folha. Comparar um uso mostra um
+  tema por linha no celular (Gui, 5 dez 2026).
 - **Peça nova:** monte o componente em `espelho/PecasNoTema.astro` dentro de `Amostra`, com os arquivos e
   uma linha de uso. Use as capas de `public/exemplos/` e dados fictícios. Componentes desligados moram
   em `src/components/guardado/`.
@@ -433,6 +438,7 @@ Construção da ABS-26 (5 dez 2026), no conceito que o Gui escolheu depois da AB
   contraste (mesma razão, coluna e nome de uso que o `confere:temas`) ou as colunas da tabela. O
   `confere:barra` mede também a barra do camarim; a fila que rola para o lado é a marcada com `data-fila`.
   O `confere:foco` e o `confere:contraste` abrem todas as gavetas do camarim e aplicam todos os temas.
+  O `confere:foco` percorre o Espelho no celular também com as gavetas de Tipo, Espaço e Movimento fechadas.
 - Capturas da página ficam fora do repositório.
 
 ## Contato (do Gui, 22 nov 2026)

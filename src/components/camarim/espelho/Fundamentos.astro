@@ -37,7 +37,7 @@ const movimentos = [
   ['Cena presa no toque', 'Sem sticky: a cena anda com a rolagem do dedo, por animação ligada à rolagem.', 'Rolagem', '.pino-novo'],
 ];
 ---
-<Capitulo id="tipo" abre="Uma família só, a Urbanist, do corpo ao título. O peso e a caixa alta fazem a hierarquia; o tamanho vem sempre da classe, nunca do nível do título.">
+<Capitulo id="tipo" gaveta="Ver a escala de tipo" abre="Uma família só, a Urbanist, do corpo ao título. O peso e a caixa alta fazem a hierarquia; o tamanho vem sempre da classe, nunca do nível do título.">
   <ul class="tipos">
     {tipos.map(({ classe, amostra, uso, tamanho, peso, entrelinha, caixa }) => (
       <li>
@@ -57,7 +57,7 @@ const movimentos = [
   </Fragment>
 </Capitulo>
 
-<Capitulo id="espaco" abre="Seis espaços que crescem com a tela, a margem das laterais e a forma dos cartões. Uma seção do site respira entre 3,5 e 8 rem em cima e embaixo.">
+<Capitulo id="espaco" gaveta="Ver os espaços e as formas" abre="Seis espaços que crescem com a tela, a margem das laterais e a forma dos cartões. Uma seção do site respira entre 3,5 e 8 rem em cima e embaixo.">
   <dl class="espacos">
     <div class="espaco"><dt><code>--margem</code></dt><dd class="barra" style="width:var(--margem)"></dd><dd class="t-pequeno"><code>{token('margem')}</code></dd></div>
     {espacos.map(({ nome, valor }) => (
@@ -99,7 +99,7 @@ const movimentos = [
   </Fragment>
 </Capitulo>
 
-<Capitulo id="movimento" abre="Três curvas fazem todo o movimento do site: a entrada, que chega com força e assenta devagar, a resposta, mais curta, e a corrida contínua das faixas.">
+<Capitulo id="movimento" gaveta="Ver as curvas e os tempos" abre="Três curvas fazem todo o movimento do site: a entrada, que chega com força e assenta devagar, a resposta, mais curta, e a corrida contínua das faixas.">
   <ul class="curvas">
     {curvas.map(({ nome, valor, pontos }) => (
       <li>
