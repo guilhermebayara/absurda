@@ -1,9 +1,63 @@
 # Ficha de crítica e QA de design do site da @bsurda
 
 Esta é a ficha do projeto no padrão da gestão geral (documento "Crítica de design e QA de design", do
-projeto "Gestão de projetos" no claude.ai). A base do método vale para todos os produtos; aqui ficam só
-as personalizações da @bsurda. Quem escreve o prompt de uma sessão de crítica ou de QA lê esta ficha e
+projeto "Gestão de projetos" no claude.ai). A base do método vale para todos os produtos; a cópia dela está na
+seção 0, e as outras seções são as personalizações da @bsurda. Quem escreve o prompt de uma sessão de crítica ou de QA lê esta ficha e
 entrega à sessão o que ela pede. Escrita e confirmada pelo Gui em 27 nov 2026.
+
+## 0. Base do método (cópia de leitura)
+
+A base vale para todos os projetos do Gui e mora no documento "Crítica de design e QA de design" do
+projeto "Gestão de projetos" no claude.ai, que as sessões não alcançam. Por isso a cópia fica aqui, e o
+prompt de toda crítica ou QA também a leva (Gui, 5 dez 2026). Se as duas divergirem, vale o documento
+da gestão, e o chat da @bsurda acerta esta cópia.
+
+| | Crítica | QA de design |
+|---|---|---|
+| Pergunta | O que foi decidido faz sentido? | O que foi decidido foi bem feito? |
+| Critério | Objetivos de uso e visuais, tarefa, momento de uso | Padrões, consistência, heurísticas, componentes, acessibilidade |
+| Pode concluir | "esta tela não deveria existir", "a premissa está errada", "o conceito se perdeu aqui" | "o espaçamento foge do token", "o foco não passa de 3:1" |
+| Entrada | Objetivos e decisões fechadas, escritos pelo chat | Gabarito fechado, escrito pelo chat |
+
+São sessões separadas, só de leitura, e uma não lê o resultado da outra. A crítica não confere aplicação
+de padrão: o que esbarrar disso vai numa linha no fim, para o QA.
+
+**Crítica.**
+- Critério é o objetivo, nunca gosto solto. Reação ("gostei") e direção ("põe o botão ali") não servem.
+- Quatro perguntas por ponto: qual é o objetivo; que elementos se ligam a ele; eles cumprem; por quê,
+  ou por que não. Para ir fundo, a escada de porquês chega na premissa e a examina.
+- Apelo visual é objetivo: a sensação pedida, a direção escolhida e o gosto do Gui valem tanto quanto a
+  tarefa. "Está correto mas sem graça" e "parece de outro produto" são críticas válidas.
+- Primeira impressão entra como dado: o que o olho vê primeiro, comparado com o objetivo da tela.
+- Evidência em toda afirmação (página, largura, ação); o que for só inferido fica marcado "hipótese" e
+  fora da gravidade.
+- Decisões fechadas (seção 5) não se questionam; dúvida sobre uma sai como pergunta ao Gui.
+- Três tipos de resultado: defeito (vai para sessão), escolha (pergunta ao Gui) e conteúdo (depende do
+  Gui ou de outra pessoa).
+- Gravidade pelo objetivo. Alta: impede a tarefa na tela em que a pessoa está. Média: atrapalha ou expõe
+  bastidor. Baixa: acabamento.
+- Cada fluxo começa do cenário de chegada (seção 2) e conta toques e rolagens até a ação principal.
+- Elogio só quando explica por que algo funciona e deve ser preservado.
+- Entrega por fluxo: objetivos, as quatro perguntas, premissas questionadas, gravidade, alternativas
+  (inclusive "não ter esta tela") com o custo de mudar agora e depois e esboço fora do app quando a
+  alternativa é visual, o que preservar, a separação em defeito, escolha e conteúdo, e a tabela
+  "O quê | Onde ver".
+- Proposta nova é outra sessão. Quem propõe defende a própria solução, e o Gui antes escolhe quais
+  pontos explorar. Ponto pequeno e claro vai direto para aplicação; ponto que pede solução nova abre
+  exploração com duas propostas numa prévia, e para até o Gui escolher.
+- Achado de crítica que mexe em estrutura ou direção volta ao Gui como direção, nunca como lista de
+  ajustes para uma sessão aplicar. Área grande (como o camarim) tem crítica própria, não um fluxo entre
+  vários (lição da ABS-20, 5 dez 2026).
+
+**QA de design.**
+- Gabarito fechado (seção 7): a sessão só marca o que foge da lista.
+- Norma: WCAG 2.2 AA. Alvo de toque 24 px (44 px é recomendação). Foco visível e não encoberto,
+  contraste de componente, reflow, espaçamento de texto.
+- Passos que o automático não faz: teclado (ordem, Enter, Escape), nome anunciado pelo leitor de tela,
+  zoom de 200%. VoiceOver de verdade só o Gui faz.
+- Medição em vez de olhômetro. Achado que se repete vira conferência do repositório.
+- As skills genéricas (design-critique, accessibility-review) servem de lista de passos do QA e não
+  substituem a crítica.
 
 ## 1. Produto e estágio
 

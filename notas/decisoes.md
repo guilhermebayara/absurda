@@ -541,3 +541,9 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   ABS-22, o Gui escolheu a troca no navegador, pelo relógio do selo, e não o build extra. Por quê: o custo
   fica no aparelho e é pequeno; o build extra gasta minutos da conta e ainda pode atrasar na fila.
   (`notas/a-fazer.md`, "A construir".)
+- **2026-12-05, a base da crítica e do QA fica no repositório (Gui).** A base do método mora num documento
+  do projeto "Gestão de projetos" no claude.ai, que as sessões não alcançam, e a ficha só personalizava.
+  A ABS-23 quase saiu sem ela. Agora a seção 0 de `notas/critica.md` guarda uma cópia de leitura (a
+  separação entre crítica e QA, as regras de cada uma) e todo prompt de crítica ou QA a leva junto. Se
+  divergirem, vale o documento da gestão e o chat acerta a cópia. (`notas/critica.md`, seção 0;
+  CLAUDE.md, "Crítica de design e QA de design".)
