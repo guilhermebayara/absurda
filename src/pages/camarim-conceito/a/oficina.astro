@@ -1,0 +1,201 @@
+---
+// Proposta A · guichê "Construir": tokens e contraste do tema vestido, as medidas do site e as
+// peças montadas com o próprio código. O seletor de tema é o da barra: fica sempre à mão, ao lado
+// da peça que a pessoa está olhando, e as peças vestem o tema da página.
+import LayoutA from '../../../camarim-conceito/a/LayoutA.astro';
+import Fundamentos from '../../../components/camarim/site/Fundamentos.astro';
+import PecasNoTema from '../../../components/camarim/site/PecasNoTema.astro';
+import { grupos } from '../../../components/camarim/site/grupos';
+import { TEMAS_DO_SITE } from '../../../lib/temas';
+import { blocos, todosOsTemas, pares, NOMES_DAS_CORES } from '../../../camarim-conceito/dados';
+
+const capitulos = [
+  { id: 'cores', titulo: 'Cores e contraste' }, { id: 'tipo', titulo: 'Tipo' }, { id: 'espaco', titulo: 'Espaço e forma' },
+  { id: 'movimento', titulo: 'Movimento' }, { id: 'pecas', titulo: 'Peças' },
+];
+const tema = todosOsTemas[0];
+const medidas = Object.fromEntries(todosOsTemas.map(({ id, nome, paleta, cores, medidas }) => [id, {
+  nome, paleta, f: cores.fundo, t: cores.texto, d: cores.destaque,
+  m: Object.fromEntries(medidas.map(({ par, texto, nivel, estado }) => [par, [texto, nivel, estado]])),
+}]));
+const rotulo = { sim: 'Dentro da regra', nao: 'Abaixo da regra', info: 'Informativo' } as Record<string, string>;
+const vestem = Object.keys(NOMES_DAS_CORES).map((nome) => `--amostra-${nome}:var(--${nome})`).join(';');
+---
+<LayoutA pagina="construir" descricao="Tokens, contraste e peças do site da @bsurda." capitulos={capitulos}>
+  <header class="a-abre">
+    <h1>Construir</h1>
+    <p class="t-apoio">O que monta festaabsurda.com. Troque o tema na barra: os tokens, as medidas de contraste e as peças acompanham.</p>
+  </header>
+
+  <section class="a-cap" id="cores" aria-labelledby="cores-t">
+    <h2 id="cores-t">Cores e contraste</h2>
+    <p class="t-apoio">Tema vestido: <strong data-tema-nome>{tema.nome}</strong>. Três cores de base e seis que a página calcula.</p>
+    <div class="lados">
+      <div>
+        <h3 class="etiqueta">Tokens</h3>
+        <ul class="tokens">
+          {Object.entries(NOMES_DAS_CORES).map(([nome, legenda]) => (
+            <li><button type="button" data-copiar={tema.cores[nome]}>
+              <i style={`background:var(--${nome})`} aria-hidden="true"></i>
+              <code>--{nome}</code><span>{legenda}</span><code data-hex={nome}>{tema.cores[nome]}</code>
+            </button></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="etiqueta">Pares medidos</h3>
+        <ul class="pares">
+          {tema.medidas.map(({ par, cor, superficie, uso, minimo, texto, nivel, estado }) => (
+            <li data-par={par} data-estado={estado}>
+              <i class:list={{ barra: minimo === 3 }} style={`background:var(--${superficie});color:var(--${cor})`} aria-hidden="true">{minimo === 3 ? '' : 'Aa'}</i>
+              <span>{uso}</span>
+              <strong data-razao>{texto}:1</strong>
+              <small><span data-nivel>{nivel}</span>. <span data-estado-texto>{rotulo[estado]}</span>.</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="comparar" data-comparar hidden>
+      <h3 class="t-medio">Comparar um uso</h3>
+      <label><span class="etiqueta">Uso</span>
+        <select data-uso autocomplete="off">{pares.map(({ par, uso }) => <option value={par}>{uso}</option>)}</select>
+      </label>
+      <p class="t-pequeno" data-resumo aria-live="polite"></p>
+      <ul class="comp-lista" data-abaixo></ul>
+    </div>
+
+    <h3 class="t-medio tabelas-t">A tabela inteira</h3>
+    {blocos.map(({ nome, onde, temas }) => (
+      <details class="paleta">
+        <summary><strong>{nome}</strong><span>{temas.length} temas</span></summary>
+        <p class="t-pequeno">{onde}</p>
+        <div class="rola" tabindex="0" role="group" aria-label={`Contraste da paleta ${nome}`}>
+          <table>
+            <thead><tr><th scope="col">Tema</th>{pares.map(({ uso, minimo, confere }) => <th scope="col">{uso}<small>{confere ? `pede ${minimo}:1` : 'informativo'}</small></th>)}</tr></thead>
+            <tbody>
+              {temas.map(({ id, nome: nomeDoTema, cores, medidas: linha }) => (
+                <tr id={id}>
+                  <th scope="row"><i class="cc-tom" style={`--f:${cores.fundo};--t:${cores.texto};--d:${cores.destaque}`} aria-hidden="true"></i>{nomeDoTema}</th>
+                  {linha.map(({ texto, estado }) => <td data-estado={estado}>{texto}{estado === 'nao' && <span class="so-leitor"> (abaixo da regra)</span>}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    ))}
+  </section>
+
+  <div class="a-fund"><Fundamentos /></div>
+
+  <section class="a-cap" id="pecas" aria-labelledby="pecas-t">
+    <h2 id="pecas-t">Peças</h2>
+    <p class="t-apoio">Cada peça montada com o mesmo componente das páginas, no tema vestido. O endereço no código está ao lado de cada uma.</p>
+    <nav class="grupos" aria-label="Grupos de peças">
+      {grupos.map(({ id, nome }) => <a href={'#pecas-' + id}>{nome}</a>)}
+    </nav>
+    <div style={vestem}><PecasNoTema tema={TEMAS_DO_SITE[0]} id="amostra" /></div>
+  </section>
+  <script type="application/json" id="a-medidas" set:html={JSON.stringify(medidas)} />
+</LayoutA>
+
+<script>
+  type Medida = { nome: string; paleta: string; f: string; t: string; d: string; m: Record<string, [string, string, string]> };
+  const medidas = JSON.parse(document.getElementById('a-medidas')!.textContent!) as Record<string, Medida>;
+  const rotulo: Record<string, string> = { sim: 'Dentro da regra', nao: 'Abaixo da regra', info: 'Informativo' };
+  // Os pares acompanham o tema vestido (o aviso vem do seletor da barra).
+  document.addEventListener('camarim:tema', (evento) => {
+    const tema = medidas[(evento as CustomEvent<string>).detail];
+    if (!tema) return;
+    for (const linha of document.querySelectorAll<HTMLElement>('.pares [data-par]')) {
+      const [razao, nivel, estado] = tema.m[linha.dataset.par!];
+      linha.dataset.estado = estado;
+      linha.querySelector('[data-razao]')!.textContent = razao + ':1';
+      linha.querySelector('[data-nivel]')!.textContent = nivel;
+      linha.querySelector('[data-estado-texto]')!.textContent = rotulo[estado];
+    }
+  });
+  // Comparar um uso: o mesmo par em todos os temas, lido das medidas do build.
+  const comparar = document.querySelector<HTMLElement>('[data-comparar]');
+  if (comparar) {
+    const uso = comparar.querySelector<HTMLSelectElement>('[data-uso]')!;
+    const mostrar = () => {
+      const todos = Object.entries(medidas).map(([id, tema]) => ({ id, tema, medida: tema.m[uso.value] }));
+      const abaixo = todos.filter(({ medida }) => medida[2] === 'nao');
+      const info = todos[0].medida[2] === 'info';
+      comparar.querySelector('[data-resumo]')!.textContent = info
+        ? 'Par informativo: a regra do site não trava. Do menor para o maior:'
+        : abaixo.length ? `${abaixo.length} de ${todos.length} temas ficam abaixo da regra neste uso:` : `Os ${todos.length} temas passam neste uso. Os cinco mais justos:`;
+      const lista = (info ? todos : abaixo.length ? abaixo : todos).sort((a, b) => parseFloat(a.medida[0].replace(',', '.')) - parseFloat(b.medida[0].replace(',', '.'))).slice(0, abaixo.length && !info ? undefined : 5);
+      comparar.querySelector('[data-abaixo]')!.replaceChildren(...lista.map(({ id, tema, medida }) => {
+        const li = document.createElement('li');
+        const tom = document.createElement('button');
+        tom.type = 'button';
+        tom.className = 'cc-tom';
+        tom.dataset.vestir = id;
+        tom.setAttribute('aria-label', 'Vestir ' + tema.nome);
+        tom.style.cssText = `--f:${tema.f};--t:${tema.t};--d:${tema.d}`;
+        tom.textContent = 'Aa';
+        const nome = document.createElement('span');
+        nome.textContent = `${tema.nome} · ${tema.paleta}`;
+        const razao = document.createElement('strong');
+        razao.textContent = medida[0] + ':1';
+        li.append(tom, nome, razao);
+        return li;
+      }));
+    };
+    uso.addEventListener('change', mostrar);
+    mostrar();
+    comparar.hidden = false;
+  }
+</script>
+
+<style>
+  .lados { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--e-3) var(--e-4); align-items: start; }
+  .lados h3 { padding-bottom: 0.6rem; border-bottom: 1.5px solid var(--texto); }
+  .tokens button { display: grid; grid-template-columns: 2rem minmax(0, auto) minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; width: 100%; min-height: 3rem; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--linha); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .tokens i { width: 2rem; height: 2rem; border-radius: 0.5rem; box-shadow: inset 0 0 0 1px var(--linha); }
+  .tokens code { font-weight: 700; }
+  .tokens span { font-size: 0.875rem; color: var(--suave); }
+  .tokens code:last-child { text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .pares li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.1rem 0.75rem; min-height: 3rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linha); }
+  .pares i { grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; font-style: normal; font-weight: 800; box-shadow: inset 0 0 0 1px var(--linha); }
+  .pares i.barra::before { content: ''; width: 0.45rem; height: 1.5rem; background: currentColor; transform: skewX(26.5deg); }
+  .pares span { font-weight: 600; line-height: 1.2; }
+  .pares strong { font-size: var(--t-3); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pares small { grid-column: 2 / -1; font-size: 0.8125rem; color: var(--suave); }
+  .pares [data-estado='nao'] strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+
+  .comparar { display: grid; gap: var(--e-2); margin-top: var(--e-4); padding-top: var(--e-3); border-top: 1.5px solid var(--texto); }
+  .comparar[hidden] { display: none; }
+  .comparar label { display: grid; gap: 0.4rem; max-width: 28rem; }
+  select { min-height: 2.75rem; padding: 0.5rem 0.8rem; color: var(--texto); background: var(--fundo); border: 1.5px solid var(--texto); border-radius: 0.5rem; font: inherit; font-weight: 700; }
+  .comp-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0 var(--e-3); }
+  .comp-lista :global(li) { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linha); font-weight: 600; }
+  .comp-lista :global(strong) { font-variant-numeric: tabular-nums; }
+
+  .tabelas-t { margin: var(--e-4) 0 var(--e-2); }
+  .paleta { border-top: 1px solid var(--linha); }
+  .paleta:last-of-type { border-bottom: 1px solid var(--linha); }
+  .paleta summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; font-size: var(--t-3); cursor: pointer; }
+  .paleta summary strong { font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .rola { overflow-x: auto; margin: var(--e-2) 0 var(--e-3); }
+  .rola:focus-visible { outline-offset: -3px; }
+  table { border-collapse: collapse; min-width: 68rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: bottom; }
+  thead th { font-size: 0.8125rem; font-weight: 700; line-height: 1.2; }
+  thead small { display: block; margin-top: 0.2rem; font-weight: 600; color: var(--suave); }
+  tbody th { display: flex; align-items: center; gap: 0.6rem; min-width: 14rem; font-weight: 700; }
+  tbody .cc-tom { width: 1.75rem; min-width: 0; border-radius: 0.35rem; cursor: default; }
+  td[data-estado='nao'] { font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+
+  .a-fund :global(.num) { display: none; }
+  .a-fund :global(.secao) { padding-block: var(--e-4); scroll-margin-top: 6.5rem; border-top: 1px solid var(--linha); }
+  .grupos { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-bottom: var(--e-3); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.06em; }
+  .grupos a { text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+  #pecas :global(.grupo > h4) { scroll-margin-top: 7rem; }
+  @media (max-width: 860px) { .lados { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .tokens button { grid-template-columns: 2rem minmax(0, 1fr) auto; } .tokens span { display: none; } }
+</style>

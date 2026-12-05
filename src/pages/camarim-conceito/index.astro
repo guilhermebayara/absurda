@@ -1,0 +1,44 @@
+---
+// Índice do conceito ABS-24: as duas propostas do camarim como balcão de retirada. Oculto como o
+// camarim (noindex, fora do sitemap, sem link no site). Sai do repositório quando o Gui escolher.
+import Base from '../../layouts/Base.astro';
+import { TEMAS_DO_SITE } from '../../lib/temas';
+import { RAIZ } from '../../camarim-conceito/dados';
+const propostas = [
+  { letra: 'A', nome: 'Três guichês', ideia: 'Uma página por tarefa: pegar, ler a regra, construir. Uma barra comum presa no topo leva de uma a outra e guarda o tema que veste o camarim inteiro.',
+    paginas: [['Pegar', '/a', '/camarim'], ['Regras', '/a/manual', '/camarim/manual'], ['Construir', '/a/oficina', '/camarim/oficina']] },
+  { letra: 'B', nome: 'Um balcão só', ideia: 'Tudo o que se pega cabe numa tela curta, com uma busca. Cada coisa abre numa folha com as três tarefas na mesma ordem: pegar, regra, no código.',
+    paginas: [['Balcão', '/b', '/camarim'], ['Manual', '/b/manual', '/camarim/manual'], ['Oficina', '/b/oficina', '/camarim/oficina']] },
+];
+---
+<Base titulo="Camarim · conceito" descricao="Duas propostas para o camarim como balcão de retirada." tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
+  <header class="abre">
+    <p class="etiqueta">ABS-24 · conceito, com parada</p>
+    <h1 class="t-grande">Camarim como balcão de retirada</h1>
+    <p class="t-apoio">Duas propostas, com as mesmas coisas reais dentro: a logo, os 49 temas e a família de ícones. Nada daqui está construído.</p>
+  </header>
+  <ol class="propostas">
+    {propostas.map(({ letra, nome, ideia, paginas }) => (
+      <li>
+        <p class="etiqueta">Proposta {letra}</p>
+        <h2>{nome}</h2>
+        <p>{ideia}</p>
+        <ul>
+          {paginas.map(([rotulo, caminho, final]) => <li><a href={RAIZ + caminho}>{rotulo}</a><code>{final}</code></li>)}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</Base>
+<style>
+  .abre .etiqueta { margin-bottom: var(--e-2); }
+  .propostas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); padding: 0 var(--margem) var(--e-6); }
+  .propostas > li { display: grid; align-content: start; gap: var(--e-2); padding: clamp(1.25rem, 2.4vw, 2rem); border-radius: var(--raio-cartao); color: var(--fundo); background: var(--texto); }
+  h2 { font-size: var(--t-5); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+  .propostas p { max-width: 30em; }
+  .propostas ul { margin-top: var(--e-2); border-top: 2px solid currentColor; }
+  .propostas ul li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+  .propostas a { font-size: var(--t-3); font-weight: 800; text-underline-offset: 0.18em; }
+  .propostas :focus-visible { outline-color: var(--fundo); }
+  @media (max-width: 760px) { .propostas { grid-template-columns: minmax(0, 1fr); } }
+</style>

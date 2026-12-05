@@ -1,0 +1,28 @@
+---
+// Proposta B: o "passador", a navegação que se repete no fim de cada prateleira e de cada capítulo.
+// Fica no fluxo da página (nada preso), então quem está no meio da rolagem nunca precisa voltar ao
+// topo para trocar de lugar.
+import { RAIZ } from '../dados';
+interface Props { pagina: 'balcao' | 'manual' | 'oficina' }
+const { pagina } = Astro.props;
+const prateleiras = [['logo', 'Logo'], ['cores', 'Cores'], ['icones', 'Ícones']];
+const lugares = [
+  { id: 'balcao', nome: 'Balcão', href: `${RAIZ}/b` },
+  { id: 'manual', nome: 'Manual', href: `${RAIZ}/b/manual` },
+  { id: 'oficina', nome: 'Oficina', href: `${RAIZ}/b/oficina` },
+];
+---
+<nav class="passador" aria-label="Ir para outro ponto do camarim">
+  <span class="p-rotulo">No balcão</span>
+  {prateleiras.map(([id, nome]) => <a href={`${pagina === 'balcao' ? '' : RAIZ + '/b'}#${id}`}>{nome}</a>)}
+  <span class="p-rotulo p-outros">{pagina === 'balcao' ? 'Em outro lugar' : 'Lugares'}</span>
+  {lugares.filter((l) => l.id !== pagina).map(({ nome, href }) => <a href={href}>{nome}</a>)}
+</nav>
+
+<style>
+  .passador { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; padding: 0.9rem var(--margem); border-block: 1px solid var(--linha); font-size: 0.9375rem; }
+  .p-rotulo { font-size: 0.8125rem; font-weight: 600; color: var(--suave); }
+  .p-outros { margin-left: auto; }
+  a { display: inline-grid; align-items: center; min-height: 2.75rem; font-weight: 800; text-underline-offset: 0.22em; }
+  @media (max-width: 620px) { .p-outros { margin-left: 0; flex-basis: 100%; height: 0; overflow: hidden; } }
+</style>

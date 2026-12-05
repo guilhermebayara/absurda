@@ -1,0 +1,110 @@
+---
+// Proposta A · guichê "Regras": o manual. O sumário mostra o manual inteiro, inclusive o que
+// ainda falta decidir; o corpo só tem o que já vale. Nada "a definir" vira capítulo.
+import LayoutA from '../../../camarim-conceito/a/LayoutA.astro';
+import { manual, capitulosPendentes } from '../../../camarim-conceito/regras';
+import { logos, RAIZ } from '../../../camarim-conceito/dados';
+
+const capitulos = manual.map(({ id, titulo }) => ({ id, titulo }));
+const principais = logos.filter((logo) => logo.grupo === 'principal');
+const mostra = ['data', 'ingresso', 'musica'];
+---
+<LayoutA pagina="regras" descricao="O manual da marca @bsurda." capitulos={capitulos}>
+  <header class="a-abre">
+    <h1>Regras</h1>
+    <p class="t-apoio">O manual da marca @bsurda. O que está escrito aqui já vale. O que ainda falta decidir aparece só no sumário.</p>
+  </header>
+
+  <nav class="sumario" aria-label="Sumário do manual">
+    <ol>
+      {manual.map(({ id, titulo, regras, pendentes }) => (
+        <li>
+          <a class="sum-cap" href={'#' + id}>{titulo}</a>
+          <ul>
+            {regras.map(([nome]) => <li>{nome}</li>)}
+            {pendentes.map((nome) => <li class="pend">{nome}<span>a definir</span></li>)}
+          </ul>
+        </li>
+      ))}
+      {capitulosPendentes.map((titulo) => (
+        <li><span class="sum-cap pend">{titulo}<span>a definir</span></span></li>
+      ))}
+    </ol>
+  </nav>
+
+  {manual.map(({ id, titulo, abre, regras, pegar }) => (
+    <section class="a-cap" id={id} aria-labelledby={id + '-t'}>
+      <h2 id={id + '-t'}>{titulo}</h2>
+      <p class="t-apoio">{abre}</p>
+      <div class="cap-corpo">
+        <dl class="regras">
+          {regras.map(([nome, texto]) => <div><dt>{nome}</dt><dd>{texto}</dd></div>)}
+        </dl>
+        <div class="figura" aria-hidden="true">
+          {id === 'logo' && principais.map(({ id: arquivo, largura, altura }) => (
+            <div class="papel"><img src={`/marca/absurda_${arquivo}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt="" loading="lazy" /></div>
+          ))}
+          {id === 'cores' && (
+            <div class="regua">
+              <p><b>Aa</b><span>Leitura · 4,5:1</span></p>
+              <p><i></i><span>Enfeite · 3:1</span></p>
+            </div>
+          )}
+          {id === 'icones' && (
+            <div class="pares">
+              {mostra.map((nome) => (
+                <p><i class="cc-i" style={`--i:url(${RAIZ}/icones/${nome}-traco.svg)`}></i><i class="cc-i" style={`--i:url(${RAIZ}/icones/${nome}-cheio.svg)`}></i></p>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      <p class="pegar"><a class="cc-botao" href={`${RAIZ}/a#${id}`}>{pegar}</a></p>
+    </section>
+  ))}
+
+  <aside class="nota-conceito" aria-label="Nota do conceito">
+    <p class="etiqueta">Nota do conceito, não vai ao ar</p>
+    <p><strong>Como uma regra entra quando existir.</strong> A linha "a definir" sai do sumário e vira um bloco no capítulo, sempre com as mesmas três partes: a regra em uma frase, a figura que mostra e o certo ao lado do errado. Capítulo novo (Tipografia, Tom de voz) entra na barra e no sumário no mesmo dia. O PDF do manual, quando sair, vira um botão no alto desta página.</p>
+    <div class="esqueleto" aria-hidden="true"><span>Regra em uma frase</span><span>Figura</span><span>Certo</span><span>Errado</span></div>
+  </aside>
+</LayoutA>
+
+<style>
+  /* Sumário: um objeto sólido, como os cartões de Listas da Agenda. */
+  .sumario { margin: var(--e-3) var(--margem) 0; padding: clamp(1.25rem, 2.4vw, 2rem); border-radius: var(--raio-cartao); color: var(--fundo); background: var(--texto); }
+  .sumario > ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--e-3) var(--e-4); }
+  .sum-cap { display: block; padding-bottom: 0.5rem; border-bottom: 2px solid currentColor; font-size: var(--t-3); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; text-decoration: none; }
+  a.sum-cap:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .sumario ul li { padding: 0.55rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); font-weight: 600; line-height: 1.25; }
+  .pend { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+  .pend span { flex: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+  .sumario :focus-visible { outline-color: var(--fundo); }
+
+  .cap-corpo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--e-3) var(--e-4); align-items: start; }
+  .regras { display: grid; margin: 0; border-top: 1.5px solid var(--texto); }
+  .regras div { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); gap: 0.25rem var(--e-3); padding: var(--e-2) 0; border-bottom: 1px solid var(--linha); }
+  .regras dt { font-size: var(--t-3); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .regras dd { margin: 0; max-width: 34em; }
+  .figura { display: grid; gap: 0.75rem; }
+  .papel { position: relative; aspect-ratio: 3 / 1; border-radius: 1rem; background: #f5f5f5; }
+  .papel img { position: absolute; inset: 14% 10%; width: 80%; height: 72%; object-fit: contain; }
+  .regua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .regua p { display: grid; justify-items: start; gap: 0.75rem; padding: 1.25rem; border-radius: 1rem; box-shadow: inset 0 0 0 1.5px var(--linha); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; }
+  .regua b { font-size: var(--t-5); font-weight: 800; line-height: 0.9; }
+  .regua i { display: block; width: 1.1rem; height: calc(var(--t-5) * 0.9); margin-left: 0.6rem; background: var(--destaque); transform: skewX(26.5deg); }
+  .pares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .pares p { display: flex; justify-content: center; gap: 0.75rem; padding: 1.25rem 0.5rem; border-radius: 1rem; box-shadow: inset 0 0 0 1.5px var(--linha); }
+  .pares .cc-i { width: 2rem; height: 2rem; }
+  .pegar { margin-top: var(--e-3); }
+
+  .nota-conceito { display: grid; gap: var(--e-2); margin: var(--e-4) var(--margem); padding: var(--e-3); border: 2px dashed var(--texto); border-radius: 1rem; }
+  .nota-conceito p { max-width: 46em; }
+  .esqueleto { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 0.5rem; }
+  .esqueleto span { display: grid; place-items: center; min-height: 5rem; padding: 0.5rem; border-radius: 0.75rem; font-size: 0.8125rem; font-weight: 700; text-align: center; box-shadow: inset 0 0 0 1.5px var(--linha); }
+  @media (max-width: 860px) {
+    .cap-corpo { grid-template-columns: minmax(0, 1fr); }
+    .regras div { grid-template-columns: minmax(0, 1fr); }
+    .esqueleto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

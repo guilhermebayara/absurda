@@ -1,0 +1,586 @@
+{
+ "grupos": [
+  {
+   "id": "navegacao",
+   "nome": "Navegação e ação"
+  },
+  {
+   "id": "festa",
+   "nome": "Festa e evento"
+  },
+  {
+   "id": "redes",
+   "nome": "Comunicação e redes"
+  },
+  {
+   "id": "gestao",
+   "nome": "Gestão (Bastidores)"
+  },
+  {
+   "id": "falta",
+   "nome": "O que falta na lista"
+  }
+ ],
+ "icones": [
+  {
+   "grupo": "navegacao",
+   "id": "seta-direita",
+   "nome": "Seta para a direita",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço de baixo fica inteiro e passa da ponta; o vão, paralelo a ele, corta o braço de cima e o fim da haste.",
+   "leitura": "seta, avançar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-esquerda",
+   "nome": "Seta para a esquerda",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço de cima, que sobe para a direita, fica inteiro; o vão corta o de baixo e o fim da haste.",
+   "leitura": "seta, voltar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-cima",
+   "nome": "Seta para cima",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço da esquerda fica inteiro; o vão corta o da direita e o fim da haste.",
+   "leitura": "seta para cima, subir",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-baixo",
+   "nome": "Seta para baixo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço da direita fica inteiro; o vão corta o da esquerda e o fim da haste.",
+   "leitura": "seta para baixo, descer",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-diagonal",
+   "nome": "Seta na diagonal",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A haste sobe para a direita: fica inteira e passa da ponta, e o vão paralelo a ela corta o braço em pé. Corrigida: o braço em pé tem 11 e o deitado 9, e o toco abaixo do vão deixou de ser um ponto.",
+   "leitura": "seta para fora, abrir",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "link-externo",
+   "nome": "Link externo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A haste prolongada abre o canto do quadrado (o exemplo do Gui). A cabeça fica sem o corte da seta: braços curtos demais.",
+   "leitura": "abrir fora, link",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "mais",
+   "nome": "Mais",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: nenhuma linha sobe para a direita, e o mais partido da ABS-14 lia como divisão.",
+   "leitura": "mais, adicionar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "menos",
+   "nome": "Menos",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: é uma linha só.",
+   "leitura": "menos, recolher",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "fechar",
+   "nome": "Fechar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A linha que sobe para a direita fica inteira; a outra se abre só do lado de cima dela, com o vão de 2,5, como o braço de cima da seta. Aberta dos dois lados, lia como %.",
+   "leitura": "fechar, x",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "menu",
+   "nome": "Menu",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: três linhas paralelas, nenhuma atravessa outra.",
+   "leitura": "menu",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "busca",
+   "nome": "Busca",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O cabo, prolongado, atravessa o vidro e abre o aro do outro lado, no alto à esquerda, como a haste prolongada do link externo abre o quadrado. Refeita do zero: na versão anterior o cabo abria o aro dos dois lados e lia como Q.",
+   "leitura": "busca, lupa",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "filtro",
+   "nome": "Filtro",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Testado em dois lugares: o lado direito prolongado abrindo o canto do bico (o bico virava um Y torto) e o lado direito inteiro cortando a borda de cima, pela regra da seta (lia como Y).",
+   "leitura": "filtro, funil",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "ordenar",
+   "nome": "Ordenar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Testado com as setas da família (o corte do Gui em cada cabeça): com braços de 4,5, as pontas viravam pedaços soltos.",
+   "leitura": "ordenar, subir e descer",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "editar",
+   "nome": "Editar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O vão separa a borracha do corpo, na linha da ponteira (em \\, perpendicular ao lápis).",
+   "leitura": "editar, lápis",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "apagar",
+   "nome": "Apagar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A tampa sobe para a direita e passa inteira; o corpo se abre embaixo dela, com a boca paralela à tampa e o vão de 2,5.",
+   "leitura": "apagar, lixeira",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "copiar",
+   "nome": "Copiar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O papel de trás é cortado numa reta que sobe para a direita, paralela à diagonal do da frente, como as letras da logo são cortadas no ângulo do @. As pontas cortadas são retas.",
+   "leitura": "copiar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "baixar",
+   "nome": "Baixar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O braço da direita da seta sobe para a direita; prolongado, ele abre o canto de baixo da bandeja, como a haste do link externo abre o quadrado. A cabeça fica sem o corte da seta: braços curtos demais.",
+   "leitura": "baixar, download",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "compartilhar",
+   "nome": "Compartilhar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A caixa se abre na linha da haste, como o quadrado do link externo na haste prolongada. Cheio refeito do zero: a caixa enche e continua aberta em volta da haste, e a seta fica com o traço, como a cabeça no cheio do link externo (com a seta de 4,5, virava um bloco).",
+   "leitura": "compartilhar, enviar",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "confirmar",
+   "nome": "Confirmar",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Testado duas vezes com a regra da seta (a perna longa inteira passa do vértice e o vão corta a curta), a segunda com a perna curta mais longa: em 16 px ela continuava um ponto.",
+   "leitura": "confirmar, ok",
+   "nota": ""
+  },
+  {
+   "grupo": "navegacao",
+   "id": "voltar",
+   "nome": "Voltar",
+   "marca": "sai",
+   "motivo": "Repetido: no site, voltar é a seta para a esquerda. A seta em curva lê como \"desfazer\", que o site não tem.",
+   "corte": "Sem corte: braços curtos demais.",
+   "leitura": "desfazer, voltar",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "data",
+   "nome": "Data",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O canto de baixo se dobra numa reta que sobe para a direita e fica separado pelo vão, como o canto da bandeja no baixar.",
+   "leitura": "calendário, data",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "hora",
+   "nome": "Hora",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O ponteiro curto sobe para a direita; prolongado, ele abre o mostrador, e o círculo não fecha.",
+   "leitura": "relógio, hora",
+   "nota": "No cheio, o ponteiro e a abertura podem ler como um visto."
+  },
+  {
+   "grupo": "festa",
+   "id": "local",
+   "nome": "Local",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O da ABS-16, sem mudança: o contorno se abre onde a perna da esquerda encontra a cabeça.",
+   "leitura": "local, mapa",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "ingresso",
+   "nome": "Ingresso",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O canhoto se destaca numa reta que sobe para a direita: o corte da @bsurda rasga o ingresso.",
+   "leitura": "ingresso, entrada",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "lista",
+   "nome": "Lista",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte, como o menu.",
+   "leitura": "lista de nomes",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "aniversario",
+   "nome": "Aniversário",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Com a vela abrindo a cobertura, o bolo lia como o botão de ligar.",
+   "leitura": "bolo, aniversário",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "musica",
+   "nome": "Música ou DJ",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: o arco já é aberto. Cheio refeito: o arco fica com o traço e as conchas enchem (com o arco de 4,5, virava um bloco).",
+   "leitura": "fone, música, DJ",
+   "nota": "Fone no lugar da nota musical: a nota é de toda música; o fone é de quem toca."
+  },
+  {
+   "grupo": "festa",
+   "id": "palco",
+   "nome": "Palco",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: o suporte já é aberto.",
+   "leitura": "microfone, palco",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "drag",
+   "nome": "Drag",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A ponta do batom é cortada na reta que sobe para a direita: a barra da marca no próprio objeto.",
+   "leitura": "batom, drag",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "foto",
+   "nome": "Foto",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: a moldura fechada é o que faz ler foto. No cheio, a montanha e o sol são vazados.",
+   "leitura": "foto, imagem",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "video",
+   "nome": "Vídeo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Filmadora, e não o play numa caixa, que é o desenho do YouTube.",
+   "leitura": "vídeo, filmar",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "camera",
+   "nome": "Câmera",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A lente se abre no alto à direita, no brilho que sobe para a direita, e o círculo não fecha.",
+   "leitura": "câmera, fotografia",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "cracha",
+   "nome": "Crachá",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Em pé e com o furo em cima, como o crachá da @bsurda. Com o cordão em V, lia como TV.",
+   "leitura": "crachá, equipe",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "pulseira",
+   "nome": "Pulseira",
+   "marca": "sai",
+   "motivo": "Não tem uma forma de sempre: em 16 px lia como telefone ou como \"CO\". O ingresso cobre a entrada, e o crachá, a credencial.",
+   "corte": "A fita se abre em volta da trava.",
+   "leitura": "(não se reconhece)",
+   "nota": ""
+  },
+  {
+   "grupo": "festa",
+   "id": "bebida",
+   "nome": "Bebida",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado da direita da taça sobe para a direita, fica inteiro e passa da borda; a borda é cortada pelo vão paralelo a ele, como na seta.",
+   "leitura": "drink, bar",
+   "nota": ""
+  },
+  {
+   "grupo": "redes",
+   "id": "instagram",
+   "nome": "Instagram",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "Instagram",
+   "nota": "Glifo preto do pacote da marca. A cor do tema vale: a marca aceita qualquer cor sólida. Tamanho mínimo da marca: 29 px; em 16 e 24 px fica abaixo."
+  },
+  {
+   "grupo": "redes",
+   "id": "tiktok",
+   "nome": "TikTok",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "TikTok",
+   "nota": "Nota simplificada oficial (2025). A marca só aceita preto ou branco: num tema de cor, sai da regra. Tamanho mínimo: 30 px."
+  },
+  {
+   "grupo": "redes",
+   "id": "youtube",
+   "nome": "YouTube",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "YouTube",
+   "nota": "Ícone oficial (versão quase preta). A marca aceita vermelho, #212121 ou branco, sempre com o retângulo: num tema de cor, sai da regra."
+  },
+  {
+   "grupo": "redes",
+   "id": "spotify",
+   "nome": "Spotify",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "Spotify",
+   "nota": "Logo principal oficial. A marca aceita verde, preto ou branco: num tema de cor, sai da regra. Tamanho mínimo: 21 px."
+  },
+  {
+   "grupo": "redes",
+   "id": "whatsapp",
+   "nome": "WhatsApp",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: desenho oficial da marca, sem mudança (princípio 11). Traço e cheio são o mesmo.",
+   "leitura": "WhatsApp",
+   "nota": "Glifo oficial de 2026. A marca não aceita mudança de cor: num tema de cor, sai da regra."
+  },
+  {
+   "grupo": "redes",
+   "id": "email",
+   "nome": "E-mail",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte: nenhuma linha sobe para a direita. A aba fica solta dentro, e o cheio a guarda vazada.",
+   "leitura": "e-mail, envelope",
+   "nota": ""
+  },
+  {
+   "grupo": "redes",
+   "id": "mensagem",
+   "nome": "Mensagem",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Com o lado do bico abrindo a borda, o balão se desfazia em 16 px.",
+   "leitura": "mensagem, conversa",
+   "nota": ""
+  },
+  {
+   "grupo": "redes",
+   "id": "site",
+   "nome": "Site",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Refeito: o equador passa e abre o círculo dos dois lados, como o cabo abre o aro da busca (com o brilho no alto, ficava estranho). Cheio: o disco cheio com o globo em negativo, e o equador vazado atravessa o disco.",
+   "leitura": "site, internet",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "festa",
+   "nome": "Festa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem vão: o confete sai na reta que sobe para a direita, a direção do corte.",
+   "leitura": "festa, comemoração",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "despesa",
+   "nome": "Despesa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A seta sai da moeda subindo para a direita, e a moeda se abre onde ela passa, como o quadrado do link externo.",
+   "leitura": "saída, despesa",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "pagamento",
+   "nome": "Pagamento",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte.",
+   "leitura": "cartão, pagamento",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "recebido",
+   "nome": "Recebido",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A mesma seta da despesa, entrando: ela desce para a esquerda e a moeda se abre onde ela passa.",
+   "leitura": "entrada, recebido",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "saldo",
+   "nome": "Saldo",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte. Refeito do zero: a carteira lia como um C. No cheio, os pratos e a base enchem.",
+   "leitura": "balança, saldo",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "pessoa",
+   "nome": "Pessoa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Refeita: no traço, a cabeça se abre no alto à direita, num vão reto (o brilho da lente da câmera), e o círculo não fecha. No cheio, a cabeça é inteira: o vão num disco cheio parecia erro.",
+   "leitura": "pessoa, perfil",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "equipe",
+   "nome": "Equipe",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "A pessoa da frente é a de Pessoa; a de trás fica atrás dela, separada pelo vão. A cabeça de trás é um ponto: com o brilho nas duas, lia como %. No cheio, sem o brilho (parecia erro).",
+   "leitura": "equipe, grupo",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "aviso",
+   "nome": "Aviso",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "No traço, o lado da esquerda sobe para a direita e fica inteiro até o vértice; o da direita é cortado pelo vão paralelo a ele, como na seta. No cheio, sem o corte (parecia uma rachadura).",
+   "leitura": "aviso, atenção",
+   "nota": "O ponto de exclamação fica a 1,7 dos lados (o mínimo é 2): o triângulo é estreito no alto."
+  },
+  {
+   "grupo": "gestao",
+   "id": "plano",
+   "nome": "Plano",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte, como o menu e a lista. Refeito do zero: a prancheta lia como documento.",
+   "leitura": "plano, lista de tarefas",
+   "nota": ""
+  },
+  {
+   "grupo": "gestao",
+   "id": "negociacao",
+   "nome": "Negociação",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte, como o ordenar: com o corte da seta, as pontas viram pedaços soltos.",
+   "leitura": "troca, negociação",
+   "nota": ""
+  },
+  {
+   "grupo": "falta",
+   "id": "favorito",
+   "nome": "Favorito",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado da direita do bico sobe para a direita e fica inteiro; perto do bico, o da esquerda é cortado pelo vão paralelo a ele, como na seta.",
+   "leitura": "favorito, curtir",
+   "nota": "Falta na lista: salvar uma festa ou uma pessoa."
+  },
+  {
+   "grupo": "falta",
+   "id": "play",
+   "nome": "Play",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "O lado de baixo sobe para a direita, fica inteiro e passa da ponta; o de cima é cortado pelo vão paralelo a ele, como na seta.",
+   "leitura": "play, tocar",
+   "nota": "Falta na lista: vídeos e sets."
+  },
+  {
+   "grupo": "falta",
+   "id": "pausa",
+   "nome": "Pausa",
+   "marca": "fica",
+   "motivo": "",
+   "corte": "Sem corte.",
+   "leitura": "pausa",
+   "nota": "Falta na lista: par do play."
+  }
+ ]
+}
