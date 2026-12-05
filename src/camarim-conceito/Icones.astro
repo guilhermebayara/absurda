@@ -1,0 +1,218 @@
+---
+// A família de ícones no balcão: busca, grupos do brief, traço e cheio numa chave só para a grade
+// e a folha de cada ícone, que abre no toque. Sem JavaScript, cada ícone é um link para o SVG.
+// "a" mostra o nome embaixo de cada ícone; "b" é a grade densa, só com o desenho.
+import { icones, gruposDeIcones, RAIZ } from './dados';
+interface Props { variante: 'a' | 'b' }
+const { variante } = Astro.props;
+const i = (nome: string) => `--i:url(${RAIZ}/icones/${nome}-traco.svg)`;
+const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+---
+<div class:list={['icones', 'icones-' + variante]} data-icones data-versao="traco">
+  <div class="ic-barra" data-ic-barra hidden>
+    <label class="ic-busca">
+      <span class="so-leitor">Buscar ícone pelo nome</span>
+      <i class="cc-i" style={i('busca')} aria-hidden="true"></i>
+      <input type="search" placeholder="Buscar ícone" autocomplete="off" data-ic-busca />
+    </label>
+    <div class="ic-chave" role="group" aria-label="Versão mostrada na grade">
+      <button type="button" aria-pressed="true" data-ic-versao="traco">Traço</button>
+      <button type="button" aria-pressed="false" data-ic-versao="cheio">Cheio</button>
+    </div>
+    <div class="ic-grupos" role="group" aria-label="Grupo">
+      <button type="button" aria-pressed="true" data-ic-grupo="">Todos</button>
+      {gruposDeIcones.map(({ id, nome }) => <button type="button" aria-pressed="false" data-ic-grupo={id}>{nome}</button>)}
+    </div>
+  </div>
+  <p class="t-pequeno ic-conta" data-ic-conta aria-live="polite">{icones.length} ícones, cada um em traço e cheio.</p>
+  <ul class="ic-grade">
+    {icones.map(({ id, nome, grupo, leitura, rede, traco, cheio }) => (
+      <li id={'icone-' + id} data-grupo={grupo} data-busca={semAcento(`${nome} ${leitura} ${id}`)}>
+        {rede
+          ? <button type="button" class="ic" data-ic={id} data-nome={nome} data-leitura={leitura} data-rede title={variante === 'b' ? nome : undefined} style={`--t:url(${traco});--c:url(${cheio})`}><i aria-hidden="true"></i><span>{nome}</span></button>
+          : <a class="ic" href={traco} download data-ic={id} data-nome={nome} data-leitura={leitura} title={variante === 'b' ? nome : undefined} style={`--t:url(${traco});--c:url(${cheio})`}><i aria-hidden="true"></i><span>{nome}</span></a>}
+      </li>
+    ))}
+  </ul>
+  <p class="ic-vazio" data-ic-vazio hidden>Nenhum ícone com esse nome. Tente outra palavra, como seta ou data.</p>
+</div>
+
+<dialog class="folha" id="folha-icone" aria-labelledby="fi-nome">
+  <div class="folha-dentro">
+    <div class="folha-topo">
+      <div><h2 id="fi-nome">Ícone</h2><p data-fi-leitura></p></div>
+      <button type="button" class="cc-botao" data-fecha>Fechar</button>
+    </div>
+    <div class="fi-versoes">
+      <figure><div class="fi-palco"><i class="cc-i" data-fi-desenho="traco" aria-hidden="true"></i></div><figcaption>Traço</figcaption></figure>
+      <figure><div class="fi-palco"><i class="cc-i" data-fi-desenho="cheio" aria-hidden="true"></i></div><figcaption>Cheio</figcaption></figure>
+    </div>
+    <section class="folha-parte" data-fi-pegar>
+      <h3>Pegar</h3>
+      <div class="cc-baixar">
+        <a download data-fi-baixar="traco.svg"><strong>SVG</strong><span>traço</span><span class="uso">o padrão</span><i class="cc-i" style={i('baixar')} aria-hidden="true"></i></a>
+        <a download data-fi-baixar="cheio.svg"><strong>SVG</strong><span>cheio</span><span class="uso">item ativo</span><i class="cc-i" style={i('baixar')} aria-hidden="true"></i></a>
+        <a download data-fi-baixar="traco.png"><strong>PNG</strong><span>traço · 512 px</span><span class="uso">escuro</span><i class="cc-i" style={i('baixar')} aria-hidden="true"></i></a>
+        <a download data-fi-baixar="cheio.png"><strong>PNG</strong><span>cheio · 512 px</span><span class="uso">escuro</span><i class="cc-i" style={i('baixar')} aria-hidden="true"></i></a>
+      </div>
+      <p><button type="button" class="cc-botao so-copia" data-fi-copiar><i class="cc-i" style={i('copiar')} aria-hidden="true"></i><span data-copiado>Copiar o SVG do traço</span></button></p>
+    </section>
+    <section class="folha-parte" data-fi-rede hidden>
+      <h3>Desenho oficial da rede</h3>
+      <p>Ícone de rede segue o desenho oficial de cada rede, só com peso e cor nossos. Por isso não entra no download da família: pegue o original no material de marca da própria rede.</p>
+    </section>
+    <section class="folha-parte" data-fi-regra>
+      <h3>Regra</h3>
+      <p>Traço é o padrão. Cheio marca o item ativo ou selecionado e os momentos que pedem mais peso.</p>
+    </section>
+    <section class="folha-parte">
+      <h3>No código</h3>
+      <dl class="fi-ficha">
+        <div><dt>Nome</dt><dd><code data-fi-id></code></dd></div>
+        <div><dt>16 px</dt><dd><i class="cc-i fi-16" data-fi-desenho="traco" aria-hidden="true"></i><i class="cc-i fi-16" data-fi-desenho="cheio" aria-hidden="true"></i></dd></div>
+        <div><dt>24 px</dt><dd><i class="cc-i fi-24" data-fi-desenho="traco" aria-hidden="true"></i><i class="cc-i fi-24" data-fi-desenho="cheio" aria-hidden="true"></i></dd></div>
+        <div><dt>Cor</dt><dd><code>currentColor</code>, a cor do texto em volta</dd></div>
+      </dl>
+    </section>
+  </div>
+</dialog>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-icones]');
+  const folha = document.getElementById('folha-icone') as HTMLDialogElement | null;
+  if (raiz && folha) {
+    const itens = [...raiz.querySelectorAll<HTMLLIElement>('.ic-grade > li')];
+    const busca = raiz.querySelector<HTMLInputElement>('[data-ic-busca]')!;
+    const conta = raiz.querySelector<HTMLElement>('[data-ic-conta]')!;
+    const vazio = raiz.querySelector<HTMLElement>('[data-ic-vazio]')!;
+    const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    let grupo = '';
+
+    function filtrar() {
+      const termo = semAcento(busca.value);
+      let visiveis = 0;
+      for (const item of itens) {
+        const some = (grupo && item.dataset.grupo !== grupo) || (termo && !item.dataset.busca!.includes(termo));
+        item.hidden = Boolean(some);
+        if (!some) visiveis++;
+      }
+      conta.textContent = visiveis === 1 ? '1 ícone' : `${visiveis} ícones`;
+      vazio.hidden = visiveis > 0;
+    }
+    busca.addEventListener('input', filtrar);
+    raiz.addEventListener('click', (evento) => {
+      const alvo = evento.target as Element;
+      const doGrupo = alvo.closest<HTMLElement>('[data-ic-grupo]');
+      if (doGrupo) {
+        grupo = doGrupo.dataset.icGrupo!;
+        for (const b of raiz.querySelectorAll('[data-ic-grupo]')) b.setAttribute('aria-pressed', String(b === doGrupo));
+        filtrar();
+      }
+      const versao = alvo.closest<HTMLElement>('[data-ic-versao]');
+      if (versao) {
+        raiz.dataset.versao = versao.dataset.icVersao;
+        for (const b of raiz.querySelectorAll('[data-ic-versao]')) b.setAttribute('aria-pressed', String(b === versao));
+      }
+      const icone = alvo.closest<HTMLElement>('[data-ic]');
+      if (icone) { evento.preventDefault(); abrir(icone); }
+    });
+
+    // PNG feito no navegador a partir do SVG, na cor escura da marca. Na construção vira arquivo.
+    const png = (svg: string) => new Promise<string>((resolve) => {
+      const imagem = new Image();
+      imagem.onload = () => {
+        const tela = document.createElement('canvas');
+        tela.width = tela.height = 512;
+        tela.getContext('2d')!.drawImage(imagem, 0, 0, 512, 512);
+        tela.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''));
+      };
+      imagem.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="512" height="512" ').replaceAll('currentColor', '#231f20'));
+    });
+
+    let traco = '';
+    async function abrir(icone: HTMLElement) {
+      const id = icone.dataset.ic!;
+      const rede = icone.hasAttribute('data-rede');
+      const url = (versao: string) => getComputedStyle(icone).getPropertyValue(versao === 'traco' ? '--t' : '--c');
+      folha!.querySelector('#fi-nome')!.textContent = icone.dataset.nome!;
+      folha!.querySelector('[data-fi-leitura]')!.textContent = 'Lê como: ' + icone.dataset.leitura;
+      folha!.querySelector('[data-fi-id]')!.textContent = id;
+      for (const desenho of folha!.querySelectorAll<HTMLElement>('[data-fi-desenho]')) desenho.style.setProperty('--i', url(desenho.dataset.fiDesenho!));
+      folha!.querySelector<HTMLElement>('[data-fi-pegar]')!.hidden = rede;
+      folha!.querySelector<HTMLElement>('[data-fi-regra]')!.hidden = rede;
+      folha!.querySelector<HTMLElement>('[data-fi-rede]')!.hidden = !rede;
+      if (!folha!.open) folha!.showModal();
+      history.replaceState(null, '', '#icone-' + id);
+      if (rede) return;
+      const base = icone.getAttribute('href')!.replace(/-traco\.svg$/, '');
+      const links = Object.fromEntries([...folha!.querySelectorAll<HTMLAnchorElement>('[data-fi-baixar]')].map((a) => [a.dataset.fiBaixar!, a]));
+      links['traco.svg'].href = base + '-traco.svg';
+      links['cheio.svg'].href = base + '-cheio.svg';
+      for (const versao of ['traco', 'cheio']) {
+        const link = links[versao + '.png'];
+        link.removeAttribute('href');
+        link.download = `${id}-${versao}-512.png`;
+        const svg = await fetch(`${base}-${versao}.svg`).then((r) => r.text()).catch(() => '');
+        if (versao === 'traco') traco = svg;
+        if (svg && folha!.querySelector('[data-fi-id]')!.textContent === id) link.href = await png(svg);
+      }
+    }
+    folha.querySelector('[data-fi-copiar]')!.addEventListener('click', () => { if (traco) navigator.clipboard?.writeText(traco).catch(() => {}); });
+    folha.addEventListener('close', () => { if (location.hash.startsWith('#icone-')) history.replaceState(null, '', location.pathname + location.search); });
+
+    raiz.querySelector<HTMLElement>('[data-ic-barra]')!.hidden = false;
+    // Link mandado direto para um ícone (#icone-busca) já abre a folha dele.
+    const pedido = location.hash.startsWith('#icone-') ? document.getElementById(location.hash.slice(1))?.querySelector<HTMLElement>('[data-ic]') : null;
+    if (pedido) abrir(pedido);
+  }
+</script>
+
+<style>
+  .ic-barra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; margin-bottom: var(--e-2); }
+  .ic-barra[hidden] { display: none; }
+  .ic-busca { position: relative; display: block; }
+  .ic-busca .cc-i { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; pointer-events: none; }
+  .ic-busca input { width: 100%; min-height: 3rem; padding: 0.5rem 1rem 0.5rem 2.9rem; border: 1.5px solid var(--texto); border-radius: 99rem; background: none; color: inherit; font: inherit; font-weight: 600; }
+  .ic-busca input:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+  .ic-busca input::placeholder { color: var(--suave); opacity: 1; }
+  .ic-chave { display: flex; padding: 3px; border: 1.5px solid var(--texto); border-radius: 99rem; }
+  .ic-chave button, .ic-grupos button { min-height: 2.5rem; padding: 0 1rem; border: 0; border-radius: 99rem; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+  .ic-chave button[aria-pressed='true'], .ic-grupos button[aria-pressed='true'] { background: var(--texto); color: var(--fundo); }
+  .ic-chave button:focus-visible, .ic-grupos button:focus-visible { outline: 3px solid var(--texto); outline-offset: -4px; }
+  .ic-chave button[aria-pressed='true']:focus-visible, .ic-grupos button[aria-pressed='true']:focus-visible { outline-color: var(--fundo); }
+  .ic-grupos { grid-column: 1 / -1; display: flex; gap: 0.35rem; margin-inline: calc(var(--margem) * -1); padding: 3px var(--margem); overflow-x: auto; scrollbar-width: none; }
+  .ic-grupos::-webkit-scrollbar { display: none; }
+  .ic-grupos button { flex: none; box-shadow: inset 0 0 0 1.5px var(--linha); }
+  .ic-conta { margin-bottom: var(--e-2); }
+  .ic-grade { display: grid; gap: 0.5rem; }
+  .ic-grade > li[hidden] { display: none; }
+  .ic { display: grid; justify-items: center; align-content: center; gap: 0.5rem; width: 100%; height: 100%; padding: 0.75rem 0.25rem; border: 0; border-radius: 0.75rem; background: none; color: inherit; font: inherit; text-align: center; text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px var(--linha); }
+  .ic i { width: 1.75rem; height: 1.75rem; background: currentColor; -webkit-mask: var(--t) center / contain no-repeat; mask: var(--t) center / contain no-repeat; }
+  [data-versao='cheio'] .ic i { -webkit-mask-image: var(--c); mask-image: var(--c); }
+  .ic span { font-size: 0.8125rem; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+  .ic:focus-visible { outline-offset: -3px; }
+  @media (hover: hover) { .ic:hover { background: var(--texto); color: var(--fundo); } }
+  .ic-vazio { padding: var(--e-3) 0; font-weight: 600; }
+
+  .icones-a .ic-grade { grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); }
+  .icones-a .ic { min-height: 5.75rem; }
+  /* "b": grade densa, só o desenho; o nome aparece na folha e na busca. */
+  .icones-b .ic-grade { grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr)); gap: 0.35rem; }
+  .icones-b .ic { aspect-ratio: 1; padding: 0; }
+  .icones-b .ic i { width: 1.5rem; height: 1.5rem; }
+  .icones-b .ic span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .icones-b .ic-grade > li { position: relative; }
+
+  .fi-versoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .fi-versoes figure { display: grid; gap: 0.5rem; margin: 0; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+  .fi-palco { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 0.75rem; color: #231f20; background: #f5f5f5; }
+  .fi-palco .cc-i { width: 4.5rem; height: 4.5rem; }
+  .fi-ficha { display: grid; margin: 0; }
+  .fi-ficha div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--linha); }
+  .fi-ficha dt { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; }
+  .fi-ficha dd { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-weight: 600; }
+  .fi-16 { width: 16px; height: 16px; }
+  .fi-24 { width: 24px; height: 24px; }
+  a[data-fi-baixar]:not([href]) { opacity: 0.55; }
+  @media (max-width: 480px) { .ic-barra { grid-template-columns: minmax(0, 1fr); } .ic-chave { justify-self: start; } }
+</style>

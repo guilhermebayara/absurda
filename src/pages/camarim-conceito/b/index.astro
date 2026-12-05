@@ -1,0 +1,398 @@
+---
+// Proposta B · o balcão: uma página só para pegar. Uma busca no alto filtra logo, temas e ícones;
+// cada item abre uma folha com as mesmas três partes (pegar, regra, no código). Nada preso na tela.
+import LayoutB from '../../../camarim-conceito/b/LayoutB.astro';
+import Passador from '../../../camarim-conceito/b/Passador.astro';
+import Icones from '../../../camarim-conceito/Icones.astro';
+import { logos, tintas, PACOTE, RAIZ, BASE, NOMES_DAS_CORES, blocos, pares, icones } from '../../../camarim-conceito/dados';
+
+const baixar = `--i:url(${RAIZ}/icones/baixar-traco.svg)`;
+const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const completa = logos[0];
+const paraOScript = Object.fromEntries(blocos.flatMap(({ nome: paleta, onde, temas }) => temas.map(({ id, nome, cores, medidas }) => [id, {
+  nome, paleta, onde, cores,
+  m: Object.fromEntries(medidas.map(({ par, texto, estado }) => [par, [texto, estado]])),
+}])));
+const calculadas = Object.keys(NOMES_DAS_CORES).filter((cor) => !BASE.includes(cor));
+---
+<LayoutB pagina="balcao" descricao="A logo, as cores e os ícones da @bsurda, num balcão só.">
+  <header class="b-abre">
+    <h1 class="so-leitor">Balcão do camarim</h1>
+    <label class="b-busca" data-b-busca hidden>
+      <span class="b-busca-rotulo">O que você veio buscar?</span>
+      <span class="b-busca-caixa">
+        <i class="cc-i" style={`--i:url(${RAIZ}/icones/busca-traco.svg)`} aria-hidden="true"></i>
+        <input type="search" placeholder="logo, vinho, seta, ingresso…" autocomplete="off" />
+      </span>
+    </label>
+    <p class="b-achados" data-b-achados aria-live="polite" hidden></p>
+    <div class="b-primeira" data-b-primeira>
+      <div class="papel" style="background:#f5f5f5">
+        <img src={`/marca/absurda_${completa.id}.svg`} width={Math.round(completa.largura)} height={Math.round(completa.altura)} alt="Logo da @bsurda, versão completa, escura" />
+      </div>
+      <div class="b-primeira-acoes">
+        <a class="cc-botao b-cheio" href={completa.escura[0].href} download><i class="cc-i" style={baixar} aria-hidden="true"></i>PNG pra tela</a>
+        <a class="cc-botao" href={completa.escura[2].href} download><i class="cc-i" style={baixar} aria-hidden="true"></i>SVG</a>
+        <button type="button" class="cc-botao so-js" data-abre={'folha-' + completa.ancora} hidden>Branca e impressão</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="b-cap" id="logo" aria-labelledby="logo-t" data-prateleira>
+    <div class="b-cap-topo">
+      <h2 id="logo-t">Logo</h2>
+      <a class="cc-botao" href={PACOTE} download><i class="cc-i" style={baixar} aria-hidden="true"></i>Tudo num .zip</a>
+    </div>
+    <ul class="b-logos">
+      {logos.map(({ ancora, nome, id, grupo, largura, altura }) => (
+        <li id={ancora} class={'b-logo-' + grupo} data-busca={semAcento(`logo ${nome} ${grupo} marca`)}>
+          <button type="button" class="b-logo" data-abre={'folha-' + ancora}>
+            <span class="papel" style="background:#f5f5f5"><img src={`/marca/absurda_${id}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt="" loading="lazy" /></span>
+            <b>{nome}</b>
+            <small>{grupo === 'principal' ? 'Principal' : 'Alternativa'}</small>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Passador pagina="balcao" />
+
+  <section class="b-cap" id="cores" aria-labelledby="cores-t" data-prateleira>
+    <div class="b-cap-topo">
+      <h2 id="cores-t">Cores</h2>
+      <label class="b-uso so-js" hidden>
+        <span>Ver o contraste de</span>
+        <select data-b-uso>
+          <option value="">nenhum par, só as cores</option>
+          {pares.map(({ par, uso, minimo, confere }) => <option value={par}>{uso} ({confere ? `pede ${String(minimo).replace('.', ',')}:1` : 'informativo'})</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="t-apoio">A marca veste a cor da peça. Cada cartão é um tema, com o contraste já medido: toque pra pegar as cores.</p>
+    <p class="b-resumo" data-b-resumo aria-live="polite" hidden></p>
+    {blocos.map(({ nome, onde, temas }) => (
+      <div class="b-paleta" data-paleta>
+        <h3>{nome} <span>{temas.length}</span></h3>
+        <p class="t-pequeno">{onde}</p>
+        <ul class="b-temas">
+          {temas.map(({ id, nome: tema, cores }) => (
+            <li id={'tema-' + id} data-busca={semAcento(`${tema} ${nome} cor tema ${cores.fundo} ${cores.texto} ${cores.destaque}`)}>
+              <button type="button" class="b-tema" data-b-tema={id} style={`--f:${cores.fundo};--t:${cores.texto};--d:${cores.destaque}`}>
+                <i aria-hidden="true"></i>
+                <b>{tema}</b>
+                <small data-razao></small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <h3 class="b-sub">Tinta dos arquivos da logo</h3>
+    <ul class="b-tintas">
+      {tintas.map(({ nome, codigo, sobre }) => (
+        <li><button type="button" class="cc-cor" data-copiar={codigo} style={`background:${codigo};color:${sobre}`}><b>{nome}</b><code>{codigo}</code><small class="so-copia" data-copiado>Toque pra copiar</small></button></li>
+      ))}
+    </ul>
+  </section>
+  <Passador pagina="balcao" />
+
+  <section class="b-cap" id="icones" aria-labelledby="icones-t" data-prateleira>
+    <div class="b-cap-topo"><h2 id="icones-t">Ícones</h2></div>
+    <p class="t-apoio">{icones.length} desenhos da família. Toque num deles pra baixar.</p>
+    <Icones variante="b" />
+  </section>
+
+  <section class="b-cap b-fonte" id="fonte" aria-labelledby="fonte-t">
+    <h2 id="fonte-t">Fonte</h2>
+    <p>Urbanist, aberta e gratuita. <a class="b-liga" href="https://fonts.google.com/specimen/Urbanist" target="_blank" rel="noopener">Pegar no Google Fonts<span class="so-leitor"> (abre em outra aba)</span></a></p>
+  </section>
+  <Passador pagina="balcao" />
+
+  {logos.map(({ ancora, nome, desenho, grupo, id, componente, largura, altura, ...resto }) => (
+    <dialog class="folha" id={'folha-' + ancora} aria-labelledby={'fl-' + ancora}>
+      <div class="folha-dentro">
+        <div class="folha-topo">
+          <div><h2 id={'fl-' + ancora}>{nome}</h2><p>{desenho}</p></div>
+          <button type="button" class="cc-botao" data-fecha>Fechar</button>
+        </div>
+        <section class="folha-parte">
+          <h3>Pegar</h3>
+          {tintas.map(({ id: tinta, nome: nomeTinta, codigo, sobre }) => (
+            <div class="fl-lado">
+              <div class="papel" style={`background:${sobre}`}><img src={`/marca/absurda_${id}${tinta === 'branca' ? '_branco' : ''}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt={`${nome}, ${nomeTinta.toLowerCase()} (${codigo})`} loading="lazy" /></div>
+              <div class="cc-baixar">
+                {resto[tinta as 'escura' | 'branca'].map(({ formato, detalhe, uso, href }) => (
+                  <a href={href} download aria-label={`Baixar ${nome}, ${nomeTinta.toLowerCase()}, ${formato} ${detalhe}, para ${uso}`}>
+                    <strong>{formato}</strong><span>{detalhe}</span><span class="uso">{uso}</span><i class="cc-i" style={baixar} aria-hidden="true"></i>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+        <section class="folha-parte">
+          <h3>Regra</h3>
+          <p>{grupo === 'principal' ? 'Uma das duas versões principais, as de uso real.' : 'Versão alternativa: existe para cenários específicos e não substitui as principais.'} Quando usar: a definir.</p>
+          <p><a class="b-liga" href={`${RAIZ}/b/manual#logo`}>Ler o capítulo da logo no manual</a></p>
+        </section>
+        <section class="folha-parte">
+          <h3>No código</h3>
+          <dl class="fl-ficha">
+            {componente && <div><dt>Componente</dt><dd><code>src/components/{componente}.astro</code></dd></div>}
+            <div><dt>Arquivo</dt><dd><code>public/marca/absurda_{id}.svg</code></dd></div>
+            <div><dt>Cor</dt><dd>{componente ? <Fragment><code>currentColor</code>, a cor do texto em volta</Fragment> : 'a do arquivo, escura ou branca'}</dd></div>
+          </dl>
+        </section>
+      </div>
+    </dialog>
+  ))}
+
+  <dialog class="folha" id="folha-tema" aria-labelledby="ftm-nome">
+    <div class="folha-dentro">
+      <div class="folha-topo">
+        <div><h2 id="ftm-nome">Tema</h2><p data-ftm-paleta></p></div>
+        <button type="button" class="cc-botao" data-fecha>Fechar</button>
+      </div>
+      <div class="ftm-prova" data-ftm-prova>
+        <p class="ftm-titulo"><i aria-hidden="true"></i>Hoje tem festa</p>
+        <p>Texto corrido no tema, do jeito que aparece numa página do site.</p>
+        <p class="ftm-apoio">Texto de apoio, sábado, 23h</p>
+        <p><span class="ftm-vivo">Ingressos</span></p>
+      </div>
+      <section class="folha-parte">
+        <h3>Pegar</h3>
+        <ul class="ftm-cores">
+          {BASE.map((cor) => (
+            <li><button type="button" class="ftm-cor" data-copiar="" data-ftm-cor={cor}><i aria-hidden="true"></i><b>{NOMES_DAS_CORES[cor]}</b><code></code><small class="so-copia" data-copiado>Toque pra copiar</small></button></li>
+          ))}
+        </ul>
+        <p><button type="button" class="cc-botao so-copia" data-copiar="" data-ftm-tres><span data-copiado>Copiar as três</span></button></p>
+      </section>
+      <section class="folha-parte">
+        <h3>Regra</h3>
+        <p data-ftm-onde></p>
+        <p>Um tema por peça: escolha e fique nele até o fim. <a class="b-liga" href={`${RAIZ}/b/manual#cores`}>Ler o capítulo de cores no manual</a></p>
+      </section>
+      <section class="folha-parte">
+        <h3>No código</h3>
+        <ul class="ftm-tokens">
+          {calculadas.map((cor) => (
+            <li><button type="button" class="ftm-token" data-copiar="" data-ftm-cor={cor}><i aria-hidden="true"></i><code class="ftm-var">--{cor}</code><span>{NOMES_DAS_CORES[cor]}</span><code class="ftm-hex"></code></button></li>
+          ))}
+        </ul>
+        <ul class="ftm-pares">
+          {pares.map(({ par, uso, minimo, confere }) => (
+            <li data-ftm-par={par}><span>{uso}</span><small>{confere ? `pede ${String(minimo).replace('.', ',')}:1` : 'informativo'}</small><b></b></li>
+          ))}
+        </ul>
+        <p><a class="b-liga" data-ftm-oficina href={`${RAIZ}/b/oficina`}>Ver as peças do site neste tema</a></p>
+      </section>
+    </div>
+  </dialog>
+  <script type="application/json" id="b-temas" set:html={JSON.stringify(paraOScript)} />
+</LayoutB>
+
+<script>
+  type Tema = { nome: string; paleta: string; onde: string; cores: Record<string, string>; m: Record<string, [string, string]> };
+  const temas = JSON.parse(document.getElementById('b-temas')!.textContent!) as Record<string, Tema>;
+  const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  for (const escondido of document.querySelectorAll<HTMLElement>('.so-js, [data-b-busca]')) escondido.hidden = false;
+
+  // Folha do tema: uma só, preenchida com os números do build.
+  const folha = document.getElementById('folha-tema') as HTMLDialogElement;
+  function abrirTema(id: string) {
+    const tema = temas[id];
+    if (!tema) return;
+    folha.querySelector('#ftm-nome')!.textContent = tema.nome;
+    folha.querySelector('[data-ftm-paleta]')!.textContent = 'Paleta ' + tema.paleta;
+    folha.querySelector('[data-ftm-onde]')!.textContent = tema.onde;
+    const prova = folha.querySelector<HTMLElement>('[data-ftm-prova]')!;
+    for (const [nome, cor] of Object.entries(tema.cores)) prova.style.setProperty('--' + nome, cor);
+    for (const botao of folha.querySelectorAll<HTMLElement>('[data-ftm-cor]')) {
+      const cor = tema.cores[botao.dataset.ftmCor!];
+      botao.dataset.copiar = cor;
+      botao.querySelector('i')!.style.background = cor;
+      botao.querySelector('code:last-of-type')!.textContent = cor;
+    }
+    folha.querySelector<HTMLElement>('[data-ftm-tres]')!.dataset.copiar = ['fundo', 'texto', 'destaque'].map((cor) => `${cor}: ${tema.cores[cor]}`).join('\n');
+    for (const linha of folha.querySelectorAll<HTMLElement>('[data-ftm-par]')) {
+      const [razao, estado] = tema.m[linha.dataset.ftmPar!];
+      linha.dataset.estado = estado;
+      linha.querySelector('b')!.textContent = razao + ':1' + (estado === 'nao' ? ' · abaixo da regra' : '');
+    }
+    folha.querySelector<HTMLAnchorElement>('[data-ftm-oficina]')!.href = folha.querySelector<HTMLAnchorElement>('[data-ftm-oficina]')!.pathname + '?tema=' + id + '#pecas';
+    if (!folha.open) folha.showModal();
+    history.replaceState(null, '', '#tema-' + id);
+  }
+  document.addEventListener('click', (evento) => {
+    const botao = (evento.target as Element).closest<HTMLElement>('[data-b-tema]');
+    if (botao) abrirTema(botao.dataset.bTema!);
+  });
+  for (const dialogo of document.querySelectorAll<HTMLDialogElement>('dialog.folha')) {
+    dialogo.addEventListener('close', () => { if (/^#(tema|logo)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+  }
+  // Link mandado direto para um item (#tema-…, #logo-…) já abre a folha dele.
+  if (location.hash.startsWith('#tema-')) abrirTema(location.hash.slice(6));
+  else if (location.hash.startsWith('#logo-')) (document.getElementById('folha-' + location.hash.slice(1)) as HTMLDialogElement | null)?.showModal();
+
+  // Ver o contraste de um par: a razão aparece em cada cartão, sem tabela.
+  const uso = document.querySelector<HTMLSelectElement>('[data-b-uso]')!;
+  const resumo = document.querySelector<HTMLElement>('[data-b-resumo]')!;
+  uso.addEventListener('change', () => {
+    let abaixo = 0;
+    for (const botao of document.querySelectorAll<HTMLElement>('.b-tema')) {
+      const medida = uso.value ? temas[botao.dataset.bTema!].m[uso.value] : null;
+      botao.querySelector('[data-razao]')!.textContent = medida ? medida[0] + ':1' : '';
+      if (medida) botao.dataset.estado = medida[1]; else delete botao.dataset.estado;
+      if (medida?.[1] === 'nao') abaixo++;
+    }
+    resumo.hidden = !uso.value;
+    const total = Object.keys(temas).length;
+    const informativo = uso.value && Object.values(temas)[0].m[uso.value][1] === 'info';
+    resumo.textContent = informativo ? 'Par informativo: a regra do site não trava este uso.' : abaixo ? `${abaixo} de ${total} temas ficam abaixo da regra neste uso (marcados com o contorno tracejado).` : `Os ${total} temas passam neste uso.`;
+  });
+
+  // Busca do balcão: filtra logo, temas e ícones de uma vez.
+  const busca = document.querySelector<HTMLInputElement>('[data-b-busca] input')!;
+  const achados = document.querySelector<HTMLElement>('[data-b-achados]')!;
+  const buscaDosIcones = document.querySelector<HTMLInputElement>('[data-ic-busca]');
+  busca.addEventListener('input', () => {
+    const termo = semAcento(busca.value);
+    document.querySelector<HTMLElement>('[data-b-primeira]')!.hidden = Boolean(termo);
+    document.documentElement.classList.toggle('b-buscando', Boolean(termo));
+    const conta: Record<string, number> = {};
+    for (const prateleira of document.querySelectorAll<HTMLElement>('[data-prateleira]')) {
+      let visiveis = 0;
+      if (prateleira.id === 'icones' && buscaDosIcones) {
+        buscaDosIcones.value = busca.value;
+        buscaDosIcones.dispatchEvent(new Event('input'));
+        visiveis = prateleira.querySelectorAll('.ic-grade > li:not([hidden])').length;
+      } else {
+        for (const item of prateleira.querySelectorAll<HTMLElement>('[data-busca]')) {
+          item.hidden = Boolean(termo) && !item.dataset.busca!.includes(termo);
+          if (!item.hidden) visiveis++;
+        }
+        for (const paleta of prateleira.querySelectorAll<HTMLElement>('[data-paleta]')) paleta.hidden = !paleta.querySelector('[data-busca]:not([hidden])');
+      }
+      conta[prateleira.id] = visiveis;
+      prateleira.hidden = Boolean(termo) && !visiveis;
+    }
+    achados.hidden = !termo;
+    const total = conta.logo + conta.cores + conta.icones;
+    achados.textContent = total ? `${conta.logo} de logo, ${conta.cores} de cores, ${conta.icones} de ícones.` : 'Nada com esse nome. Tente outra palavra, como vinho, seta ou arroba.';
+  });
+</script>
+
+<style>
+  .b-abre { display: grid; gap: var(--e-2); padding: var(--e-2) var(--margem) var(--e-3); }
+  .b-busca { display: grid; gap: 0.5rem; }
+  .b-busca[hidden] { display: none; }
+  .b-busca-rotulo { font-size: clamp(1.75rem, 5.2vw, 4.25rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; text-transform: uppercase; }
+  .b-busca-caixa { position: relative; display: block; color: var(--fundo); font-size: 1.0625rem; }
+  .b-busca-caixa .cc-i { position: absolute; z-index: 1; left: 1.25rem; top: 50%; translate: 0 -50%; pointer-events: none; }
+  .b-busca input { width: 100%; min-height: 3.5rem; padding: 0.6rem 1.25rem 0.6rem 3.25rem; border: 0; border-radius: 99rem; background: var(--texto); color: var(--fundo); font: inherit; font-weight: 700; }
+  .b-busca input:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+  .b-busca input::placeholder { color: inherit; opacity: 0.72; }
+  .b-achados { font-weight: 700; }
+  .b-primeira { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--e-2) var(--e-3); }
+  .b-primeira[hidden] { display: none; }
+  .papel { position: relative; display: block; border-radius: clamp(0.6rem, 1.2vw, 1rem); }
+  .papel img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+  .b-primeira .papel { height: clamp(6.5rem, 15vw, 13rem); }
+  .b-primeira .papel img { inset: 14% 7%; width: 86%; height: 72%; }
+  .b-primeira-acoes { display: grid; gap: 0.5rem; }
+  .b-primeira-acoes .cc-botao { justify-content: center; }
+  .b-cheio { color: var(--fundo); background: var(--texto); border-color: var(--texto); }
+  .b-cheio:focus-visible { outline-offset: 4px; }
+
+  .b-cap-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: var(--e-2); }
+  .b-cap[hidden] { display: none; }
+  .b-logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.25rem); }
+  .b-logos > li[hidden] { display: none; }
+  .b-logo-principal { grid-column: span 3; }
+  .b-logo-alternativa { grid-column: span 3; }
+  .b-logo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.5rem 0.75rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .b-logo .papel { grid-column: 1 / -1; aspect-ratio: 5 / 2; }
+  .b-logo b { font-size: var(--t-3); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+  .b-logo small { font-size: 0.8125rem; font-weight: 600; color: var(--suave); }
+  .b-logo:focus-visible { outline-offset: 4px; }
+  @media (min-width: 861px) {
+    .b-logo-alternativa { grid-column: span 3; }
+    .b-logos { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .b-logo-principal { grid-column: span 6; }
+  }
+
+  .b-uso { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; max-width: 100%; gap: 0.35rem 0.75rem; font-size: 0.9375rem; font-weight: 700; }
+  .b-uso[hidden] { display: none; }
+  .b-uso select { min-width: 0; max-width: 100%; text-overflow: ellipsis; min-height: 2.75rem; padding: 0 0.9rem; border: 1.5px solid var(--texto); border-radius: 99rem; background: var(--fundo); color: var(--texto); font: inherit; }
+  .b-resumo { margin-bottom: var(--e-2); font-weight: 700; }
+  .b-paleta { margin-top: var(--e-3); }
+  .b-paleta[hidden] { display: none; }
+  .b-paleta h3 { display: flex; align-items: baseline; gap: 0.5rem; font-size: var(--t-3); font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
+  .b-paleta h3 span { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: var(--suave); }
+  .b-paleta > p { margin: 0.15rem 0 0.75rem; }
+  .b-temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.5rem; }
+  .b-temas > li[hidden] { display: none; }
+  /* Cartão de tema: sólido, na cor do próprio tema, com o nome escrito na cor de texto dele. */
+  .b-tema { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.15rem 0.6rem; width: 100%; min-height: 4rem; padding: 0.6rem 0.8rem; border: 0; border-radius: 0.75rem; color: var(--t); background: var(--f); font: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 30%, transparent); }
+  .b-tema i { width: 0.5rem; height: 1.75rem; background: var(--d); transform: skewX(26.5deg); }
+  .b-tema b { font-size: 0.9375rem; font-weight: 800; line-height: 1.1; }
+  .b-tema small { font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .b-tema:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+  .b-tema[data-estado='nao'] { box-shadow: none; outline: 2px dashed var(--texto); outline-offset: 2px; }
+  .b-sub { margin: var(--e-4) 0 var(--e-2); font-size: var(--t-3); font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
+  .b-tintas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 40rem; }
+  .b-tintas :focus-visible { outline-color: var(--texto); }
+  .b-fonte { padding-top: 0; }
+  .b-fonte h2 { font-size: var(--t-3); margin-bottom: 0.25rem; }
+
+  /* A busca do balcão já filtra os ícones: a da família some aqui. */
+  #icones :global(.ic-busca) { display: none; }
+  #icones :global(.ic-barra) { grid-template-columns: auto minmax(0, 1fr); }
+  #icones :global(.ic-grupos) { grid-column: auto; margin-inline: 0; padding-inline: 0; }
+
+  .fl-lado { display: grid; gap: 0.75rem; }
+  .fl-lado .papel { aspect-ratio: 5 / 2; }
+  .fl-ficha, .ftm-tokens, .ftm-pares, .ftm-cores { display: grid; margin: 0; }
+  .fl-ficha div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--linha); }
+  .fl-ficha dt { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; }
+  .fl-ficha dd { margin: 0; font-weight: 600; }
+
+  .ftm-prova { display: grid; gap: 0.5rem; padding: 1.25rem; border-radius: 0.75rem; color: var(--texto); background: var(--fundo); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 25%, transparent); }
+  .ftm-titulo { display: flex; align-items: center; gap: 0.35em; font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .ftm-titulo i { width: 0.3em; height: 0.8em; background: var(--destaque); transform: skewX(26.5deg); }
+  .ftm-apoio { color: var(--suave); font-size: 0.9375rem; }
+  .ftm-vivo { display: inline-block; padding: 0.5rem 1rem; border-radius: 99rem; color: var(--sobre-vivo); background: var(--vivo); font-weight: 800; }
+  .ftm-cores { gap: 0.5rem; }
+  .ftm-cor, .ftm-token { display: grid; align-items: center; gap: 0.15rem 0.75rem; width: 100%; padding: 0.35rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .ftm-cor { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+  .ftm-cor i { grid-row: span 2; width: 3.5rem; height: 3.5rem; border-radius: 0.6rem; box-shadow: inset 0 0 0 1.5px var(--linha); }
+  .ftm-cor b { font-size: 1.0625rem; font-weight: 800; }
+  .ftm-cor code, .ftm-hex { font: inherit; font-weight: 800; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+  .ftm-cor small { grid-column: 2 / -1; font-size: 0.8125rem; font-weight: 600; }
+  .ftm-token { grid-template-columns: 1.5rem auto minmax(0, 1fr) auto; min-height: 2.75rem; border-bottom: 1px solid var(--linha); }
+  .ftm-token i { width: 1.5rem; height: 1.5rem; border-radius: 0.35rem; box-shadow: inset 0 0 0 1.5px var(--linha); }
+  .ftm-var { font-weight: 700; }
+  .ftm-token span { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ftm-pares { margin-top: var(--e-1); }
+  .ftm-pares li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--linha); font-size: 0.9375rem; }
+  .ftm-pares small { grid-column: 1; font-size: 0.8125rem; }
+  .ftm-pares b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-variant-numeric: tabular-nums; text-align: right; }
+  html:not(.copia) .ftm-cor, html:not(.copia) .ftm-token { cursor: default; }
+
+  @media (max-width: 860px) {
+    .b-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-logo-principal, .b-logo-alternativa { grid-column: auto; }
+    .b-logo .papel { aspect-ratio: 3 / 2; }
+  }
+  @media (max-width: 620px) {
+    .b-primeira { grid-template-columns: minmax(0, 1fr); }
+    .b-primeira-acoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-primeira-acoes .cc-botao:last-child { grid-column: 1 / -1; }
+    .b-temas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-uso, .b-uso select { width: 100%; }
+    .b-tema { grid-template-columns: auto minmax(0, 1fr); }
+    .b-tema small { grid-column: 2; }
+    .b-tema small:empty { display: none; }
+  }
+</style>

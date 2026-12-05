@@ -1,0 +1,94 @@
+---
+// Peças comuns às duas propostas do conceito (ABS-24): a tira de aviso, a folha (dialog), o botão
+// de copiar, a amostra de tema e o ícone por máscara. Rascunho de conceito, não é construção.
+import { RAIZ } from './dados';
+interface Props { proposta: 'A' | 'B'; nome: string }
+const { proposta, nome } = Astro.props;
+---
+<p class="cc-aviso">
+  <span>Conceito {proposta} · {nome}</span>
+  <a href={RAIZ}>As duas propostas</a>
+</p>
+
+<script>
+  // Copiar em um toque, abrir e fechar folhas. Sem JavaScript, os códigos continuam na tela para
+  // selecionar e os downloads são links comuns.
+  const textoDe = new WeakMap<Element, string>();
+  document.addEventListener('click', async (evento) => {
+    const alvo = evento.target as Element;
+    const copia = alvo.closest<HTMLElement>('[data-copiar]');
+    if (copia && navigator.clipboard) {
+      await navigator.clipboard.writeText(copia.dataset.copiar!).catch(() => {});
+      const rotulo = copia.querySelector('[data-copiado]') ?? copia;
+      if (!textoDe.has(rotulo)) textoDe.set(rotulo, rotulo.textContent ?? '');
+      rotulo.textContent = 'Copiado';
+      setTimeout(() => { rotulo.textContent = textoDe.get(rotulo)!; }, 1400);
+    }
+    const abre = alvo.closest<HTMLElement>('[data-abre]');
+    if (abre) {
+      const folha = document.getElementById(abre.dataset.abre!);
+      if (folha instanceof HTMLDialogElement && !folha.open) folha.showModal();
+    }
+    if (alvo.closest('[data-fecha]')) alvo.closest('dialog')?.close();
+    // Toque fora da folha (no fundo escurecido) fecha.
+    if (alvo instanceof HTMLDialogElement && alvo.classList.contains('folha')) alvo.close();
+  });
+  if (navigator.clipboard) document.documentElement.classList.add('copia');
+</script>
+
+<style is:global>
+  .cc-aviso { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.5rem var(--margem); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; color: var(--fundo); background: var(--texto); }
+  .cc-aviso a { text-underline-offset: 0.2em; }
+  .cc-aviso :focus-visible { outline-color: var(--fundo); outline-offset: 1px; }
+
+  /* Ícone da família por máscara: herda a cor do texto. */
+  .cc-i { display: inline-block; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+  /* Botão de ação pequeno (copiar, trocar, fechar). */
+  .cc-botao { display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.75rem; padding: 0.5em 1.1em; border: 1.5px solid currentColor; border-radius: 99rem; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; }
+  .cc-botao[hidden] { display: none; }
+  @media (hover: hover) { .cc-botao:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+
+  /* Rótulo de download: formato, tamanho e uso, com o ícone de baixar na ponta. */
+  .cc-baixar { display: grid; }
+  .cc-baixar a { display: grid; grid-template-columns: 2.6rem minmax(min-content, 1fr) auto 1.25rem; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.35rem 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); font-size: 0.9375rem; line-height: 1.2; text-decoration: none; }
+  .cc-baixar a:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .cc-baixar strong { font-weight: 800; letter-spacing: 0.04em; }
+  .cc-baixar .uso { font-weight: 700; text-align: right; }
+  @media (hover: hover) { .cc-baixar a:hover .uso { text-decoration: underline; text-underline-offset: 0.2em; } }
+
+  /* Amostra de um tema: o fundo, "Aa" na cor do texto e a barra inclinada no destaque. */
+  .cc-tom { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-width: 2.75rem; padding: 0; border: 0; border-radius: 0.6rem; background: var(--f); color: var(--t); font: inherit; font-size: 0.9375rem; font-weight: 800; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 35%, transparent); }
+  .cc-tom::after { content: ''; position: absolute; right: 16%; bottom: 14%; width: 9%; height: 34%; background: var(--d); transform: skewX(26.5deg); }
+  .cc-tom[aria-pressed='true'] { box-shadow: inset 0 0 0 3px var(--t); }
+
+  /* Folha: sobe de baixo no celular e encosta na direita no desktop. Superfície invertida, como
+     os objetos do site. Só existe enquanto está aberta. */
+  dialog.folha { --pf: var(--fundo); --pt: var(--texto); inset: auto 0 0 0; width: 100%; max-width: none; max-height: 88dvh; margin: 0; padding: 0; border: 0; border-radius: var(--raio-cartao) var(--raio-cartao) 0 0; color: var(--pf); background: var(--pt); overflow: auto; overscroll-behavior: contain; }
+  dialog.folha::backdrop { background: rgb(0 0 0 / 0.5); }
+  .folha-dentro { --fundo: var(--pt); --texto: var(--pf); --linha: color-mix(in srgb, var(--pf) 30%, transparent); --suave: var(--pf); --destaque-texto: var(--pf); display: grid; gap: var(--e-3); padding: clamp(1.25rem, 3vw, 2rem); }
+  .folha-topo { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  .folha-topo h2 { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .folha :focus-visible { outline-color: var(--pf); }
+  /* Cada folha tem até três partes, sempre na mesma ordem: pegar, regra, no código. */
+  .folha-parte { display: grid; gap: var(--e-2); }
+  .folha-parte > h3 { font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; padding-bottom: 0.5rem; border-bottom: 2px solid currentColor; }
+  .folha-parte[hidden] { display: none; }
+  .folha-parte p { max-width: 34em; }
+  .folha code { overflow-wrap: anywhere; }
+  @media (min-width: 900px) {
+    dialog.folha { inset: 0 0 0 auto; width: min(31rem, 90vw); height: 100dvh; max-height: none; border-radius: var(--raio-cartao) 0 0 var(--raio-cartao); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.folha[open] { animation: folha-entra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes folha-entra { from { transform: translateY(2rem); opacity: 0; } }
+  }
+
+  /* Linha de cor que copia o código em um toque. */
+  .cc-cor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 1rem; width: 100%; min-height: 3.5rem; padding: 0.7rem 1rem; border: 0; border-radius: 0.75rem; font: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+  .cc-cor b { font-size: 1.0625rem; font-weight: 800; }
+  .cc-cor code { font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+  .cc-cor small { grid-column: 1 / -1; font-size: 0.8125rem; font-weight: 600; }
+  html:not(.copia) .cc-cor { cursor: default; }
+  html:not(.copia) .so-copia { display: none; }
+</style>

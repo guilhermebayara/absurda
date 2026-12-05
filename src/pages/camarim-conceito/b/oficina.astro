@@ -1,0 +1,161 @@
+---
+// Proposta B · a oficina: um índice de peças que abre uma por vez. O seletor de tema é um só e
+// anda junto com a peça aberta: ele entra logo acima do palco dela. Sem JavaScript, todas as peças
+// ficam abertas, no primeiro tema. Tokens e contraste de cada tema moram na folha do tema, no balcão.
+import LayoutB from '../../../camarim-conceito/b/LayoutB.astro';
+import Passador from '../../../camarim-conceito/b/Passador.astro';
+import Fundamentos from '../../../components/camarim/site/Fundamentos.astro';
+import PecasNoTema from '../../../components/camarim/site/PecasNoTema.astro';
+import { TEMAS_DO_SITE } from '../../../lib/temas';
+import { blocos, todosOsTemas, NOMES_DAS_CORES, RAIZ } from '../../../camarim-conceito/dados';
+
+const primeiro = todosOsTemas[0];
+const veste = Object.keys(NOMES_DAS_CORES).map((nome) => `--amostra-${nome}:${primeiro.cores[nome]}`).join(';');
+const paraOScript = Object.fromEntries(todosOsTemas.map(({ id, cores }) => [id, cores]));
+const seta = (nome: string) => `--i:url(${RAIZ}/icones/seta-${nome}-traco.svg)`;
+---
+<LayoutB pagina="oficina" descricao="As peças e as medidas do site da @bsurda.">
+  <header class="o-abre">
+    <h1>Oficina</h1>
+    <p class="t-apoio">As peças de festaabsurda.com, montadas com o próprio código. Abra uma e troque o tema ali mesmo.</p>
+    <label class="o-busca" data-o-busca hidden>
+      <span class="so-leitor">Buscar peça pelo nome</span>
+      <i class="cc-i" style={`--i:url(${RAIZ}/icones/busca-traco.svg)`} aria-hidden="true"></i>
+      <input type="search" placeholder="Buscar peça: crachá, cartão, botão…" autocomplete="off" />
+    </label>
+  </header>
+
+  <section class="b-cap o-pecas" id="pecas" aria-labelledby="pecas-t" data-o-pecas style={veste}>
+    <h2 id="pecas-t" class="so-leitor">Peças</h2>
+    <PecasNoTema tema={TEMAS_DO_SITE[0]} id="amostra" />
+    <p class="o-vazio" data-o-vazio hidden>Nenhuma peça com esse nome.</p>
+  </section>
+
+  <div class="o-fita" data-o-fita hidden>
+    <button type="button" class="o-passo" data-o-passo="-1" aria-label="Tema anterior"><i class="cc-i" style={seta('esquerda')} aria-hidden="true"></i></button>
+    <label>
+      <span class="so-leitor">Tema da peça</span>
+      <select data-o-tema>
+        {blocos.map(({ nome, temas }) => (
+          <optgroup label={nome}>{temas.map(({ id, nome: tema }) => <option value={id}>{tema}</option>)}</optgroup>
+        ))}
+      </select>
+    </label>
+    <button type="button" class="o-passo" data-o-passo="1" aria-label="Próximo tema"><i class="cc-i" style={seta('direita')} aria-hidden="true"></i></button>
+    <a class="b-liga" data-o-balcao href={`${RAIZ}/b#tema-${primeiro.id}`}>Cores e contraste deste tema</a>
+  </div>
+  <Passador pagina="oficina" />
+
+  <div class="o-fund" id="medidas">
+    <h2 class="o-titulo">Medidas</h2>
+    <Fundamentos />
+  </div>
+  <Passador pagina="oficina" />
+  <script type="application/json" id="o-temas" set:html={JSON.stringify(paraOScript)} />
+</LayoutB>
+
+<script>
+  const temas = JSON.parse(document.getElementById('o-temas')!.textContent!) as Record<string, Record<string, string>>;
+  const pecas = document.querySelector<HTMLElement>('[data-o-pecas]')!;
+  const fita = document.querySelector<HTMLElement>('[data-o-fita]')!;
+  const seletor = fita.querySelector<HTMLSelectElement>('[data-o-tema]')!;
+  const amostras = [...pecas.querySelectorAll<HTMLElement>('.amostra')];
+  const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+  function vestir(id: string) {
+    const cores = temas[id];
+    if (!cores) return;
+    for (const [nome, cor] of Object.entries(cores)) pecas.style.setProperty('--amostra-' + nome, cor);
+    seletor.value = id;
+    const balcao = fita.querySelector<HTMLAnchorElement>('[data-o-balcao]')!;
+    balcao.href = balcao.pathname + '#tema-' + id;
+  }
+  seletor.addEventListener('change', () => vestir(seletor.value));
+  fita.addEventListener('click', (evento) => {
+    const passo = (evento.target as Element).closest<HTMLElement>('[data-o-passo]');
+    if (!passo) return;
+    const ids = Object.keys(temas);
+    vestir(ids[(ids.indexOf(seletor.value) + Number(passo.dataset.oPasso) + ids.length) % ids.length]);
+  });
+
+  // Cada peça vira uma linha do índice; abre uma por vez e leva o seletor de tema junto.
+  function abrir(amostra: HTMLElement | null) {
+    for (const outra of amostras) {
+      const aberta = outra === amostra;
+      outra.classList.toggle('aberta', aberta);
+      outra.querySelector('.o-linha')!.setAttribute('aria-expanded', String(aberta));
+    }
+    fita.hidden = !amostra;
+    if (amostra) amostra.querySelector('.palco')!.before(fita);
+  }
+  for (const amostra of amostras) {
+    const titulo = amostra.querySelector('h4')!;
+    const caminho = amostra.querySelector('code')?.textContent?.replace('src/components/', '') ?? '';
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'o-linha';
+    botao.setAttribute('aria-expanded', 'false');
+    const nome = document.createElement('span');
+    nome.textContent = titulo.textContent;
+    const onde = document.createElement('small');
+    onde.textContent = caminho;
+    botao.append(nome, onde);
+    titulo.replaceChildren(botao);
+    amostra.dataset.busca = semAcento(`${titulo.textContent} ${amostra.dataset.pecas}`);
+    botao.addEventListener('click', () => abrir(amostra.classList.contains('aberta') ? null : amostra));
+  }
+  pecas.classList.add('o-indice');
+
+  const caixa = document.querySelector<HTMLElement>('[data-o-busca]')!;
+  caixa.hidden = false;
+  const vazio = pecas.querySelector<HTMLElement>('[data-o-vazio]')!;
+  caixa.querySelector('input')!.addEventListener('input', (evento) => {
+    const termo = semAcento((evento.target as HTMLInputElement).value);
+    let visiveis = 0;
+    for (const amostra of amostras) {
+      amostra.hidden = Boolean(termo) && !amostra.dataset.busca!.includes(termo);
+      if (!amostra.hidden) visiveis++;
+    }
+    for (const grupo of pecas.querySelectorAll<HTMLElement>('.grupo')) grupo.hidden = !grupo.querySelector('.amostra:not([hidden])');
+    vazio.hidden = visiveis > 0;
+  });
+
+  // Link do balcão ("ver as peças neste tema") chega com ?tema= e abre a primeira peça.
+  const pedido = new URLSearchParams(location.search).get('tema');
+  if (pedido && temas[pedido]) { vestir(pedido); abrir(amostras[0]); }
+  const alvo = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (alvo?.classList.contains('amostra')) abrir(alvo);
+</script>
+
+<style>
+  .o-abre { display: grid; gap: var(--e-2); padding: var(--e-3) var(--margem) 0; }
+  .o-abre h1 { font-size: clamp(2.25rem, 6.5vw, 5.75rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; text-transform: uppercase; }
+  .o-busca { position: relative; display: block; max-width: 34rem; }
+  .o-busca .cc-i { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; pointer-events: none; }
+  .o-busca[hidden] { display: none; }
+  .o-busca input { width: 100%; min-height: 3rem; padding: 0.5rem 1rem 0.5rem 2.9rem; border: 1.5px solid var(--texto); border-radius: 99rem; background: none; color: inherit; font: inherit; font-weight: 600; }
+  .o-busca input:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+  .o-busca input::placeholder { color: var(--suave); opacity: 1; }
+  .o-pecas { padding-top: var(--e-3); }
+  .o-vazio { padding: var(--e-3) 0; font-weight: 700; }
+  .o-fita { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; grid-column: 1 / -1; }
+  .o-fita[hidden] { display: none; }
+  .o-fita label { flex: 0 1 22rem; min-width: 0; }
+  .o-fita select { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; min-height: 2.75rem; padding: 0 0.9rem; border: 1.5px solid var(--texto); border-radius: 99rem; background: var(--fundo); color: var(--texto); font: inherit; font-weight: 700; }
+  .o-passo { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid var(--texto); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .o-fita .b-liga { margin-left: 0.5rem; font-size: 0.9375rem; }
+  .o-titulo { padding: var(--e-4) var(--margem) 0; font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+
+  /* Índice (só com JavaScript): a peça fechada é uma linha com o nome e o caminho no código. */
+  .o-indice :global(.amostra) { display: block; padding-block: 0; }
+  .o-indice :global(.amostra[hidden]), .o-indice :global(.grupo[hidden]) { display: none; }
+  .o-indice :global(.amostra:not(.aberta) .palco), .o-indice :global(.amostra:not(.aberta) .ficha > :not(h4)) { display: none; }
+  .o-indice :global(.amostra.aberta) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-2); padding-bottom: var(--e-3); }
+  .o-indice :global(.amostra.aberta .ficha ul) { display: none; }
+  .o-indice :global(.o-linha) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1.5rem; width: 100%; min-height: 3.25rem; padding: 0.6rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+  .o-indice :global(.o-linha small) { font-family: ui-monospace, monospace; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--suave); overflow-wrap: anywhere; }
+  .o-indice :global(.o-linha[aria-expanded='true'] span)::before { content: '\2212\00a0'; }
+  .o-indice :global(.o-linha[aria-expanded='false'] span)::before { content: '+\00a0'; }
+  .o-indice :global(.o-linha:focus-visible) { outline-offset: -3px; }
+  @media (hover: hover) { .o-indice :global(.o-linha:hover span) { text-decoration: underline; text-underline-offset: 0.2em; } }
+</style>

@@ -1,0 +1,51 @@
+---
+// Proposta B, "Um balcão só": a divisão por tarefa acontece dentro de cada item, e não entre
+// páginas. Toda folha (logo, tema, ícone) tem as mesmas três partes, na mesma ordem: pegar, regra,
+// no código. O manual e a oficina existem como leitura corrida e como bancada, e nada fica preso
+// na tela: a navegação mora no fluxo, no alto e repetida no fim de cada bloco (Passador).
+import Base from '../../layouts/Base.astro';
+import Comum from '../Comum.astro';
+import { TEMAS_DO_SITE } from '../../lib/temas';
+import { RAIZ } from '../dados';
+
+interface Props { pagina: 'balcao' | 'manual' | 'oficina'; descricao: string }
+const { pagina, descricao } = Astro.props;
+const lugares = [
+  { id: 'balcao', nome: 'Balcão', href: `${RAIZ}/b` },
+  { id: 'manual', nome: 'Manual', href: `${RAIZ}/b/manual` },
+  { id: 'oficina', nome: 'Oficina', href: `${RAIZ}/b/oficina` },
+];
+const atual = lugares.find((l) => l.id === pagina)!;
+---
+<Base titulo={`Camarim · ${atual.nome}`} descricao={descricao} tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
+  <Comum proposta="B" nome="Um balcão só" />
+  <nav class="b-lugares" aria-label="Camarim">
+    <span class="b-casa">Camarim</span>
+    <ul>
+      {lugares.map(({ id, nome, href }) => (
+        <li><a href={href} aria-current={id === pagina ? 'page' : undefined}>{id === pagina && <i class="b-barra" aria-hidden="true"></i>}{nome}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <slot />
+</Base>
+
+<style>
+  .b-lugares { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; padding: var(--e-2) var(--margem) 0; }
+  .b-casa { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; color: var(--suave); }
+  .b-lugares ul { display: flex; gap: clamp(1rem, 3vw, 2.25rem); }
+  .b-lugares a { display: inline-flex; align-items: center; gap: 0.3em; min-height: 2.75rem; font-size: clamp(1.125rem, 2.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; }
+  .b-lugares a:not([aria-current]) { color: var(--suave); }
+  .b-barra { width: 0.26em; height: 0.74em; margin-right: 0.12em; background: var(--destaque); transform: skewX(26.5deg); }
+  @media (hover: hover) { .b-lugares a:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 0.2em; } }
+</style>
+
+<style is:global>
+  .b-cap { padding: var(--e-4) var(--margem); scroll-margin-top: 1rem; }
+  .b-cap > h2, .b-cap-topo h2 { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .b-cap > h2 { margin-bottom: var(--e-2); }
+  .b-cap > .t-apoio { margin-bottom: var(--e-3); }
+  /* Durante a busca do balcão, só o último passador fica. */
+  .b-buscando .passador:not(:last-of-type) { display: none; }
+  .b-liga { font-weight: 700; text-underline-offset: 0.2em; }
+</style>

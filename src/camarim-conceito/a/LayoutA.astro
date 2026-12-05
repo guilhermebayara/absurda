@@ -1,0 +1,134 @@
+---
+// Proposta A, "Três guichês": uma página por tarefa (pegar, ler a regra, construir) e uma barra
+// comum presa no topo, com os três guichês, os capítulos da página e o tema que veste o camarim.
+// A barra usa o modelo das barras presas do site (data-trilho e data-barra, Base.astro): sticky só
+// com mouse; no toque, animação ligada à rolagem. O seletor de tema é um só, mora na barra e vale
+// para as três páginas.
+import Base from '../../layouts/Base.astro';
+import Comum from '../Comum.astro';
+import { TEMAS_DO_SITE } from '../../lib/temas';
+import { blocos, todosOsTemas, RAIZ } from '../dados';
+
+interface Props { pagina: 'pegar' | 'regras' | 'construir'; descricao: string; capitulos: { id: string; titulo: string }[] }
+const { pagina, descricao, capitulos } = Astro.props;
+const guiches = [
+  { id: 'pegar', nome: 'Pegar', href: `${RAIZ}/a` },
+  { id: 'regras', nome: 'Regras', href: `${RAIZ}/a/manual` },
+  { id: 'construir', nome: 'Construir', href: `${RAIZ}/a/oficina` },
+];
+const atual = guiches.find((g) => g.id === pagina)!;
+const primeiro = todosOsTemas[0];
+const paraOScript = Object.fromEntries(todosOsTemas.map(({ id, nome, cores }) => [id, { nome, cores }]));
+---
+<Base titulo={`Camarim · ${atual.nome}`} descricao={descricao} tema={TEMAS_DO_SITE[0]} temas={[TEMAS_DO_SITE[0]]} semIndice>
+  <Comum proposta="A" nome="Três guichês" />
+  <div class="a-trilho" data-trilho>
+    <nav class="guiches" data-barra="sempre" aria-label="Camarim">
+      <div class="g-cima">
+        <ul class="g-lugares">
+          {guiches.map(({ id, nome, href }) => <li><a href={href} aria-current={id === pagina ? 'page' : undefined}>{nome}</a></li>)}
+        </ul>
+        <button type="button" class="g-tema" data-abre="folha-temas" hidden data-g-tema>
+          <i class="cc-tom" style="--f:var(--fundo);--t:var(--texto);--d:var(--destaque)" aria-hidden="true">Aa</i>
+          <span class="so-leitor">Tema que veste o camarim: </span><span class="g-tema-nome" data-tema-nome>{primeiro.nome}</span>
+          <span class="g-trocar">Trocar</span>
+        </button>
+      </div>
+      <ul class="g-capitulos" aria-label="Nesta página">
+        {capitulos.map(({ id, titulo }) => <li><a href={'#' + id}>{titulo}</a></li>)}
+      </ul>
+    </nav>
+    <slot />
+    <nav class="a-fim" aria-label="Outros guichês">
+      {guiches.filter((g) => g.id !== pagina).map(({ nome, href }) => <a class="cc-botao" href={href}>{nome}</a>)}
+    </nav>
+  </div>
+
+  <dialog class="folha" id="folha-temas" aria-labelledby="ft-titulo">
+    <div class="folha-dentro">
+      <div class="folha-topo">
+        <div><h2 id="ft-titulo">Vestir um tema</h2><p>O camarim inteiro troca de cor. Vale nas três páginas.</p></div>
+        <button type="button" class="cc-botao" data-fecha>Fechar</button>
+      </div>
+      {blocos.map(({ nome, onde, temas }) => (
+        <section class="folha-parte">
+          <h3>{nome} · {temas.length}</h3>
+          <p class="ft-onde">{onde}</p>
+          <div class="ft-tons">
+            {temas.map(({ id, nome: nomeDoTema, cores }) => (
+              <button type="button" class="cc-tom" data-vestir={id} aria-pressed={id === primeiro.id ? 'true' : 'false'} title={nomeDoTema} style={`--f:${cores.fundo};--t:${cores.texto};--d:${cores.destaque}`}><span aria-hidden="true">Aa</span><span class="so-leitor">{nomeDoTema}</span></button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </dialog>
+  <script type="application/json" id="a-temas" set:html={JSON.stringify(paraOScript)} />
+</Base>
+
+<script>
+  // O tema escolhido veste a página inteira (as nove cores do build, sem conta no navegador) e
+  // fica guardado só durante a visita, para valer nas três páginas.
+  const temas = JSON.parse(document.getElementById('a-temas')!.textContent!) as Record<string, { nome: string; cores: Record<string, string> }>;
+  function vestir(id: string, guardar = true) {
+    const tema = temas[id];
+    if (!tema) return;
+    for (const [nome, cor] of Object.entries(tema.cores)) document.documentElement.style.setProperty('--' + nome, cor);
+    for (const alvo of document.querySelectorAll('[data-tema-nome]')) alvo.textContent = tema.nome;
+    for (const alvo of document.querySelectorAll<HTMLElement>('[data-hex]')) {
+      const cor = tema.cores[alvo.dataset.hex!];
+      alvo.textContent = cor;
+      alvo.closest<HTMLElement>('[data-copiar]')?.setAttribute('data-copiar', cor);
+    }
+    for (const botao of document.querySelectorAll<HTMLElement>('[data-vestir]')) botao.setAttribute('aria-pressed', String(botao.dataset.vestir === id));
+    if (guardar) sessionStorage.setItem('camarim-tema', id);
+    document.dispatchEvent(new CustomEvent('camarim:tema', { detail: id }));
+  }
+  document.addEventListener('click', (evento) => {
+    const botao = (evento.target as Element).closest<HTMLElement>('[data-vestir]');
+    if (botao) vestir(botao.dataset.vestir!);
+  });
+  for (const botao of document.querySelectorAll<HTMLElement>('[data-g-tema], [data-so-com-tema]')) botao.hidden = false;
+  const pedido = new URLSearchParams(location.search).get('tema') ?? sessionStorage.getItem('camarim-tema');
+  if (pedido && temas[pedido]) vestir(pedido, false);
+</script>
+
+<style>
+  /* Barra dos guichês. Com mouse fica presa (sticky); no toque quem prende é a animação de
+     Base.astro (pino-novo), sem sticky nem fixed. */
+  .guiches { position: sticky; top: 0; z-index: 5; display: grid; gap: 0.5rem; padding: 0.6rem var(--margem) 0; background: var(--fundo); border-bottom: 1.5px solid var(--texto); }
+  .g-cima { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .g-lugares { display: flex; padding: 3px; border: 1.5px solid var(--texto); border-radius: 99rem; }
+  .g-lugares a { display: grid; place-items: center; min-height: 2.5rem; padding: 0 clamp(0.75rem, 2.4vw, 1.5rem); border-radius: 99rem; font-size: clamp(0.875rem, 1.1vw, 1rem); font-weight: 800; letter-spacing: 0.04em; text-decoration: none; }
+  .g-lugares a[aria-current] { background: var(--texto); color: var(--fundo); }
+  .g-lugares a:focus-visible { outline: 3px solid var(--texto); outline-offset: -4px; }
+  .g-lugares a[aria-current]:focus-visible { outline-color: var(--fundo); }
+  .g-tema { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+  .g-tema[hidden] { display: none; }
+  .g-tema .cc-tom { width: 2.75rem; font-style: normal; }
+  .g-tema-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .g-trocar { text-decoration: underline; text-underline-offset: 0.2em; }
+  .g-capitulos { display: flex; gap: clamp(1rem, 2.4vw, 2rem); margin-inline: calc(var(--margem) * -1); padding: 0 var(--margem); overflow-x: auto; scrollbar-width: none; }
+  .g-capitulos::-webkit-scrollbar { display: none; }
+  .g-capitulos a { display: block; padding: 0.5rem 0 0.7rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-decoration: none; }
+  .g-capitulos a:focus-visible { outline-offset: -3px; }
+  @media (hover: hover) { .g-capitulos a:hover { color: var(--destaque-texto); } }
+  @media (max-width: 620px) { .g-tema-nome { display: none; } }
+
+  .a-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: var(--e-4) var(--margem) var(--e-5); border-top: 1px solid var(--linha); }
+  .ft-onde { font-size: 0.9375rem; }
+  .ft-tons { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: 0.5rem; }
+  .folha .cc-tom[aria-pressed='true'] { outline: 3px solid var(--pf); outline-offset: 2px; }
+</style>
+
+<style is:global>
+  /* Capítulos das páginas da proposta A. */
+  .a-abre { padding: var(--e-3) var(--margem) 0; }
+  .a-abre h1 { font-size: clamp(2.25rem, 6.5vw, 5.75rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; text-transform: uppercase; }
+  .a-abre .t-apoio { margin-top: var(--e-2); }
+  .a-cap { padding: var(--e-4) var(--margem); scroll-margin-top: 6.5rem; }
+  .a-cap + .a-cap { border-top: 1px solid var(--linha); }
+  .a-cap > h2 { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: var(--e-2); }
+  .a-cap > .t-apoio { margin-bottom: var(--e-3); }
+  .a-liga { font-weight: 700; text-underline-offset: 0.2em; }
+</style>

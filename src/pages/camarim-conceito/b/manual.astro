@@ -1,0 +1,96 @@
+---
+// Proposta B · o manual: leitura corrida, como um impresso com data de edição. Cada regra é um
+// parágrafo; a figura fica na margem. O que ainda não foi decidido aparece numa linha só, no fim
+// do capítulo ("Na próxima edição"), e nunca como capítulo ou sumário.
+import LayoutB from '../../../camarim-conceito/b/LayoutB.astro';
+import Passador from '../../../camarim-conceito/b/Passador.astro';
+import { manual, capitulosPendentes } from '../../../camarim-conceito/regras';
+import { logos, RAIZ } from '../../../camarim-conceito/dados';
+
+const principais = logos.filter((l) => l.grupo === 'principal');
+const mostra = ['ingresso', 'data', 'local', 'coracao'];
+const lista = (itens: string[]) => itens.length > 1 ? itens.slice(0, -1).join(', ') + ' e ' + itens.at(-1) : itens[0];
+const minuscula = (texto: string) => texto.charAt(0).toLowerCase() + texto.slice(1);
+---
+<LayoutB pagina="manual" descricao="O manual da marca @bsurda.">
+  <header class="m-capa">
+    <h1>Manual da marca</h1>
+    <p class="m-edicao">Edição de dezembro de 2026</p>
+    <p class="t-apoio">O que vale hoje pra logo, pras cores e pros ícones da @bsurda. Curto de propósito: dá pra ler de uma vez.</p>
+    <p class="m-indice">Nesta edição: {manual.map(({ id, titulo }, n) => <Fragment>{n > 0 && ', '}<a class="b-liga" href={'#' + id}>{titulo}</a></Fragment>)}.</p>
+  </header>
+
+  {manual.map(({ id, titulo, abre, regras, pegar, pendentes }) => (
+    <Fragment>
+      <section class="b-cap m-cap" id={id} aria-labelledby={id + '-t'}>
+        <h2 id={id + '-t'}>{titulo}</h2>
+        <div class="m-texto">
+          <p class="m-abre">{abre}</p>
+          {regras.map(([nome, texto]) => <p><strong>{nome}.</strong> {texto}</p>)}
+          <p><a class="cc-botao" href={`${RAIZ}/b#${id}`}>{pegar} no balcão</a></p>
+          {pendentes.length > 0 && <p class="m-proxima">Na próxima edição: {lista(pendentes.map(minuscula))}.</p>}
+        </div>
+        <div class="m-figura" aria-hidden="true">
+          {id === 'logo' && principais.map(({ id: arquivo, largura, altura }) => (
+            <div class="papel"><img src={`/marca/absurda_${arquivo}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt="" loading="lazy" /></div>
+          ))}
+          {id === 'cores' && (
+            <div class="regua">
+              <p><b>Aa</b><span>Leitura, 4,5:1</span></p>
+              <p><i></i><span>Enfeite, 3:1</span></p>
+            </div>
+          )}
+          {id === 'icones' && (
+            <div class="pares">
+              {mostra.map((nome) => (
+                <p><i class="cc-i" style={`--i:url(${RAIZ}/icones/${nome}-traco.svg)`}></i><i class="cc-i" style={`--i:url(${RAIZ}/icones/${nome}-cheio.svg)`}></i></p>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </Fragment>
+  ))}
+
+  <p class="m-fecho">Capítulos da próxima edição: {lista(capitulosPendentes.map(minuscula))}.</p>
+  <Passador pagina="manual" />
+
+  <aside class="nota-conceito" aria-label="Nota do conceito">
+    <p class="etiqueta">Nota do conceito, não vai ao ar</p>
+    <p><strong>Como uma regra entra quando existir.</strong> Ela vira mais um parágrafo do capítulo, com a figura na margem, e sai da linha "Na próxima edição". A data da edição muda no alto. A mesma regra aparece em uma frase na parte "Regra" da folha do item, no balcão, que hoje diz "a definir".</p>
+  </aside>
+</LayoutB>
+
+<style>
+  .m-capa { display: grid; gap: var(--e-1); padding: var(--e-3) var(--margem) var(--e-2); }
+  .m-capa h1 { font-size: clamp(2.25rem, 6.5vw, 5.75rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; text-transform: uppercase; }
+  .m-edicao { justify-self: start; padding: 0.3rem 0.8rem; border-radius: 0.4rem; color: var(--fundo); background: var(--texto); font-size: 0.875rem; font-weight: 800; transform: rotate(-1.5deg); }
+  .m-capa .t-apoio { max-width: 34em; margin-top: var(--e-1); }
+  .m-cap { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 38rem) minmax(0, 1fr); gap: var(--e-2) var(--e-4); border-top: 1px solid var(--linha); }
+  .m-cap > h2 { margin: 0; }
+  .m-texto { display: grid; gap: var(--e-2); font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.5; }
+  .m-abre { font-size: 1.2em; font-weight: 700; line-height: 1.3; }
+  .m-texto strong { font-weight: 800; }
+  .m-proxima { padding-top: var(--e-2); border-top: 1px dashed var(--linha); font-size: 0.9375rem; color: var(--suave); }
+  .m-figura { display: grid; align-content: start; gap: 0.75rem; }
+  .papel { position: relative; aspect-ratio: 3 / 1; border-radius: clamp(0.6rem, 1.2vw, 1rem); background: #f5f5f5; }
+  .papel img { position: absolute; inset: 16% 10%; width: 80%; height: 68%; object-fit: contain; }
+  .regua { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .regua p { display: grid; gap: 0.5rem; padding: 1.25rem; border-radius: var(--raio-cartao); box-shadow: inset 0 0 0 1.5px var(--linha); font-size: 0.875rem; font-weight: 700; }
+  .regua b { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+  .regua i { width: 1.1rem; height: 2.5rem; margin-left: 0.5rem; background: var(--destaque); transform: skewX(26.5deg); }
+  .pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .pares p { display: flex; justify-content: center; gap: 1rem; padding: 1.25rem 0.5rem; border-radius: var(--raio-cartao); color: var(--fundo); background: var(--texto); }
+  .pares .cc-i { width: 2rem; height: 2rem; }
+  .m-fecho { padding: var(--e-3) var(--margem); border-top: 1px solid var(--linha); color: var(--suave); }
+  .nota-conceito { display: grid; gap: var(--e-1); margin: var(--e-4) var(--margem) var(--e-5); padding: var(--e-3); border: 1.5px dashed var(--texto); border-radius: var(--raio-cartao); }
+  .nota-conceito p { max-width: 48em; }
+  @media (max-width: 1100px) {
+    .m-cap { grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); }
+    .m-cap > h2 { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .m-cap { grid-template-columns: minmax(0, 1fr); }
+    .m-figura { grid-row: 2; }
+  }
+</style>

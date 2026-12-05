@@ -1,0 +1,167 @@
+---
+// Proposta A · guichê "Pegar": a logo na primeira tela, as cores do tema vestido e os ícones.
+// Aqui só se pega; a regra mora no guichê ao lado e os tokens, na oficina.
+import LayoutA from '../../../camarim-conceito/a/LayoutA.astro';
+import Icones from '../../../camarim-conceito/Icones.astro';
+import { logos, tintas, PACOTE, RAIZ, BASE, NOMES_DAS_CORES, todosOsTemas, icones } from '../../../camarim-conceito/dados';
+
+const capitulos = [{ id: 'logo', titulo: 'Logo' }, { id: 'cores', titulo: 'Cores' }, { id: 'icones', titulo: 'Ícones' }, { id: 'fonte', titulo: 'Fonte' }];
+const tema = todosOsTemas[0];
+const baixar = `--i:url(${RAIZ}/icones/baixar-traco.svg)`;
+---
+<LayoutA pagina="pegar" descricao="A logo, as cores e os ícones da @bsurda, prontos pra levar." capitulos={capitulos}>
+  <header class="a-abre">
+    <h1>Pegar</h1>
+  </header>
+
+  <section class="a-cap logos" id="logo" aria-labelledby="logo-t">
+    <div class="logos-topo">
+      <h2 id="logo-t">Logo</h2>
+      <fieldset class="chave">
+        <legend class="so-leitor">Cor do arquivo</legend>
+        {tintas.map(({ id, nome }, n) => (
+          <label><input type="radio" name="tinta" id={'tinta-' + id} checked={n === 0} /><span>{nome}</span></label>
+        ))}
+      </fieldset>
+    </div>
+    <div class="grade">
+      {logos.map(({ ancora, nome, desenho, grupo, id, largura, altura, ...resto }, n) => (
+        <article class:list={['logo', 'logo-' + grupo]} id={ancora}>
+          <header>
+            <h3>{nome}</h3>
+            <p class="t-pequeno">{desenho}</p>
+          </header>
+          {tintas.map(({ id: tinta, nome: nomeTinta, codigo, sobre }) => (
+            <div class:list={['lado', 'lado-' + tinta]}>
+              <div class="papel" style={`background:${sobre}`}>
+                <img src={`/marca/absurda_${id}${tinta === 'branca' ? '_branco' : ''}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt={`${nome}, na cor ${nomeTinta.toLowerCase()} (${codigo})`} loading={n === 0 ? 'eager' : 'lazy'} />
+              </div>
+              <div class="cc-baixar">
+                {resto[tinta as 'escura' | 'branca'].map(({ formato, detalhe, uso, href }) => (
+                  <a href={href} download aria-label={`Baixar ${nome}, ${nomeTinta.toLowerCase()}, ${formato} ${detalhe}, para ${uso}`}>
+                    <strong>{formato}</strong><span>{detalhe}</span><span class="uso">{uso}</span><i class="cc-i" style={baixar} aria-hidden="true"></i>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </article>
+      ))}
+    </div>
+    <p class="pacote">
+      <a class="cc-botao" href={PACOTE} download><i class="cc-i" style={baixar} aria-hidden="true"></i>Levar tudo num .zip</a>
+      <span class="t-pequeno">As seis versões, nas duas cores, em SVG e PNG.</span>
+    </p>
+    <p class="t-pequeno nota">Quando usar cada versão: a definir. As duas principais são as de uso real. <a class="a-liga" href={`${RAIZ}/a/manual#logo`}>Regras da logo</a></p>
+  </section>
+
+  <section class="a-cap" id="cores" aria-labelledby="cores-t">
+    <h2 id="cores-t">Cores</h2>
+    <p class="t-apoio">A marca veste a cor da peça. São {todosOsTemas.length} temas com o contraste já medido: vista um e copie as três cores dele.</p>
+    <div class="vestido">
+      <p><span class="etiqueta">Tema vestido</span><strong data-tema-nome>{tema.nome}</strong></p>
+      <button type="button" class="cc-botao" data-abre="folha-temas" data-so-com-tema hidden>Trocar de tema</button>
+    </div>
+    <ul class="tres">
+      {BASE.map((cor) => (
+        <li>
+          <button type="button" class="amostra" data-copiar={tema.cores[cor]}>
+            <i class:list={['tinta', 'tinta-' + cor]} aria-hidden="true"></i>
+            <b>{NOMES_DAS_CORES[cor]}</b>
+            <code data-hex={cor}>{tema.cores[cor]}</code>
+            <small class="so-copia" data-copiado>Toque pra copiar</small>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <h3 class="etiqueta sub">Tinta dos arquivos da logo</h3>
+    <ul class="duas">
+      {tintas.map(({ nome, codigo, sobre }) => (
+        <li><button type="button" class="cc-cor" data-copiar={codigo} style={`background:${codigo};color:${sobre}`}><b>{nome}</b><code>{codigo}</code><small class="so-copia" data-copiado>Toque pra copiar</small></button></li>
+      ))}
+    </ul>
+    <p class="t-pequeno nota">Vai construir uma tela? <a class="a-liga" href={`${RAIZ}/a/oficina#cores`}>Tokens e contraste de cada par</a></p>
+  </section>
+
+  <section class="a-cap" id="icones" aria-labelledby="icones-t">
+    <h2 id="icones-t">Ícones</h2>
+    <p class="t-apoio">A família da @bsurda, {icones.length} desenhos. Toque num ícone pra baixar o SVG ou o PNG.</p>
+    <Icones variante="a" />
+    <p class="t-pequeno nota"><a class="a-liga" href={`${RAIZ}/a/manual#icones`}>Regras dos ícones</a></p>
+  </section>
+
+  <section class="a-cap" id="fonte" aria-labelledby="fonte-t">
+    <h2 id="fonte-t">Fonte</h2>
+    <p class="t-grande" aria-hidden="true">Pista</p>
+    <p class="t-apoio">Urbanist, a fonte do site, do corpo ao título. É aberta e gratuita.</p>
+    <p class="pacote"><a class="cc-botao" href="https://fonts.google.com/specimen/Urbanist" target="_blank" rel="noopener">Urbanist no Google Fonts<span class="so-leitor"> (abre em outra aba)</span></a></p>
+  </section>
+</LayoutA>
+
+<style>
+  .a-abre { padding-bottom: 0; }
+  #logo { padding-top: var(--e-2); }
+  .logos-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--e-2); }
+  .logos-topo h2 { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  /* Uma chave só troca a cor de todos os arquivos da página. */
+  .chave { display: flex; padding: 3px; border: 1.5px solid var(--texto); border-radius: 99rem; }
+  .chave label { position: relative; }
+  /* O rádio cobre o rótulo, transparente: é ele que recebe o foco e desenha o contorno. */
+  .chave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 99rem; appearance: none; background: none; cursor: pointer; }
+  .chave span { display: grid; place-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 99rem; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+  .chave input:checked + span { background: var(--texto); color: var(--fundo); }
+  .chave input:focus-visible { outline: 3px solid var(--texto); outline-offset: -4px; }
+  .chave input:checked:focus-visible { outline-color: var(--fundo); }
+  .lado { display: grid; gap: 0.75rem; }
+  .lado-branca { display: none; }
+  .logos:has(#tinta-branca:checked) .lado-branca { display: grid; }
+  .logos:has(#tinta-branca:checked) .lado-escura { display: none; }
+
+  .grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3) clamp(1rem, 2vw, 1.75rem); }
+  .logo { display: grid; align-content: start; gap: 0.75rem; min-width: 0; scroll-margin-top: 7rem; }
+  .logo h3 { font-size: var(--t-3); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+  .logo-principal:first-child { grid-column: span 3; }
+  .logo-principal h3 { font-size: var(--t-4); }
+  .papel { position: relative; aspect-ratio: 4 / 3; border-radius: clamp(0.6rem, 1.2vw, 1rem); }
+  .papel img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+  .logo-principal:first-child .papel { aspect-ratio: auto; height: clamp(7rem, 17vw, 15rem); }
+  .logo-principal:first-child .papel img { inset: 12% 8%; width: 84%; height: 76%; }
+  .logo-principal:nth-child(2) .papel { aspect-ratio: auto; height: clamp(7rem, 17vw, 15rem); }
+  .pacote { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: var(--e-3); }
+  .nota { margin-top: var(--e-2); }
+
+  .vestido { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: var(--e-2); }
+  .vestido p { display: grid; gap: 0.25rem; }
+  .vestido strong { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); }
+  .amostra { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .tinta { grid-column: 1 / -1; display: block; height: clamp(6rem, 16vw, 12rem); margin-bottom: 0.5rem; border-radius: var(--raio-cartao); box-shadow: inset 0 0 0 1.5px var(--linha); }
+  .tinta-fundo { background: var(--fundo); }
+  .tinta-texto { background: var(--texto); }
+  .tinta-destaque { background: var(--destaque); }
+  .amostra b { font-size: var(--t-3); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .amostra code { font: inherit; font-size: var(--t-3); font-weight: 700; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+  .amostra small { grid-column: 1 / -1; font-size: 0.8125rem; font-weight: 600; color: var(--suave); }
+  .sub { margin: var(--e-4) 0 var(--e-2); }
+  .duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 40rem; }
+  .duas :focus-visible { outline-color: var(--texto); }
+  #fonte .t-grande { margin-bottom: var(--e-2); }
+
+  @media (max-width: 860px) {
+    .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .logo-principal:first-child { grid-column: 1 / -1; }
+    .logo-principal:nth-child(2) { grid-column: 1 / -1; }
+    .logo-principal:first-child .papel, .logo-principal:nth-child(2) .papel { aspect-ratio: 3 / 1; height: auto; }
+  }
+  @media (max-width: 560px) {
+    .grade { grid-template-columns: minmax(0, 1fr); }
+    /* Alternativas no celular: o desenho ao lado dos downloads, com o nome antes. */
+    .logo-alternativa .lado { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; }
+    .logo-alternativa .lado-branca { display: none; }
+    .logos:has(#tinta-branca:checked) .logo-alternativa .lado-branca { display: grid; }
+    .logo-alternativa .papel { aspect-ratio: 1; }
+    .tres { grid-template-columns: minmax(0, 1fr); }
+    .tinta { height: 4.5rem; }
+    .duas { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
