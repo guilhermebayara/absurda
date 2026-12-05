@@ -1,0 +1,102 @@
+---
+// O Manual: as regras da marca em leitura corrida (CLAUDE.md, "Camarim"). Só entra o que já foi
+// decidido, com a fonte da decisão; o que falta mora na linha "Na próxima edição" de cada capítulo.
+// O manual não tem cores próprias: as do site são as recomendadas.
+import { TINTAS, blocos, logos } from '../comum/dados';
+import { dois, razaoEntre, nivelTexto } from '../../../../scripts/cores-temas.mjs';
+import { capitulos } from './capitulos';
+
+const decimal = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const num = (id: string) => String(capitulos.findIndex(c => c.id === id) + 1).padStart(2, '0');
+const proxima = (id: string) => capitulos.find(c => c.id === id)!.proxima;
+const principais = logos.filter(({ grupo }) => grupo === 'principal');
+const alternativas = logos.filter(({ grupo }) => grupo === 'alternativa');
+const entreAsTintas = razaoEntre(TINTAS[0].codigo, TINTAS[1].codigo);
+const totalDeTemas = blocos.reduce((soma, { temas }) => soma + temas.length, 0);
+---
+<p class="cap edicao etiqueta">Edição de dezembro de 2026</p>
+
+<section class="cap leitura" id="logo" aria-labelledby="m-logo">
+  <h2 id="m-logo" class="titulo-secao cap-titulo"><span class="num">{num('logo')}</span>Logo</h2>
+  <p>A logo de 2024 tem seis desenhos, e cada um vem na tinta escura e na branca. Duas são as principais, as de uso real: <strong>{principais.map(l => l.nome).join(' e ')}</strong>. As outras quatro são alternativas para cenários específicos e nunca substituem as principais.</p>
+  <div class="versoes">
+    {[{ nome: 'Principais', itens: principais }, { nome: 'Alternativas', itens: alternativas }].map(({ nome, itens }) => (
+      <div class="versoes-grupo">
+        <p class="etiqueta">{nome}</p>
+        {itens.map(({ nome: versao, desenho, largura, altura, ancora, id }) => (
+          <details name="versao" class="versao">
+            <summary><span>{versao}</span></summary>
+            <div class="versao-corpo">
+              <span class="papel"><img src={`/marca/absurda_${id}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt="" loading="lazy" /></span>
+              <p>{desenho} Proporção {decimal(largura / altura)}:1.</p>
+              <p><a href={'/camarim#' + ancora}>Baixar na Arara</a></p>
+            </div>
+          </details>
+        ))}
+      </div>
+    ))}
+  </div>
+  <p>O desenho é sempre o dos arquivos oficiais. Os SVGs não se editam; os PNGs saem deles, com fundo transparente, em 1000 px para tela e 3000 px para impressão.</p>
+  <p class="proxima"><span class="etiqueta">Na próxima edição</span> {proxima('logo')}</p>
+</section>
+
+<section class="cap leitura" id="cores" aria-labelledby="m-cores">
+  <h2 id="m-cores" class="titulo-secao cap-titulo"><span class="num">{num('cores')}</span>Cores</h2>
+  <p>A @bsurda não tem uma paleta de marca à parte: ela veste muitas cores, e <strong>as cores do site são as recomendadas</strong> para qualquer peça. São {totalDeTemas} temas em {blocos.length} paletas. Cada tema tem um fundo, um texto e um destaque.</p>
+  <div class="paletas">
+    {blocos.map(({ nome, onde, temas }) => (
+      <details name="paleta-manual" class="versao">
+        <summary><span>{nome}</span><span class="fita" aria-hidden="true">{temas.map(t => <i style={`background:${t.fundo};border-color:${t.destaque}`}></i>)}</span></summary>
+        <div class="versao-corpo">
+          <p>{onde}</p>
+          <p>{temas.map(t => t.nome).join(', ')}.</p>
+        </div>
+      </details>
+    ))}
+  </div>
+  <p>Texto que se lê pede contraste de 4,5:1 contra o fundo. Enfeite (a barra inclinada, o @ da faixa) pode ousar, desde que continue visível: 3:1. Por isso o destaque é cor de enfeite, e texto pequeno nele usa a versão para texto que o site calcula. Objeto que imita coisa física, como crachá, pulseira ou adesivo, é sempre sólido.</p>
+  <p>A logo tem duas tintas: a escura, <code>{TINTAS[0].codigo}</code>, e a branca, <code>{TINTAS[1].codigo}</code>, que não é o branco puro. Uma sobre a outra dá {dois(entreAsTintas)}:1 ({nivelTexto(entreAsTintas)}).</p>
+  <p><a href="/camarim#cores">Pegar as cores na Arara</a> · <a href="/camarim/espelho#contraste">O contraste de cada tema no Espelho</a></p>
+  <p class="proxima"><span class="etiqueta">Na próxima edição</span> {proxima('cores')}</p>
+</section>
+
+<section class="cap leitura" id="tipografia" aria-labelledby="m-tipo">
+  <h2 id="m-tipo" class="titulo-secao cap-titulo"><span class="num">{num('tipografia')}</span>Tipografia</h2>
+  <p>Uma família só, a <strong>Urbanist</strong>, do corpo ao título. O peso e a caixa alta fazem a hierarquia: título em 800 e caixa alta, corpo em 500. No site, o tamanho vem da classe de tipo e nunca do nível do título.</p>
+  <p class="amostra-tipo">Hoje tem festa</p>
+  <p><a href="/camarim#fonte">Pegar a fonte na Arara</a> · <a href="/camarim/espelho#tipo">A escala do site no Espelho</a></p>
+  <p class="proxima"><span class="etiqueta">Na próxima edição</span> {proxima('tipografia')}</p>
+</section>
+
+<section class="cap leitura" id="voz" aria-labelledby="m-voz">
+  <h2 id="m-voz" class="titulo-secao cap-titulo"><span class="num">{num('voz')}</span>Voz</h2>
+  <p>A @bsurda fala perto, animada e com humor de pista, como nas legendas do Instagram. Fichas, datas, créditos e rótulos ficam secos. Quem produz o carnaval é o <strong>Trio da @bsurda</strong>, nunca "bloco".</p>
+  <p class="proxima"><span class="etiqueta">Na próxima edição</span> {proxima('voz')}</p>
+</section>
+
+<style>
+  .edicao { padding-top: var(--e-3); }
+  .leitura > p { max-width: 38em; margin-top: var(--e-2); font-size: 1.125rem; line-height: 1.55; }
+  .leitura > h2 + p { margin-top: var(--e-3); }
+  .leitura a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .versoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); max-width: 52rem; margin-block: var(--e-3); }
+  .versoes-grupo .etiqueta { margin-bottom: var(--e-1); }
+  .paletas { max-width: 52rem; margin-block: var(--e-3); }
+  .versao { border-top: 1px solid var(--linha); }
+  .versao:last-child { border-bottom: 1px solid var(--linha); }
+  .versao summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: 0.5rem; font-size: 1.125rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; cursor: pointer; }
+  .versao summary { padding-inline: 0.375rem; }
+  .versao summary:focus-visible { outline-offset: -3px; }
+  @media (hover: hover) { .versao summary:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+  .versao-corpo { display: grid; gap: var(--e-1); padding-bottom: var(--e-2); }
+  .papel { position: relative; display: block; max-width: 20rem; aspect-ratio: 5 / 2; border-radius: 0.9rem; background: #f5f5f5; }
+  .papel img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+  .fita { display: flex; flex: 1; max-width: 18rem; height: 1.25rem; }
+  .fita i { flex: 1; border-bottom: 0.25rem solid; }
+  .amostra-tipo { margin-block: var(--e-3); font-size: var(--t-5); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+  /* "Na próxima edição": o que o manual ainda não tem, no fim de cada capítulo. */
+  .proxima { position: relative; margin-top: var(--e-3) !important; padding: var(--e-2) 0 0 1.5em; border-top: 1.5px solid var(--texto); font-size: 1rem !important; }
+  .proxima::before { content: ''; position: absolute; left: 0.35em; top: calc(var(--e-2) + 0.2em); width: 0.28em; height: 0.95em; background: var(--destaque); transform: skewX(26.5deg); }
+  .proxima .etiqueta { display: block; margin-bottom: 0.3rem; }
+  @media (max-width: 720px) { .versoes { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,212 @@
+---
+// Moldura das três páginas do Camarim (CLAUDE.md, "Camarim"): a abertura, a barra comum, o seletor
+// de tema e a folha. A barra usa o modelo das barras presas do site (data-trilho e data-barra, em
+// Base.astro): presa por sticky só com mouse; no toque, pela animação ligada à rolagem.
+// O tema escolhido veste o camarim inteiro e as amostras, e vale nas três páginas durante a visita.
+import Base from '../../../layouts/Base.astro';
+import { TEMAS_DE_POSICAO, TEMAS_DA_PARADA, TEMAS_DA_WIG, TEMAS_DO_SITE, TEMAS_DO_TIBUM, TEMAS_DO_TRIO } from '../../../lib/temas';
+import { LUGARES, PRIMEIRO, blocos, type Lugar } from './dados';
+
+interface Props {
+  lugar: Lugar;
+  descricao: string;
+  apoio: string;
+  capitulos: { id: string; titulo: string }[];
+}
+const { lugar, descricao, apoio, capitulos } = Astro.props;
+const atual = LUGARES.find(({ id }) => id === lugar)!;
+// Todos os temas que o seletor oferece entram na lista do sorteio de Base.astro (sem sortear,
+// porque o tema vem fixo): é a lista que o confere:contraste e o confere:foco aplicam na página.
+const todos = [TEMAS_DO_SITE, TEMAS_DE_POSICAO, TEMAS_DO_TIBUM, TEMAS_DO_TRIO, TEMAS_DA_PARADA, TEMAS_DA_WIG].flat();
+// Só as três cores de base de cada tema: as outras seis saem da mesma conta de Base.astro
+// (window.__derivadas), como no resto do site.
+const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({ id, nome: n, fundo, texto, destaque }) => [id, n, fundo, texto, destaque]) }));
+---
+<Base titulo={`Camarim · ${atual.nome}`} descricao={descricao} tema={TEMAS_DO_SITE[0]} temas={todos} semIndice>
+  <script type="application/json" id="camarim-temas" set:html={JSON.stringify(paraOScript)} />
+  <script is:inline>
+    // Antes de a página aparecer: o tema guardado na visita (ou pedido em ?tema=) já veste a página.
+    (function () {
+      try {
+        var dados = JSON.parse(document.getElementById('camarim-temas').textContent);
+        var pedido = new URLSearchParams(location.search).get('tema') || sessionStorage.getItem('camarim-tema');
+        for (var i = 0; i < dados.length; i++) for (var j = 0; j < dados[i].temas.length; j++) {
+          var t = dados[i].temas[j];
+          if (t[0] !== pedido) continue;
+          var raiz = document.documentElement;
+          raiz.style.setProperty('--fundo', t[2]);
+          raiz.style.setProperty('--texto', t[3]);
+          raiz.style.setProperty('--destaque', t[4]);
+          window.__derivadas(t[2], t[3], t[4]);
+          raiz.dataset.camarimTema = t[0];
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <div class="camarim" data-trilho>
+    <nav class="barra" data-barra="sempre" aria-label="Camarim">
+      <div class="barra-cima">
+        <ul class="lugares">
+          {LUGARES.map(({ id, nome, href }) => <li><a href={href} aria-current={id === lugar ? 'page' : undefined}>{nome}</a></li>)}
+        </ul>
+        <button type="button" class="tema-botao" data-abre-temas aria-haspopup="dialog" hidden>
+          <span class="tom tom-atual" aria-hidden="true"></span>
+          <span class="tema-rotulo"><span class="so-leitor">Tema do camarim: </span><span data-tema-nome>{PRIMEIRO.nome}</span></span>
+        </button>
+      </div>
+      <ul class="capitulos-barra" aria-label={`Nesta página: ${atual.nome}`}>
+        {capitulos.map(({ id, titulo }) => <li><a href={'#' + id}>{titulo}</a></li>)}
+      </ul>
+    </nav>
+
+    <header class="abre">
+      <p class="etiqueta">Camarim da @bsurda</p>
+      <h1 class="titulo-camarim">{atual.nome}</h1>
+      <p class="t-apoio">{apoio}</p>
+    </header>
+
+    <slot />
+
+    <nav class="outros" aria-label="Outros lugares do camarim">
+      {LUGARES.filter(({ id }) => id !== lugar).map(({ nome, href, faz }) => (
+        <a href={href}><span class="t-medio">{nome}</span><span>{faz}</span></a>
+      ))}
+    </nav>
+  </div>
+
+  <!-- A folha: uma só por página. O conteúdo de cada item mora na própria página (no fim, em
+       "Fichas"); ao abrir, ele vem para a folha e, ao fechar, volta. Sem JavaScript, as fichas
+       ficam à vista e os itens levam até elas. -->
+  <dialog class="folha" aria-labelledby="folha-titulo" data-folha>
+    <div class="folha-dentro">
+      <div class="folha-topo">
+        <h2 id="folha-titulo" tabindex="-1" data-folha-titulo></h2>
+        <button type="button" class="botao-p" data-fecha>Fechar</button>
+      </div>
+      <div class="folha-corpo" data-folha-corpo></div>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import { iniciarCamarim } from './camarim';
+  iniciarCamarim();
+</script>
+
+<style>
+  .camarim { padding-bottom: var(--e-5); }
+  /* A barra comum. Com mouse fica presa por sticky; no toque, quem segura é a animação de
+     Base.astro (pino-novo). Sem essa animação no toque, a barra rola com a página. */
+  .barra { position: sticky; top: 0; z-index: 5; display: grid; gap: 0.35rem; padding: 0.6rem var(--margem) 0; background: var(--fundo); border-bottom: 1.5px solid var(--texto); }
+  :global(html.toque) .barra { position: relative; }
+  .barra-cima { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .lugares { display: flex; padding: 3px; border: 1.5px solid var(--texto); border-radius: 99rem; }
+  .lugares a { display: grid; place-items: center; min-height: 2.75rem; padding: 0 clamp(0.85rem, 2.4vw, 1.5rem); border-radius: 99rem; font-size: clamp(0.875rem, 1.1vw, 1rem); font-weight: 800; letter-spacing: 0.04em; text-decoration: none; }
+  .lugares a[aria-current] { background: var(--texto); color: var(--fundo); }
+  .lugares a:focus-visible { outline: 3px solid var(--texto); outline-offset: -5px; }
+  .lugares a[aria-current]:focus-visible { outline-color: var(--fundo); }
+  @media (hover: hover) { .lugares a:not([aria-current]):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } }
+  .tema-botao { display: flex; align-items: center; gap: 0.6rem; min-width: 0; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+  .tema-botao[hidden] { display: none; }
+  .tema-rotulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .tom-atual { --f: var(--fundo); --t: var(--texto); --d: var(--destaque); width: 2.75rem; }
+  .capitulos-barra { display: flex; gap: clamp(1rem, 2.4vw, 2rem); margin-inline: calc(var(--margem) * -1); padding: 0 var(--margem); overflow-x: auto; scrollbar-width: none; }
+  .capitulos-barra::-webkit-scrollbar { display: none; }
+  .capitulos-barra a { display: flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-decoration: none; }
+  .capitulos-barra a:focus-visible { outline-offset: -4px; }
+  @media (hover: hover) { .capitulos-barra a:hover { color: var(--destaque-texto); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } }
+  @media (max-width: 560px) { .tema-rotulo { display: none; } }
+
+  .abre { padding: var(--e-3) var(--margem) 0; }
+  .titulo-camarim { margin-top: var(--e-1); font-size: clamp(2.75rem, 9vw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; }
+  .abre .t-apoio { margin-top: var(--e-2); }
+
+  .outros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); margin: var(--e-5) var(--margem) 0; }
+  .outros a { display: grid; align-content: space-between; gap: var(--e-2); min-height: 8rem; padding: clamp(1rem, 2.4vw, 1.75rem); border-radius: var(--raio-cartao); background: var(--texto); color: var(--fundo); text-decoration: none; }
+  .outros a:focus-visible { outline-color: var(--fundo); outline-offset: -6px; }
+  .outros .t-medio { font-size: var(--t-4); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; }
+  @media (hover: hover) { .outros a:hover .t-medio { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; } }
+  @media (max-width: 560px) { .outros { grid-template-columns: minmax(0, 1fr); } .outros a { min-height: 0; } }
+</style>
+
+<style is:global>
+  /* Peças comuns das três páginas. */
+  .cap { padding: var(--e-5) var(--margem) 0; scroll-margin-top: 7.5rem; }
+  .cap-titulo { display: flex; align-items: baseline; gap: 0.6em; }
+  .cap-titulo .num { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; color: var(--destaque-texto); font-variant-numeric: tabular-nums; }
+  .cap > .t-apoio { margin-block: var(--e-1) var(--e-3); }
+  .sub { margin: var(--e-4) 0 var(--e-2); font-size: var(--t-3); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+  .camarim code, .folha code { overflow-wrap: anywhere; }
+
+  /* Amostra de tema: o fundo, a barra inclinada no destaque e "Aa" na cor do texto, lado a lado. */
+  .tom { display: flex; align-items: center; justify-content: center; gap: 0.3em; aspect-ratio: 1; min-width: 2.75rem; border-radius: 0.6rem; background: var(--f); color: var(--t); font-size: 0.9375rem; font-weight: 800; font-style: normal; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 35%, transparent); }
+  .tom::before { content: ''; width: 0.28em; height: 0.95em; background: var(--d); transform: skewX(26.5deg); }
+  .tom::after { content: 'Aa'; }
+
+  /* Botão pequeno de ação (copiar, fechar, vestir). Alvo de toque de 44 px. */
+  .botao-p { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 2.75rem; padding: 0.5em 1.1em; border: 1.5px solid currentColor; border-radius: 99rem; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; }
+  .botao-p[hidden] { display: none; }
+  .botao-p.cheio { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+  .botao-p.cheio:focus-visible { outline-color: var(--texto); }
+  @media (hover: hover) { .botao-p:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+  html:not(.copia) [data-copiar].so-copia { display: none; }
+
+  /* Rótulo de download: formato, tamanho e uso (da ABS-20). */
+  .baixar { display: grid; }
+  .baixar a { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.35rem 0; border-top: 1px solid var(--linha); font-size: 0.9375rem; line-height: 1.2; text-decoration: none; }
+  .baixar a:last-child { border-bottom: 1px solid var(--linha); }
+  .baixar strong { font-weight: 800; letter-spacing: 0.04em; }
+  .baixar .uso { font-weight: 700; text-align: right; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .baixar a:focus-visible { outline-offset: -3px; }
+
+  /* Linha de cor que copia o código em um toque. */
+  .cor-linha { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 0.85rem; width: 100%; min-height: 3.5rem; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--linha); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .cor-linha i { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; box-shadow: inset 0 0 0 1px var(--linha); }
+  .cor-linha b { font-size: 1rem; font-weight: 800; }
+  .cor-linha code { font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+  .cor-linha .acao { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  html:not(.copia) .cor-linha { cursor: auto; }
+  html:not(.copia) .cor-linha .acao { display: none; }
+
+  /* Fichas: o conteúdo de cada folha. Sem JavaScript ficam à vista no fim da página. */
+  .fichas { padding: var(--e-5) var(--margem) 0; }
+  html.js .fichas { display: none; }
+  .ficha-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); max-width: 40rem; padding-block: var(--e-3); border-top: 1.5px solid var(--texto); scroll-margin-top: 7.5rem; }
+  .ficha-item > h3 { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .folha .ficha-item > h3 { display: none; }
+  .folha .ficha-item { padding: 0; border: 0; }
+  /* Cada folha tem até três partes, sempre na mesma ordem: pegar, regra e no código. */
+  .parte { display: grid; gap: var(--e-2); }
+  .parte > h4 { padding-bottom: 0.5rem; border-bottom: 2px solid currentColor; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .parte p { max-width: 34em; }
+
+  /* A folha: superfície invertida, como os objetos do site. No celular é um cartão que sobe,
+     solto das bordas da tela; com tela larga encosta na direita. */
+  dialog.folha { inset: auto var(--folga-cartao, 0.5rem) var(--folga-cartao, 0.5rem); width: auto; max-width: none; max-height: min(88dvh, 52rem); margin: 0; padding: 0; border: 0; border-radius: clamp(1.25rem, 3vw, 1.75rem); color: var(--fundo); background: var(--texto); overflow: auto; overscroll-behavior: contain; }
+  dialog.folha::backdrop { background: rgb(0 0 0 / 0.55); }
+  .folha-dentro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); padding: clamp(1.25rem, 3vw, 2rem); --linha: color-mix(in srgb, var(--fundo) 30%, transparent); }
+  /* Dentro da folha a superfície é a invertida: o texto da página vira o fundo, e o foco por Tab
+     usa --fundo sobre --texto (regra do foco). */
+  .folha-dentro :focus-visible { outline-color: var(--fundo); }
+  .folha-dentro .botao-p.cheio { background: var(--fundo); color: var(--texto); border-color: var(--fundo); }
+  .folha-dentro .botao-p.cheio:focus-visible { outline-color: var(--fundo); }
+  .folha-topo { position: relative; display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  .folha-topo h2 { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; outline: none; }
+  .folha-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); }
+  @media (min-width: 900px) {
+    dialog.folha { inset: var(--folga-cartao, 0.75rem) var(--folga-cartao, 0.75rem) var(--folga-cartao, 0.75rem) auto; width: min(32rem, 90vw); max-height: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.folha[open] { animation: folha-entra 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes folha-entra { from { transform: translateY(1.5rem); opacity: 0; } }
+  }
+  /* O seletor de tema: as paletas com os temas lado a lado. */
+  .temas-folha { display: grid; gap: var(--e-3); }
+  .temas-folha section { display: grid; gap: var(--e-1); }
+  .temas-folha h3 { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .temas-folha p { font-size: 0.875rem; }
+  .temas-folha ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: 0.5rem; }
+  .temas-folha button { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .temas-folha button .tom { width: 100%; }
+  .temas-folha button[aria-pressed='true'] .tom { outline: 3px solid var(--fundo); outline-offset: 2px; }
+</style>

@@ -89,7 +89,7 @@ const APARELHO = { ...pw.devices['iPhone 15'], reducedMotion: 'no-preference' };
 const ligar = (deProposito) => {
   const trilho = document.querySelector('[data-trilho]');
   const barra = trilho.querySelector(':scope > [data-barra]');
-  const fila = barra.querySelector('ul');
+  const fila = barra.querySelector('[data-fila]');
   const m = (window.__barra = { ligada: true, quadros: [] });
   const ler = (fase) => {
     const b = barra.getBoundingClientRect();
@@ -122,7 +122,9 @@ const irAoTrecho = (dy) => { const t = document.querySelector('[data-trilho]'); 
 const estado = () => {
   const trilho = document.querySelector('[data-trilho]');
   const barra = trilho.querySelector(':scope > [data-barra]');
-  const fila = barra.querySelector('ul');
+  // A fila que rola para o lado é marcada com data-fila (o atalho de anos da Agenda). Barra sem
+  // fila marcada (o ano dos Marcos, a barra do Camarim) passa só pelas provas de rolagem e de tela.
+  const fila = barra.querySelector('[data-fila]');
   const presos = [...document.querySelectorAll('body *')].filter((e) => {
     const s = getComputedStyle(e);
     return (s.position === 'sticky' || s.position === 'fixed') && s.display !== 'none' && e.getClientRects().length > 0;
@@ -134,7 +136,7 @@ const estado = () => {
     toque: document.documentElement.classList.contains('pino-novo'),
     posicao: getComputedStyle(barra).position,
     presos, trajeto,
-    anos: [...barra.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)),
+    anos: [...barra.querySelectorAll('[data-fila] a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)),
     fila: fila && { rola: ['auto', 'scroll'].includes(sf.overflowX), sobra: fila.scrollWidth - fila.clientWidth, gesto: sf.touchAction, x: rf.left + rf.width / 2, y: rf.top + rf.height / 2, esquerda: fila.scrollLeft },
   };
 };

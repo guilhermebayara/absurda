@@ -20,11 +20,6 @@ Como usar:
 
 - **Família de ícones da @bsurda (Gui, 2 dez 2026).** Conceito em duas propostas e parada para a
   escolha (ABS-14); depois, a construção da família inteira. Brief em `notas/briefs/icones.md`.
-- **Camarim como balcão de retirada (Gui, 5 dez 2026, crítica ABS-23).** Direção, regras do Gui, o que
-  preservar, o que repensar e o defeito da tabela de contraste estão em `notas/briefs/camarim.md`, seção
-  "Direção escolhida". Redesenho grande: conceito primeiro, duas propostas numa prévia, e parada até o
-  Gui escolher. O PR #30 (ABS-20) não entra como está; a construção pode reaproveitar dele o que servir
-  (rotas, pacote `.zip`, conferência).
 - **Home: a festa que acabou sai do destaque no navegador (Gui, 5 dez 2026, ABS-22).** Hoje `jaAcabou`
   só roda no build, e a festa fica em destaque com o botão de ingresso até o build seguinte (até umas 4 h
   depois de uma festa que acaba às 5h). No navegador, o mesmo relógio que já esconde o selo troca o

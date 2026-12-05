@@ -1,0 +1,60 @@
+---
+// Capítulo Tokens: as nove cores do tema que veste o camarim, com o nome da variável e o código para
+// copiar. Os valores vêm do build (tema de abertura) e, com JavaScript, do que a página está usando
+// de fato: as seis calculadas saem da conta de Base.astro, a mesma do confere:temas.
+import Capitulo from './Capitulo.astro';
+import { NOMES_DAS_CORES, PRIMEIRO } from '../comum/dados';
+
+const tokens = Object.entries(PRIMEIRO.cores).map(([nome, valor]) => ({ nome, valor, rotulo: NOMES_DAS_CORES[nome] }));
+---
+<Capitulo id="tokens" abre="As nove cores do tema que veste o camarim agora. Três são de base; as outras seis o site calcula a partir delas. No código, use sempre a variável, nunca o código da cor.">
+  <p class="tokens-tema"><span class="etiqueta">Tema</span> <strong data-tema-nome>{PRIMEIRO.nome}</strong> <button type="button" class="botao-p" data-abre-temas aria-haspopup="dialog" hidden>Trocar</button></p>
+  <ul class="tokens">
+    {tokens.map(({ nome, valor, rotulo }, i) => (
+      <li class:list={{ base: i < 3 }}>
+        <i style={`background:var(--${nome})`} aria-hidden="true"></i>
+        <span class="token-nome"><b>{rotulo}</b><code>var(--{nome})</code></span>
+        <button type="button" class="botao-p so-copia" data-copiar={valor} data-token={nome}><code data-copiado data-hex={nome}>{valor}</code></button>
+        <code class="sem-copia" data-hex={nome}>{valor}</code>
+      </li>
+    ))}
+  </ul>
+  <Fragment slot="regras">
+    <li>Texto pequeno na cor de destaque usa <code>--destaque-texto</code>, e texto secundário usa <code>--suave</code>. O script de <code>Base.astro</code> ajusta os dois só onde seria preciso.</li>
+    <li>Etiqueta ou adesivo sólido com texto usa o par <code>--vivo</code> e <code>--sobre-vivo</code>, nunca <code>--destaque</code> com texto na cor do fundo.</li>
+  </Fragment>
+</Capitulo>
+
+<script>
+  // Lê as cores que a página usa agora, em hex, e troca os códigos e o que o botão copia.
+  const hex = (cor: string) => {
+    const canais = cor.match(/[\d.]+/g)?.slice(0, 3).map(Number);
+    if (!cor.startsWith('rgb') || !canais) return cor.trim();
+    return '#' + canais.map(c => Math.round(c).toString(16).padStart(2, '0')).join('');
+  };
+  function ler() {
+    const estilo = getComputedStyle(document.documentElement);
+    for (const alvo of document.querySelectorAll<HTMLElement>('#tokens [data-hex]')) {
+      const valor = hex(estilo.getPropertyValue('--' + alvo.dataset.hex));
+      alvo.textContent = valor;
+      alvo.closest<HTMLElement>('[data-copiar]')?.setAttribute('data-copiar', valor);
+    }
+  }
+  document.addEventListener('camarim:tema', ler);
+  ler();
+</script>
+
+<style>
+  .tokens-tema { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: var(--e-2); }
+  .tokens-tema strong { font-size: var(--t-3); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: var(--e-4); max-width: 72rem; border-top: 1.5px solid var(--texto); }
+  .tokens li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.85rem; min-height: 4rem; padding-block: 0.5rem; border-bottom: 1px solid var(--linha); }
+  .tokens i { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; box-shadow: inset 0 0 0 1px var(--linha); }
+  .token-nome { display: grid; gap: 0.15rem; min-width: 0; }
+  .token-nome b { font-weight: 800; }
+  .token-nome code { font-size: 0.875rem; }
+  .tokens li code { font-variant-numeric: tabular-nums; }
+  .tokens .botao-p code { font: inherit; text-transform: uppercase; }
+  :global(html.copia) .tokens .sem-copia { display: none; }
+  .tokens .sem-copia { font-weight: 700; text-transform: uppercase; }
+</style>
