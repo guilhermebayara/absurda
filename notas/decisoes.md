@@ -547,3 +547,9 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   separação entre crítica e QA, as regras de cada uma) e todo prompt de crítica ou QA a leva junto. Se
   divergirem, vale o documento da gestão e o chat acerta a cópia. (`notas/critica.md`, seção 0;
   CLAUDE.md, "Crítica de design e QA de design".)
+- **2026-12-05, camarim vira balcão de retirada (Gui).** Das três direções da crítica ABS-23, o Gui
+  escolheu a que divide o camarim pelo que a pessoa veio fazer. O manual oficial mora no camarim; a divisão
+  entre marca e site é nebulosa, não rígida; o manual não tem cores próprias, a marca assume muitas e as
+  cores do site são as recomendadas para uso; o camarim segue oculto; os ícones de rede ficam fora do
+  download da família. Por quê: a separação por dono do conteúdo deixou as duas partes sem se conhecer e
+  sem caminho entre elas. (`notas/briefs/camarim.md`, "Direção escolhida".)
