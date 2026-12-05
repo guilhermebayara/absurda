@@ -25,6 +25,7 @@
     "icones": "node scripts/icones.mjs",
     "confere:contraste": "node scripts/confere-contraste.mjs",
     "confere:foco": "node scripts/confere-foco.mjs",
+    "confere:destaque": "node scripts/confere-destaque.mjs",
     "mede:leveza": "node scripts/desempenho/mede.mjs",
     "confere:camarim": "node scripts/confere-camarim.mjs"
   },

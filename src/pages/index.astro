@@ -21,7 +21,8 @@ import { numeros, lineup, cidades, palco, idade } from '../lib/historia';
 const { proximos, passados } = await getEventos();
 const [destaque, ...outros] = proximos;
 // Na Home entram o destaque e até mais três.
-const seguintes = outros.slice(0, 3);
+const limiteSeguintes = 3;
+const seguintes = outros.slice(0, limiteSeguintes);
 const todosOsProjetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
 // No índice da Home entram os projetos em atividade. Adormecidos e independentes aparecem
 // depois, menores, para não se confundirem com o que está na agenda (pedido do Gui).
@@ -65,31 +66,40 @@ const temaInicial = destaque?.tema ?? TEMAS_DO_SITE[0];
     <p class="lema"><BarraInclinada oculta /><span class="lema-texto"><em>Maior festa pop</em> <em>LGBTQIA+ de MG.</em><br /><em class="solta"><i>{SITE.lema},</i> <i>desde 2009.</i></em></span><BarraInclinada oculta /></p>
   </section>
 
-  {destaque
-    ? <PainelEvento evento={destaque} destaque />
-    : (
-      <section class="secao">
-        <p class="t-grande">Nenhuma data anunciada no momento.</p>
-        <p class="t-apoio" style="margin-top:1.5rem">As próximas aparecem aqui assim que os ingressos abrirem. Até lá, a gente se fala pelo <a href={SITE.redes.instagram}>Instagram</a>.</p>
+  <div data-agenda-home={destaque ? atributo(TEMAS_DO_SITE[0]) : undefined}>
+    {destaque && (
+      <div data-paineis>
+        <PainelEvento evento={destaque} destaque />
+        {seguintes.length === 1 && <PainelEvento evento={seguintes[0]} selo />}
+      </div>
+    )}
+    <section class="secao" data-agenda-vazia hidden={!!destaque}>
+      <p class="t-grande" tabindex="-1">Nenhuma data anunciada no momento.</p>
+      <p class="t-apoio" style="margin-top:1.5rem">As próximas aparecem aqui assim que os ingressos abrirem. Até lá, a gente se fala pelo <a href={SITE.redes.instagram}>Instagram</a>.</p>
+    </section>
+
+    <!-- Com dois ou mais seguintes, uma fila de até três cartões. Os demais só aparecem quando
+         abre lugar na fila. Cada futuro também tem um painel, com as capas inertes até a troca. -->
+    {seguintes.length > 1 && (
+      <section class="seguintes" aria-labelledby="t-seguintes">
+        <h2 id="t-seguintes" class="titulo-secao" data-anima="sobe">Próximas datas</h2>
+        <p class="seguintes-agenda"><Botao href="/agenda" tipo="linha">Agenda completa<span class="so-largo"> e eventos passados</span></Botao></p>
+        <div class="seguintes-fila" style={`--n:${seguintes.length}`}>
+          {seguintes.map((e) => <CartaoEvento evento={e} />)}
+        </div>
       </section>
     )}
 
-  <!-- Depois do destaque, os próximos em cartões compactos, lado a lado.
-       Se houver só mais um, ele continua no bloco grande. -->
-  {seguintes.length === 1 && <PainelEvento evento={seguintes[0]} />}
-  {seguintes.length > 1 && (
-    <section class="seguintes" aria-labelledby="t-seguintes">
-      <h2 id="t-seguintes" class="titulo-secao" data-anima="sobe">Próximas datas</h2>
-      <p class="seguintes-agenda"><Botao href="/agenda" tipo="linha">Agenda completa<span class="so-largo"> e eventos passados</span></Botao></p>
-      <div class="seguintes-fila" style={`--n:${seguintes.length}`}>
-        {seguintes.map((e) => <CartaoEvento evento={e} />)}
-      </div>
-    </section>
-  )}
-
-  {proximos.length > 0 && seguintes.length < 2 && (
-    <p class="ver-agenda"><Botao href="/agenda" tipo="linha">Agenda completa e eventos passados</Botao></p>
-  )}
+    {destaque && (
+      <p class="ver-agenda" hidden={seguintes.length > 1}><Botao href="/agenda" tipo="linha">Agenda completa e eventos passados</Botao></p>
+    )}
+    {outros.length > 1 && outros.map((evento, i) => (
+      <template data-painel>
+        <PainelEvento evento={evento} destaque prioridade={false} />
+        {i >= limiteSeguintes && <CartaoEvento evento={evento} />}
+      </template>
+    ))}
+  </div>
 
   <!-- Daqui para baixo a página fica num único tema do site, sorteado a cada visita. -->
   <div data-tema="sorteio" data-reserva={atributo(TEMAS_DO_SITE[0])}>
@@ -167,6 +177,10 @@ const temaInicial = destaque?.tema ?? TEMAS_DO_SITE[0];
 </Base>
 
 <script>
+  import { acompanharAgenda } from '../scripts/agenda-home';
+
+  acompanharAgenda();
+
   // Janela da rua: a foto desliza um pouco mais devagar que a página.
   const ruas = [...document.querySelectorAll<HTMLElement>('[data-paralaxe]')];
   if (ruas.length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -236,6 +250,7 @@ const temaInicial = destaque?.tema ?? TEMAS_DO_SITE[0];
   /* O atalho para a agenda pertence ao grupo dos cartões: fica na linha do título,
      alinhado à borda direita da fila. No celular desce para depois dos cartões. */
   .seguintes { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: var(--e-3); padding: var(--e-4) var(--margem) var(--e-5); }
+  .seguintes[hidden] { display: none; }
   .seguintes .titulo-secao { margin-bottom: 0; }
   .seguintes-agenda { justify-self: end; }
   .seguintes-fila { grid-column: 1 / -1; margin-top: var(--e-3); }
