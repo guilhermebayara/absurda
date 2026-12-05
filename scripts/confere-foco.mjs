@@ -117,26 +117,16 @@ function medir({ recemVisitados }) {
     ? trecho.dataset.temaLista?.split(';') ?? (trecho.dataset.tema === 'sorteio' ? sorteio : [trecho.dataset.tema])
     : [...sorteio, ...fixos];
   const validar = (lista) => [...new Set(lista)].filter(t => /^#[\da-f]+\|#[\da-f]+\|#[\da-f]+$/i.test(t));
-  // O palco do Camarim tem fundo opaco e substitui todas as cores do tema da página.
-  const raizTemas = alvo.closest('#amostras-das-pecas, [data-palco]') ? [inicial] : validar(temas);
+  // No Camarim, tudo veste o tema escolhido no seletor: a lista do sorteio traz todos eles.
+  const raizTemas = validar(temas);
   if (!raizTemas.length) raizTemas.push(inicial);
 
   const cartaz = alvo.closest('.cartaz[data-cores]');
-  const amostras = alvo.closest('#amostras-das-pecas');
-  const prova = alvo.closest('[data-palco]');
-  const local = cartaz ?? amostras ?? prova;
+  const local = cartaz;
   const antes = local?.style.cssText;
   const opcoes = cartaz ? validar(cartaz.dataset.cores.split(';')).map(tema => ({
     tema, estilo: Object.fromEntries(tema.split('|').map((cor, i) => [['--f', '--t', '--d'][i], cor])),
-  })) : amostras ? [...document.querySelectorAll('[data-tema-pecas] option')].map(opcao => {
-    const estilo = Object.fromEntries(opcao.value.split(';').map(v => v.split(':')));
-    const tema = vars.map(v => estilo['--amostra-' + v.slice(2)]).join('|');
-    return { tema, estilo };
-  }) : prova ? [...document.querySelectorAll('.fita input[data-cores]')].map(({ dataset }) => {
-    const cores = JSON.parse(dataset.cores);
-    const estilo = Object.fromEntries(Object.entries(cores).map(([v, cor]) => ['--' + v, cor]));
-    return { tema: vars.map(v => estilo[v]).join('|'), estilo };
-  }) : [{ tema: '', estilo: {} }];
+  })) : [{ tema: '', estilo: {} }];
 
   // O Safari recebe um retoque de um quadro no fundo do html. Congela a passagem entre temas
   // pelo fundo assentado, que vem de --fundo como no resto da visita.
@@ -202,7 +192,8 @@ try {
         await pg.goto(origem + rota, { waitUntil: 'load' });
         await pg.evaluate(() => document.fonts.ready);
         await pg.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
-        if (rota === '/camarim') await pg.locator('details.paleta').evaluateAll(es => es.forEach(e => { e.open = true; }));
+        // No Camarim, as gavetas (paletas, versões, peças) abrem uma de cada vez: aqui abrem todas.
+        if (rota.startsWith('/camarim')) await pg.locator('details').evaluateAll(es => es.forEach(e => { e.removeAttribute('name'); e.open = true; }));
         if (!await percorrer(pg, contexto)) throw new Error('Nenhum elemento recebeu foco por Tab.');
         const abre = pg.locator('.menu-abre');
         if (await abre.isVisible()) {

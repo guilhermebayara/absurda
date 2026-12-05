@@ -1,0 +1,43 @@
+---
+// Capítulo Peças: cada componente do site montado com o próprio código e dados de exemplo, no tema
+// que veste o camarim (o seletor da barra). As peças abrem uma de cada vez.
+import Capitulo from './Capitulo.astro';
+import PecasNoTema from './PecasNoTema.astro';
+import { paletas } from '../../../../scripts/cores-temas.mjs';
+import { grupos } from './grupos';
+
+const tema = paletas.find(paleta => paleta.id === 'TEMAS_DO_SITE')!.temas[0];
+---
+<Capitulo id="pecas" abre="Cada peça do site montada com o mesmo componente que as páginas usam, com nome, data e capa de exemplo. Abra uma: os estados funcionam de verdade, com ponteiro, toque ou Tab.">
+  <div class="topo-pecas">
+    <nav class="grupos" aria-label="Grupos de peças">
+      {grupos.map(({ id, nome }) => <a href={'#pecas-' + id}>{nome}</a>)}
+    </nav>
+    <p class="t-pequeno">As amostras vestem o tema do camarim: <span data-tema-nome>{tema.nome}</span>. <button type="button" class="botao-p" data-abre-temas aria-haspopup="dialog" hidden>Trocar</button></p>
+  </div>
+  <div id="amostras-das-pecas">
+    <PecasNoTema tema={tema} id="amostra" />
+  </div>
+  <Fragment slot="regras">
+    <li>Objeto que imita coisa física (crachá, pulseira, adesivo) é sempre sólido: superfície invertida ou o par vivo, nunca a cor da página.</li>
+    <li>Crachá da @bsurda: o número sai da conta de <code>src/lib/pessoas.ts</code>. Crachá da WIG: tudo medido pela largura dele, em cqw.</li>
+    <li>Cartão de evento mantém a capa em 16:9 e recorta no centro. O painel da Home guarda o desenho em pé para capa em retrato.</li>
+    <li>Peça nova entra aqui, dentro de <code>Amostra</code>, com uma linha de uso. O <code>confere:camarim</code> falha se faltar.</li>
+  </Fragment>
+</Capitulo>
+<script>
+  // Link para uma peça (#amostra-..., ou um grupo): abre a peça antes de rolar.
+  const abrir = () => {
+    const alvo = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const peca = alvo?.closest('details.amostra');
+    if (peca && !(peca as HTMLDetailsElement).open) { (peca as HTMLDetailsElement).open = true; alvo!.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', abrir);
+  abrir();
+</script>
+<style>
+  .topo-pecas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); margin-bottom: var(--e-3); }
+  .grupos { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.06em; }
+  .grupos a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .topo-pecas .t-pequeno { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+</style>

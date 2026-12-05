@@ -553,3 +553,12 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   cores do site são as recomendadas para uso; o camarim segue oculto; os ícones de rede ficam fora do
   download da família. Por quê: a separação por dono do conteúdo deixou as duas partes sem se conhecer e
   sem caminho entre elas. (`notas/briefs/camarim.md`, "Direção escolhida".)
+- **2026-12-05, camarim construído: Arara, Manual e Espelho (ABS-26).** O `/camarim` vira três páginas
+  pelo que a pessoa veio fazer: a Arara (pegar logo, cores e fonte), o Manual (as regras em leitura
+  corrida) e o Espelho (tokens, contraste, tipo, espaço, movimento e peças), com uma barra comum e um
+  seletor de tema só. Da proposta B ficam a folha por item, a busca e a peça que abre uma de cada vez; da
+  ABS-20, o pacote `.zip`, o rótulo de download e o caminho dos endereços antigos. O capítulo "O que falta
+  definir" e os "a definir" espalhados saem: cada capítulo do Manual fecha com "Na próxima edição". A
+  tabela de contraste volta a formar colunas no desktop. Por quê: é o conceito que o Gui escolheu depois
+  da ABS-24, e quem chega pela Arara pega a logo principal na primeira tela do celular sem baixar o resto.
+  (CLAUDE.md, "Camarim"; `notas/briefs/camarim.md`, "Conceito escolhido".)

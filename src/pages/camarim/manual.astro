@@ -1,0 +1,10 @@
+---
+// Camarim, o Manual: as regras da marca (CLAUDE.md, "Camarim"). Conteúdo em
+// src/components/camarim/manual/.
+import Camarim from '../../components/camarim/comum/Camarim.astro';
+import Manual from '../../components/camarim/manual/Manual.astro';
+import { capitulos } from '../../components/camarim/manual/capitulos';
+---
+<Camarim lugar="manual" descricao="As regras da marca da @bsurda." apoio="As regras da marca da @bsurda, do jeito que estão hoje. O que ainda falta decidir aparece no fim de cada capítulo." capitulos={capitulos}>
+  <Manual />
+</Camarim>

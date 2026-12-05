@@ -1,0 +1,10 @@
+---
+// Camarim, o Espelho: tokens, contraste e as peças do site (CLAUDE.md, "Camarim"). Conteúdo em
+// src/components/camarim/espelho/.
+import Camarim from '../../components/camarim/comum/Camarim.astro';
+import Espelho from '../../components/camarim/espelho/Espelho.astro';
+import { capitulos } from '../../components/camarim/espelho/capitulos';
+---
+<Camarim lugar="espelho" descricao="O sistema visual do site da @bsurda: tokens, contraste e peças." apoio="O sistema que monta o site, no tema que você escolher: os tokens, o contraste de cada par e cada peça com o endereço dela no código." capitulos={capitulos}>
+  <Espelho />
+</Camarim>

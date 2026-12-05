@@ -158,6 +158,12 @@ async function trabalhar() {
     const pg = await ctx.newPage();
     try {
       await pg.goto(`${origem}${p}`, { waitUntil: 'load' });
+      // No Camarim, as gavetas (paletas, versões, peças) abrem uma de cada vez: aqui abrem todas, e as
+      // fichas das folhas ficam à vista como ficam sem JavaScript.
+      if (p.startsWith('/camarim')) await pg.evaluate(() => {
+        for (const e of document.querySelectorAll('details')) { e.removeAttribute('name'); e.open = true; }
+        document.documentElement.classList.remove('js');
+      });
       await pg.waitForTimeout(300);
       for (const m of await pg.evaluate(medir, { enfeite: ENFEITE.join(', '), fora: FORA.join(', ') })) {
         const r = m.razao.toFixed(2).replace('.', ',');

@@ -1,0 +1,291 @@
+---
+// A Arara: o lugar de pegar a logo, as cores e a fonte (CLAUDE.md, "Camarim"). Cada item abre uma
+// folha com o que levar, a regra e o nome no código. A busca acha qualquer item pelo nome.
+// Item novo (versão de logo, tinta, fonte e, com a ABS-19, a família de ícones): uma linha no dado,
+// um cartão com data-busca e a ficha correspondente no fim, em "Fichas".
+import { FONTE, PACOTE, TINTAS, blocos, logos, paraBusca } from '../comum/dados';
+import { dois, razaoEntre, nivelTexto } from '../../../../scripts/cores-temas.mjs';
+
+const [principal] = logos;
+const tela = principal.arquivos.escura[0];
+const grupos = [
+  { id: 'principais', nome: 'Principais', texto: 'As duas de uso real.', itens: logos.filter(({ grupo }) => grupo === 'principal') },
+  { id: 'alternativas', nome: 'Alternativas', texto: 'Para cenários específicos. Nunca substituem as principais.', itens: logos.filter(({ grupo }) => grupo === 'alternativa') },
+];
+const decimal = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ');
+const entreAsTintas = razaoEntre(TINTAS[0].codigo, TINTAS[1].codigo);
+const [doSite, ...outras] = blocos;
+// Dados de cada tema para montar a folha no navegador: a folha dos temas não pesa no HTML.
+const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas }) =>
+  temas.map(tema => [tema.id, { nome: tema.nome, paleta: nome, codigo: id, onde, fundo: tema.fundo, texto: tema.texto, destaque: tema.destaque }])));
+---
+<section class="cap destaque-cap" aria-label="A logo principal">
+  <div class="logo-destaque">
+    <a class="papel papel-escura" href={'#' + principal.ancora} data-ficha={principal.ancora}>
+      <img src={`/marca/absurda_${principal.id}.svg`} width={Math.round(principal.largura)} height={Math.round(principal.altura)} alt="Logo da @bsurda, versão Completo, na cor escura" fetchpriority="high" />
+      <span class="so-leitor">Ficha da versão Completo</span>
+    </a>
+    <div class="acoes">
+      <a class="botao-p cheio" href={tela.href} download data-medida={tela.medida}>Baixar PNG <span class="leve">· {tela.medida}, {tela.uso}</span></a>
+      <a class="botao-p" href={'#' + principal.ancora} data-ficha={principal.ancora}>Todos os formatos</a>
+    </div>
+  </div>
+</section>
+
+<div class="cap busca" role="search" data-busca-caixa hidden>
+  <label for="busca-arara" class="etiqueta">Procurar na arara</label>
+  <input id="busca-arara" type="search" placeholder="Arroba, vinho, Urbanist…" autocomplete="off" spellcheck="false" />
+  <p class="t-pequeno" aria-live="polite" data-busca-conta></p>
+</div>
+
+<section class="cap" id="logo" aria-labelledby="logo-titulo" data-grupo-busca>
+  <h2 id="logo-titulo" class="titulo-secao cap-titulo"><span class="num">01</span>Logo</h2>
+  <p class="t-apoio">Seis desenhos, cada um na cor escura e na branca. Toque num deles para baixar.</p>
+  {grupos.map(({ id, nome, texto, itens }) => (
+    <div class="grupo-logo" data-grupo-busca>
+      <h3 class="sub">{nome}</h3>
+      <p class="grupo-texto">{texto}</p>
+      <ul class:list={['logos', 'logos-' + id]}>
+        {itens.map(({ id: arquivo, nome: nomeVersao, ancora, largura, altura }) => (
+          <li data-busca={paraBusca(`logo ${nomeVersao} ${nome} marca`)}>
+            <a class="logo-cartao" href={'#' + ancora} data-ficha={ancora}>
+              <span class="papel papel-escura"><img src={`/marca/absurda_${arquivo}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt="" loading="lazy" /></span>
+              <span class="logo-nome">{nomeVersao}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <a class="pacote" href={PACOTE.href} download data-busca={paraBusca('logo pacote zip todas as versoes')}>
+    <strong>Tudo num arquivo</strong>
+    <span>ZIP · {PACOTE.medida} · pra guardar</span>
+  </a>
+</section>
+
+<section class="cap" id="cores" aria-labelledby="cores-titulo" data-grupo-busca>
+  <h2 id="cores-titulo" class="titulo-secao cap-titulo"><span class="num">02</span>Cores</h2>
+  <p class="t-apoio">As cores do site são as recomendadas pra qualquer peça. A logo tem as duas tintas dela.</p>
+
+  <div data-grupo-busca>
+    <h3 class="sub">Tintas da logo</h3>
+    <ul class="tintas">
+      {TINTAS.map(({ id, nome, codigo, papel }) => (
+        <li class="tinta" style={`background:${codigo};color:${papel};--texto:${papel};--fundo:${codigo}`} data-busca={paraBusca(`cor tinta ${nome} logo ${codigo}`)}>
+          <p class="tinta-nome">{nome}</p>
+          <div class="tinta-pe">
+            <button type="button" class="botao-p so-copia" data-copiar={codigo}><code data-copiado>{codigo}</code></button>
+            <code class="sem-copia">{codigo}</code>
+            <a class="botao-p" href={'#cor-' + id} data-ficha={'cor-' + id}>Ficha</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div data-grupo-busca>
+    <h3 class="sub">Temas do site</h3>
+    <p class="grupo-texto">Cada tema tem fundo, texto e destaque. Toque num tema para copiar as cores.</p>
+    <ul class="temas" id={doSite.ancora}>
+      {doSite.temas.map((tema) => (
+        <li class="tema-cartao" id={tema.id} style={`--fundo:${tema.fundo};--texto:${tema.texto};--destaque:${tema.destaque};background:${tema.fundo};color:${tema.texto}`} data-busca={paraBusca(`cor tema ${tema.nome} ${doSite.nome} ${tema.fundo} ${tema.texto} ${tema.destaque}`)}>
+          <p class="tema-nome">{tema.nome}</p>
+          <p class="tema-hex"><code>{tema.fundo}</code> <code>{tema.texto}</code> <code>{tema.destaque}</code></p>
+          <button type="button" class="cobre" data-tema-ficha={tema.id} hidden><span class="so-leitor">Cores do tema {tema.nome}</span></button>
+        </li>
+      ))}
+    </ul>
+    {outras.map(({ nome, onde, ancora, temas }) => (
+      <details class="paleta" name="paleta" id={ancora} data-grupo-busca>
+        <summary>
+          <span class="paleta-nome">{nome}</span>
+          <span class="etiqueta">{temas.length} temas</span>
+          <span class="paleta-fita" aria-hidden="true">{temas.map(t => <i style={`background:${t.fundo};border-color:${t.destaque}`}></i>)}</span>
+        </summary>
+        <p class="grupo-texto">{onde}</p>
+        <ul class="temas">
+          {temas.map((tema) => (
+            <li class="tema-cartao" id={tema.id} style={`--fundo:${tema.fundo};--texto:${tema.texto};--destaque:${tema.destaque};background:${tema.fundo};color:${tema.texto}`} data-busca={paraBusca(`cor tema ${tema.nome} ${nome} ${tema.fundo} ${tema.texto} ${tema.destaque}`)}>
+              <p class="tema-nome">{tema.nome}</p>
+              <p class="tema-hex"><code>{tema.fundo}</code> <code>{tema.texto}</code> <code>{tema.destaque}</code></p>
+              <button type="button" class="cobre" data-tema-ficha={tema.id} hidden><span class="so-leitor">Cores do tema {tema.nome}</span></button>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </div>
+</section>
+
+<section class="cap" id="fonte" aria-labelledby="fonte-titulo" data-grupo-busca>
+  <h2 id="fonte-titulo" class="titulo-secao cap-titulo"><span class="num">03</span>Fonte</h2>
+  <p class="t-apoio">Uma família só, do corpo ao título.</p>
+  <a class="fonte-cartao" href="#fonte-urbanist" data-ficha="fonte-urbanist" data-busca={paraBusca(`fonte tipo letra ${FONTE.nome}`)}>
+    <span class="fonte-amostra">Pista</span>
+    <span class="fonte-nome">{FONTE.nome}</span>
+    <span class="fonte-pesos">Pesos {FONTE.pesos.join(', ')}</span>
+  </a>
+</section>
+
+<p class="cap busca-vazia t-apoio" data-busca-vazia hidden>Nada com esse nome na arara. Tente "logo", "cor" ou o nome de um tema.</p>
+
+<section class="fichas" aria-labelledby="fichas-titulo">
+  <h2 id="fichas-titulo" class="sub">Fichas</h2>
+  {logos.map(({ id, nome, grupo, desenho, ancora, largura, altura, arquivos, componente }) => (
+    <article class="ficha-item" id={ancora}>
+      <h3>{nome}</h3>
+      <p>{desenho} {grupo === 'principal' ? 'Uma das duas principais.' : 'Alternativa.'}</p>
+      <div class="pranchas">
+        {TINTAS.map(({ id: tinta, nome: nomeTinta, papel }) => (
+          <div class="prancha">
+            <span class="papel" style={`background:${papel}`}><img src={`/marca/absurda_${id}${tinta === 'branca' ? '_branco' : ''}.svg`} width={Math.round(largura)} height={Math.round(altura)} alt={`${nome}, na cor ${nomeTinta.toLowerCase()}`} loading="lazy" /></span>
+            <div class="parte">
+              <h4>{nomeTinta}</h4>
+              <div class="baixar">
+                {arquivos[tinta].map(({ formato, medida, uso, href }) => (
+                  <a href={href} download data-medida={medida}><strong>{formato}</strong><span>{medida}</span><span class="uso">{uso}</span></a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="parte">
+        <h4>Tudo junto</h4>
+        <div class="baixar"><a href={PACOTE.href} download><strong>ZIP</strong><span>{PACOTE.medida}</span><span class="uso">pra guardar</span></a></div>
+      </div>
+      <div class="parte">
+        <h4>Regra</h4>
+        <p>{grupo === 'principal' ? 'Completo e Arroba são as versões de uso real.' : 'As alternativas entram em cenários específicos e nunca substituem as principais.'} <a href="/camarim/manual#logo">O que o manual diz da logo</a>.</p>
+      </div>
+      <div class="parte">
+        <h4>No código</h4>
+        <p><code>public/marca/absurda_{id}.svg</code>, proporção {decimal(largura / altura)}:1.{componente && <> No site, desenhada em <code>src/components/{componente}.astro</code>.</>}</p>
+      </div>
+    </article>
+  ))}
+  {TINTAS.map(({ id, nome, codigo }) => (
+    <article class="ficha-item" id={'cor-' + id}>
+      <h3>Tinta {nome.toLowerCase()}</h3>
+      <div class="parte">
+        <h4>Pegar</h4>
+        <button type="button" class="cor-linha" data-copiar={codigo}><i style={`background:${codigo}`} aria-hidden="true"></i><span><b>HEX</b> <code>{codigo}</code></span><span class="acao" data-copiado>Copiar</span></button>
+        <button type="button" class="cor-linha" data-copiar={rgb(codigo)}><i style={`background:${codigo}`} aria-hidden="true"></i><span><b>RGB</b> <code>{rgb(codigo)}</code></span><span class="acao" data-copiado>Copiar</span></button>
+      </div>
+      <div class="parte">
+        <h4>Regra</h4>
+        <p>{id === 'branca' ? 'O branco da marca é #f5f5f5, e não o branco puro.' : 'A escura é a cor dos arquivos sem sufixo.'} Uma tinta sobre a outra dá {dois(entreAsTintas)}:1, {nivelTexto(entreAsTintas)}.</p>
+      </div>
+      <div class="parte">
+        <h4>No código</h4>
+        <p>Os arquivos <code>absurda_*{id === 'branca' ? '_branco' : ''}.svg</code> de <code>public/marca/</code>.</p>
+      </div>
+    </article>
+  ))}
+  <article class="ficha-item" id="fonte-urbanist">
+    <h3>{FONTE.nome}</h3>
+    <p class="fonte-amostra-ficha">A pista acende às 23h.</p>
+    <div class="parte">
+      <h4>Pegar</h4>
+      <div class="baixar"><a href={FONTE.href}><strong>Link</strong><span>Google Fonts, gratuita</span><span class="uso">baixar</span></a></div>
+      <button type="button" class="cor-linha so-copia" data-copiar={FONTE.nome}><i class="letra" aria-hidden="true">Aa</i><span><b>Nome</b> {FONTE.nome}</span><span class="acao" data-copiado>Copiar</span></button>
+    </div>
+    <div class="parte">
+      <h4>Regra</h4>
+      <p>O site usa os pesos {FONTE.pesos.join(', ')}. O peso e a caixa alta fazem a hierarquia. <a href="/camarim/manual#tipografia">O que o manual diz da fonte</a>.</p>
+    </div>
+    <div class="parte">
+      <h4>No código</h4>
+      <p><code>@fontsource-variable/urbanist</code>, carregada em <code>src/layouts/Base.astro</code>. Família: <code>var(--fonte)</code>.</p>
+    </div>
+  </article>
+</section>
+
+<script type="application/json" id="arara-temas" set:html={JSON.stringify(temasDaFolha)} />
+
+<script>
+  import { iniciarArara } from './arara';
+  iniciarArara();
+</script>
+
+<style>
+  .destaque-cap { padding-top: var(--e-3); }
+  .logo-destaque { display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); align-items: end; gap: var(--e-2) var(--e-3); }
+  .papel { position: relative; display: block; border-radius: clamp(0.75rem, 1.6vw, 1.25rem); }
+  .papel-escura { background: #f5f5f5; }
+  .papel img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
+  .logo-destaque .papel { aspect-ratio: 3 / 1; }
+  .logo-destaque .papel img { inset: 12% 8%; width: 84%; height: 76%; }
+  .logo-destaque .papel:focus-visible { outline-offset: 3px; }
+  .acoes { display: grid; gap: 0.6rem; }
+  .acoes .botao-p { justify-content: flex-start; min-height: 3rem; font-size: 0.9375rem; }
+  .leve { font-weight: 600; }
+
+  .busca { display: grid; gap: 0.5rem; padding-top: var(--e-4); }
+  .busca[hidden] { display: none; }
+  .busca input { width: 100%; max-width: 30rem; min-height: 3rem; padding: 0.6rem 1rem; border: 1.5px solid var(--texto); border-radius: 99rem; background: var(--fundo); color: var(--texto); font: inherit; font-size: 1rem; font-weight: 600; }
+  .busca input::placeholder { color: var(--suave); opacity: 1; }
+  .busca-vazia[hidden] { display: none; }
+
+  .grupo-texto { max-width: 38em; margin-bottom: var(--e-2); color: var(--suave); }
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12rem), 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+  .logos-principais { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo-cartao { display: grid; gap: 0.5rem; text-decoration: none; }
+  .logo-cartao .papel { aspect-ratio: 4 / 3; }
+  .logos-principais .papel { aspect-ratio: 16 / 9; }
+  .logo-nome { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .logo-cartao:focus-visible { outline-offset: 4px; }
+  @media (hover: hover) { .logo-cartao:hover .logo-nome { color: var(--destaque-texto); } }
+  .pacote { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-top: var(--e-3); padding: 1rem 1.25rem; border: 1.5px solid var(--texto); border-radius: clamp(0.75rem, 1.6vw, 1.25rem); text-decoration: none; }
+  .pacote strong { font-size: 1.0625rem; font-weight: 800; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+  .tintas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); }
+  .tinta { display: grid; align-content: space-between; gap: var(--e-3); min-height: 11rem; padding: clamp(1rem, 2.4vw, 1.75rem); border-radius: clamp(1rem, 2.4vw, 1.75rem); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
+  .tinta-nome { font-size: var(--t-4); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; text-transform: uppercase; }
+  .tinta-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .tinta-pe code { font: inherit; font-weight: 800; font-variant-numeric: tabular-nums; }
+  :global(html.copia) .sem-copia { display: none; }
+
+  .temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: 0.6rem; }
+  .tema-cartao { position: relative; display: grid; align-content: space-between; gap: 0.75rem; min-height: 6.5rem; padding: 0.85rem 0.9rem; border-radius: 0.9rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); scroll-margin-top: 8rem; }
+  .tema-cartao::after { content: ''; position: absolute; right: 0.9rem; top: 0.85rem; width: 0.4rem; height: 1.35rem; background: var(--destaque); transform: skewX(26.5deg); }
+  .tema-nome { padding-right: 1.5rem; font-size: 1rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+  .tema-hex { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tema-hex code { font: inherit; }
+  .cobre { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+  .cobre[hidden] { display: none; }
+  .cobre:focus-visible { outline-offset: -5px; }
+  @media (hover: hover) { .tema-cartao:has(.cobre:hover) .tema-nome { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+
+  .paleta { margin-top: var(--e-2); border-top: 1px solid var(--linha); }
+  .paleta:last-of-type { border-bottom: 1px solid var(--linha); }
+  .paleta summary { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0.5rem 1rem; min-height: 3.5rem; padding-block: 0.75rem; cursor: pointer; }
+  .paleta-nome { font-size: var(--t-3); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .paleta-fita { display: flex; height: 1.5rem; }
+  .paleta-fita i { flex: 1; border-bottom: 0.3rem solid; }
+  .paleta[open] { padding-bottom: var(--e-3); }
+
+  .fonte-cartao { display: grid; gap: 0.25rem; max-width: 30rem; padding: clamp(1rem, 2.4vw, 1.75rem); border-radius: clamp(1rem, 2.4vw, 1.75rem); background: var(--texto); color: var(--fundo); text-decoration: none; }
+  .fonte-cartao:focus-visible { outline-color: var(--fundo); outline-offset: -6px; }
+  .fonte-amostra { font-size: clamp(3.5rem, 12vw, 6rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+  .fonte-nome { font-size: 1.0625rem; font-weight: 800; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .fonte-pesos { font-size: 0.875rem; font-weight: 600; }
+  .fonte-amostra-ficha { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+
+  .pranchas { display: grid; gap: var(--e-3); }
+  .prancha { display: grid; gap: var(--e-1); }
+  .prancha .papel { aspect-ratio: 5 / 2; }
+  .prancha .papel img { inset: 12%; width: 76%; height: 76%; }
+  .letra { display: grid; place-items: center; font-style: normal; font-weight: 800; }
+
+  [data-busca][hidden], [data-grupo-busca][hidden] { display: none; }
+
+  @media (max-width: 720px) {
+    .logo-destaque { grid-template-columns: minmax(0, 1fr); }
+    .acoes { grid-template-columns: minmax(0, 1fr); }
+    .tintas { grid-template-columns: minmax(0, 1fr); }
+    .tinta { min-height: 0; }
+    .temas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

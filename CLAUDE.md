@@ -231,11 +231,11 @@ novo que o checklist deva olhar entra em `notas/manutencao.md` no mesmo PR.
   e não três (com três, o Safari do iPhone ficava sem memória e as palavras piscavam todas
   juntas), então cada grupo precisa ser mais largo que a tela. Também usa o Playwright.
 - `npm run confere:barra`: abre as páginas com barra presa no topo (atalho de anos da Agenda, ano
-  dos Marcos no Sobre) num iPhone emulado, no Chromium e no WebKit, e mede a barra a cada quadro.
+  dos Marcos no Sobre, barra das três páginas do Camarim) num iPhone emulado, no Chromium e no WebKit, e mede a barra a cada quadro.
   Falha se a barra sair do alto da tela na rolagem ou ao tocar num ano do atalho, se o trajeto
   dela usar a altura da tela, se algo animar por tempo dentro dela enquanto a página rola, se a
-  fila de anos deixar de ser arrastável, se o toque não levar ao ano ou se houver `sticky` ou
-  `fixed` no toque. Nos Marcos do Sobre, rola de 120 em 120 px em 375 x 667, 375 x 812 e 393 x 852 e falha
+  fila de anos (a lista marcada com `data-fila`) deixar de ser arrastável, se o toque não levar ao
+  ano ou se houver `sticky` ou `fixed` no toque. Nos Marcos do Sobre, rola de 120 em 120 px em 375 x 667, 375 x 812 e 393 x 852 e falha
   se o ano da barra não for o do grupo de marcos logo abaixo dela (fora o instante em que o ano vira).
   Precisa também do WebKit (`npx playwright install --with-deps webkit`), que é quem mostra
   o pulo do toque. A barra de endereço do Safari e a rolagem com inércia só se conferem no iPhone.
@@ -369,36 +369,70 @@ projetos vivos, da altura dos adormecidos e ao lado deles no desktop (nunca maio
 
 ## Camarim
 
-- `/camarim` é estático, com `noindex`, fora do sitemap e sem links de outras páginas. Desenho da ABS-5
-  (27 nov 2026): abre como as páginas internas (título gigante com eco e frase de apoio) e um índice em
-  dois cartões sólidos, um por parte. Cada parte começa com uma faixa, o título gigante com eco embaixo
-  (como "Já rolou" na Agenda) e a lista dos seus capítulos. Capítulo é uma `.secao` com `titulo-secao`
-  numerado, uma frase em `t-apoio`, o conteúdo e as regras no fim, com a barra inclinada na frente.
-- **Duas partes, duas pastas.** `src/pages/camarim.astro` só abre a página e monta o índice. A Marca
-  mora em `src/components/camarim/marca/` e o Site em `src/components/camarim/site/`, cada uma com o
-  seu `capitulos.ts`, dados e estilos, sem nada em comum. Para virarem duas páginas, basta mover cada
-  pasta para uma rota. Âncoras: `#marca`, `#site` e as de cada capítulo.
+Construção da ABS-26 (5 dez 2026), no conceito que o Gui escolheu depois da ABS-24
+(`notas/briefs/camarim.md`, "Conceito escolhido").
+
+- **Três páginas, pelo que a pessoa veio fazer.** A **Arara** (`/camarim`) é para pegar: logo, cores e
+  fonte. O **Manual** (`/camarim/manual`) tem as regras da marca em leitura corrida. O **Espelho**
+  (`/camarim/espelho`) é para construir: tokens, contraste, tipo, espaço, movimento e peças. A divisão
+  entre marca e site é nebulosa, não rígida, e o manual não tem cores próprias: as do site são as
+  recomendadas. As três páginas têm `noindex`, ficam fora do sitemap e sem link de outras páginas.
+- **Pastas.** `src/components/camarim/comum/` tem a moldura (`Camarim.astro`: barra, abertura, folha e
+  seletor de tema), os dados comuns (`dados.ts`: lugares, logo, tintas, fonte, temas) e o script comum
+  (`camarim.ts`: copiar, folha, vestir tema). Cada página tem a sua pasta: `arara/`, `manual/` e
+  `espelho/`, cada uma com o seu `capitulos.ts`. As rotas (`src/pages/camarim.astro` e
+  `src/pages/camarim/`) só montam a moldura com o conteúdo.
+- **Barra comum:** os três lugares, o tema e os capítulos da página. Fica no modelo das barras presas
+  (`data-trilho` e `data-barra`): `sticky` só com mouse; no toque, a animação ligada à rolagem.
+- **Um seletor de tema só**, na barra: veste o camarim inteiro e as amostras, e vale nas três páginas
+  durante a visita (`sessionStorage`; `?tema=` também abre num tema). Todos os temas entram na lista do
+  sorteio de `Base.astro` (sem sortear), que é a lista que o `confere:contraste` e o `confere:foco` aplicam.
+- **Folha:** cada item da Arara (versão de logo, tinta, tema, fonte) abre uma folha com três partes, sempre
+  nessa ordem: Pegar, Regra e No código. A folha é um `<dialog>` só por página: recebe o foco ao abrir,
+  fecha com Esc e com toque fora e devolve o foco a quem abriu. O conteúdo de cada folha mora na própria
+  página, em "Fichas" (`article.ficha-item`), e fica à vista sem JavaScript; os temas montam a folha no
+  navegador a partir de um JSON pequeno, e sem JavaScript o cartão já mostra os três códigos.
+- **Peça que abre uma de cada vez:** `<details name="...">` nas paletas da Arara, nas versões e paletas do
+  Manual, nas tabelas de contraste e nas peças do Espelho.
+- **Busca da Arara:** filtra o que já está na página pelo `data-busca` de cada item (sem acento e sem
+  caixa, `paraBusca` em `dados.ts`). Item novo leva `data-busca`; grupo que pode ficar vazio leva
+  `data-grupo-busca`.
 - **Versão de logo:** guarde os SVGs oficiais escuro e branco em `notas/camarim/logo/`, copie para
-  `public/marca/` sem edição e acrescente a versão na lista de `marca/Marca.astro` (nome, categoria e
-  uma frase que descreve o desenho, nunca o uso). O build gera PNGs transparentes de 1000 e 3000 px
-  pelo `scripts/logos-camarim.mjs`, com cache em `node_modules/.astro/absurda-logos`. Uso, área de
-  proteção, tamanho mínimo e o que não fazer ficam em "O que falta definir" até o Gui decidir; cada
-  versão diz "Quando usar: a definir".
-- **Cor e contraste:** tudo sai de `scripts/cores-temas.mjs`, que executa o trecho marcado de
-  `Base.astro`, a mesma conta do `confere:temas`. Lá moram também os nomes de cada par (`USOS`) e de
-  cada paleta (`PALETAS`): paleta ou par novo precisa de nome nos dois. "Provar um tema" e "Comparar um
-  uso" só leem as células da tabela já montada (`site/prova-de-cor.ts`). As seis paletas ficam fechadas
-  por padrão: cada uma tem os cartões dos temas, com as nove cores e o código, e a tabela de contraste
-  (um tema por linha, um par por coluna). No celular a tabela vira uma ficha por tema. A coluna do nome
-  só fica presa com mouse; no toque nada é `sticky`.
-- **Tipo, espaço e movimento** leem as medidas de `Base.astro` no build (`site/base.ts`). Classe de tipo
-  ou token novo entra na lista de `site/Fundamentos.astro`.
-- **Peça nova:** monte o componente em `site/PecasNoTema.astro` dentro de `Amostra`, com os arquivos e
-  uma linha de uso. O seletor de Peças troca o tema de todas as amostras; use as capas de
-  `public/exemplos/` e dados fictícios. Componentes desligados moram em `src/components/guardado/`.
-- **Conferência:** `npm run confere:camarim` lê o HTML depois do build e trava a publicação se
-  falharem o ocultamento, a triagem de nomes e conteúdo privado, os downloads oficiais, as amostras
-  ou as tabelas de contraste (mesma razão, mesma coluna, mesmo nome de uso que o `confere:temas`).
+  `public/marca/` sem edição e acrescente uma linha em `comum/dados.ts` (nome, principal ou alternativa e
+  uma frase que descreve o desenho, nunca o uso). O build gera PNGs transparentes de 1000 e 3000 px e o
+  pacote `/marca/absurda-marca.zip` (pastas por formato) pelo `scripts/logos-camarim.mjs`, com cache em
+  `node_modules/.astro/absurda-logos`. As duas principais vêm antes das alternativas. A ficha mostra só
+  fatos do arquivo; o uso de cada versão é do Gui (GUI-19). Todo link de download diz formato, tamanho e
+  uso, e o de PNG leva `data-medida`.
+- **Cor nova:** tinta da logo em `TINTAS`; tema novo numa paleta de `src/lib/temas.ts`, que a Arara, o
+  Manual e o Espelho leem por `scripts/cores-temas.mjs` (paleta ou par novo precisa de nome em `USOS` e
+  `PALETAS`).
+- **Ícones (ABS-19):** a família entra na Arara como mais um capítulo (`arara/capitulos.ts`), com um
+  cartão por ícone (`data-busca`, link `data-ficha`) e a ficha no fim, em "Fichas" (Pegar, Regra, No
+  código). Se forem muitos, monte a folha no navegador como a dos temas. A regra de uso entra no Manual
+  como capítulo, com a sua linha "Na próxima edição". Os ícones de rede ficam fora do download da família.
+- **"Na próxima edição":** cada capítulo do Manual fecha com o que ele ainda não tem (texto em
+  `manual/capitulos.ts`). Quando o Gui decidir um ponto, a regra entra no capítulo e sai da linha. Não
+  existe "a definir" espalhado nem capítulo de pendências.
+- **Contraste:** tudo sai de `scripts/cores-temas.mjs`, a mesma conta do `confere:temas`. "Provar um tema"
+  mede o tema que veste o camarim e "Comparar um uso" leva a um tema com um toque; os dois só leem as
+  células da tabela já montada (`espelho/prova-de-cor.ts`). Uma tabela por paleta, fechada por padrão. A
+  célula guarda o desenho num `div` e continua célula: nada de `display` em `table`, `tr`, `th` ou `td`
+  (o `confere:camarim` falha). No celular a tabela rola para o lado; a coluna do nome só fica presa com
+  mouse.
+- **Tipo, espaço e movimento** leem as medidas de `Base.astro` no build (`espelho/base.ts`). Classe de
+  tipo ou token novo entra na lista de `espelho/Fundamentos.astro`.
+- **Peça nova:** monte o componente em `espelho/PecasNoTema.astro` dentro de `Amostra`, com os arquivos e
+  uma linha de uso. Use as capas de `public/exemplos/` e dados fictícios. Componentes desligados moram
+  em `src/components/guardado/`.
+- **Endereços antigos:** a Arara leva `#cores-da-marca`, `#a-definir`, `#site`, `#temas` e os capítulos
+  do Site de antes para o lugar novo; âncora que existe na Arara fica nela.
+- **Conferências:** `npm run confere:camarim` lê o HTML das três páginas depois do build e trava a
+  publicação se falharem o ocultamento, a triagem de nomes e conteúdo privado, os downloads oficiais (com
+  a medida anunciada de cada PNG), o pacote `.zip`, as âncoras, a busca, as amostras, as tabelas de
+  contraste (mesma razão, coluna e nome de uso que o `confere:temas`) ou as colunas da tabela. O
+  `confere:barra` mede também a barra do camarim; a fila que rola para o lado é a marcada com `data-fila`.
+  O `confere:foco` e o `confere:contraste` abrem todas as gavetas do camarim e aplicam todos os temas.
 - Capturas da página ficam fora do repositório.
 
 ## Contato (do Gui, 22 nov 2026)
@@ -478,6 +512,11 @@ números de antes estão em `notas/leveza-auditoria.md` (Sessão J); as correç�
     na prévia `homologa`. Cada prévia nomeada tem a sua configuração; ao criar outra, repita. Na base,
     salvar sem "Apply to existing Previews", que pode levar a base (sem o token do Shotgun) para a
     homologação.
+  - Camarim (ABS-26): a busca da Arara só filtra o que já está na página, sem rede e sem índice à
+    parte; a folha é um `<dialog>` por página, que move para dentro a ficha que já está no HTML (os
+    temas montam a folha só ao abrir, de um JSON de três cores por tema, para 49 fichas não pesarem no
+    HTML); o seletor de tema é montado só ao abrir e troca três variáveis, com as outras seis pela conta
+    de `Base.astro`. Nada roda sozinho nem com a rolagem.
   - Chamadas externas no build: a produção (`/estado.json`, guarda), as listas do Shotgun e uma capa
     pequena de cada evento futuro, para as cores. Nada mais (a "segunda imagem" saiu em 23 nov 2026).
 - **Fotos:** toda foto passa por `foto()` (ver "Fotos, ícones e prévia de compartilhamento"),

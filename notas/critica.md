@@ -81,7 +81,7 @@ medida de toques e rolagens até a ação principal.
 | Projetos | Menu | Celular e desktop | Entender o que a @bsurda faz além da festa |
 | Parcerias | Marca ou patrocinador, por indicação | Desktop e celular | Ver o que a @bsurda oferece e mandar mensagem pelo Instagram |
 | Sobre | Menu | Celular, iPhone com WebKit | Conhecer a história (Marcos, Trio, Lugares Improváveis) |
-| Camarim | Link direto mandado pelo Gui ou pelo Ed (fica oculto) | Desktop e celular | Achar a versão da logo, a cor ou a peça do site e baixar o que precisa |
+| Camarim (Arara, Manual e Espelho) | Link direto mandado pelo Gui ou pelo Ed (fica oculto) | Desktop e celular | Na Arara, achar a versão da logo, a cor ou a fonte e baixar; no Manual, ler a regra; no Espelho, conferir o contraste e a peça do site |
 
 Confirmado pelo Gui (27 nov 2026): o Instagram é a origem da maior parte das visitas, e o celular é o aparelho principal.
 
@@ -120,7 +120,7 @@ família de ícones entra com a ABS-19.
 |---|---|
 | O tema de cores é sorteado a cada visita (a lista do sorteio está em `src/lib/temas.ts`) | Identidade do site: a festa muda de cara a cada vez (Gui, 27 nov 2026, ao questionar o relatório do Cursor) |
 | Contato só pelo Instagram, sem e-mail e sem formulário | O contato está pausado (Gui, 22 nov 2026; CLAUDE.md, "Contato") |
-| Regras de uso da logo ficam "a definir" no `/camarim` | Escolha do Gui; cada versão diz "Quando usar: a definir" |
+| Regras de uso da logo ainda não existem no Manual (`/camarim/manual`) | Escolha do Gui; o que falta aparece na linha "Na próxima edição" de cada capítulo, e a ficha de cada versão na Arara mostra só os fatos do arquivo |
 | `/camarim` é oculto (`noindex`, fora do sitemap, sem links) | Material de trabalho da marca e do site, não é página pública |
 | Enfeite pode ousar no contraste (3:1), texto de leitura não (4,5:1) | Regra do Gui; a parede de palavras da Home depende disso |
 | Recorte da capa do evento em 16:9 no cartão | O Gui aceitou o recorte (20 nov 2026) |

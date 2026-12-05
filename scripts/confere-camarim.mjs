@@ -33,7 +33,7 @@ const entidades = (texto) => texto.replace(/&(?:#(x[\da-f]+|\d+)|(nbsp|amp|quot|
   return { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', dollar: '$' }[nome.toLowerCase()];
 });
 
-if (!existsSync(join(dist, 'camarim.html'))) {
+if (!existsSync(join(dist, 'camarim.html')) || !existsSync(join(dist, 'camarim/espelho.html'))) {
   console.error('Falta /camarim no build. Rode npm run build.');
   process.exit(1);
 }
@@ -54,13 +54,13 @@ for (const nome of logos) {
 }
 
 function conferePngs(html) {
+  // Cada link de PNG diz a medida dele (data-medida), e a medida tem de ser a do arquivo.
   const anunciadas = new Map();
-  for (const [versao] of html.matchAll(/<li\b[^>]*\sclass="versao"[^>]*>[\s\S]*?<\/li>/g)) {
-    const medidas = versao.match(/PNG\s+(\d+ × \d+) e (\d+ × \d+) px/);
-    if (!medidas) continue;
-    for (const [, nome, lado] of versao.matchAll(/\shref="\/marca\/([^"]+-(1000|3000)\.png)"/g)) {
-      anunciadas.set(nome, medidas[lado === '1000' ? 1 : 2]);
-    }
+  for (const [tag] of html.matchAll(/<a\b[^>]*\shref="\/marca\/[^"]+-(?:1000|3000)\.png"[^>]*>/g)) {
+    const nome = atributo(tag, 'href').slice('/marca/'.length);
+    const medida = atributo(tag, 'data-medida')?.replace(/ px$/, '');
+    if (anunciadas.has(nome) && anunciadas.get(nome) !== medida) problemas.push(`Duas medidas anunciadas para ${nome}.`);
+    anunciadas.set(nome, medida);
   }
   for (const nome of downloads.filter((nome) => nome.endsWith('.png'))) {
     const arquivo = join(dist, 'marca', nome);
@@ -90,6 +90,47 @@ function conferePngs(html) {
   }
 }
 
+// O pacote: os 36 arquivos da marca, em pastas por formato (scripts/logos-camarim.mjs).
+const PACOTE = '/marca/absurda-marca.zip';
+const pastaNoPacote = (nome) => 'absurda-marca/' + (nome.endsWith('.svg') ? 'svg' : nome.endsWith('-1000.png') ? 'png-1000-tela' : 'png-3000-impressao') + '/' + nome;
+function conferePacote() {
+  const arquivo = join(dist, PACOTE);
+  if (!existsSync(arquivo)) return problemas.push(`Falta o pacote ${PACOTE}.`);
+  const zip = readFileSync(arquivo);
+  const fim = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (fim < 0) return problemas.push(`${PACOTE} não é um ZIP.`);
+  const total = zip.readUInt16LE(fim + 10);
+  let posicao = zip.readUInt32LE(fim + 16);
+  const nomes = [];
+  for (let i = 0; i < total && zip.readUInt32LE(posicao) === 0x02014b50; i++) {
+    const tamanhoNome = zip.readUInt16LE(posicao + 28);
+    nomes.push(zip.toString('utf8', posicao + 46, posicao + 46 + tamanhoNome));
+    posicao += 46 + tamanhoNome + zip.readUInt16LE(posicao + 30) + zip.readUInt16LE(posicao + 32);
+  }
+  const esperados = downloads.map(pastaNoPacote).sort();
+  if (JSON.stringify(nomes.sort()) !== JSON.stringify(esperados)) problemas.push(`${PACOTE} não tem exatamente os ${esperados.length} arquivos da marca, nas pastas por formato.`);
+}
+conferePacote();
+
+// Na tabela de contraste, a célula precisa continuar célula: regra que troca o display de table,
+// tr, th ou td desmonta as colunas (foi o defeito do td { display: grid }).
+function confereColunas(html) {
+  for (const [, href] of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)) {
+    const arquivo = join(dist, href);
+    if (!existsSync(arquivo)) continue;
+    const css = ler(arquivo).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, seletores, corpo] of css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)) {
+      const display = corpo.match(/(?:^|;)\s*display\s*:\s*([^;!]+)/)?.[1].trim();
+      if (!display || /^(table|none|revert|inherit|initial|unset|contents)/.test(display)) continue;
+      for (const seletor of seletores.split(',')) {
+        const ultimo = seletor.trim().split(/[\s>+~]+/).pop() ?? '';
+        if (/^(table|thead|tbody|tr|th|td)(?![\w-])/.test(ultimo)) problemas.push(`${href}: "${seletor.trim()}" troca o display da tabela para ${display}.`);
+      }
+    }
+  }
+  for (const [tag] of html.matchAll(/<(?:table|tr|td|th)\b[^>]*\sstyle="[^"]*display\s*:/g)) problemas.push(`Tabela com display no style: ${tag.slice(0, 60)}.`);
+}
+
 // Um nome artístico pode ser também uma cor. Libere só o nome completo de cada tema.
 const coresComNome = new RegExp(`\\b(?:${temas.map(({ nome }) => normaliza(nome)).sort((a, b) => b.length - a.length).map(escapaRegExp).join('|')})\\b`, 'g');
 const atracoes = JSON.parse(ler('src/data/atracoes.json'));
@@ -106,6 +147,12 @@ const faltamPecas = new Set(
     .map((nome) => relative('src/components', join(pasta, nome)).replace(/\.astro$/, ''))),
 );
 let paginas = 0;
+// As três páginas e as âncoras que cada uma precisa ter (os capítulos, a ficha de cada logo e os temas).
+const ANCORAS = {
+  '/camarim': ['logo', 'cores', 'fonte', 'logo-completo', 'logo-arroba', 'logo-vertical', 'logo-silabas', 'logo-arroba-escrito', 'logo-arroba-escrito-grande', 'cor-escura', 'cor-branca', 'fonte-urbanist', ...temas.map(({ id }) => id)],
+  '/camarim/manual': ['logo', 'cores', 'tipografia', 'voz'],
+  '/camarim/espelho': ['tokens', 'contraste', 'provar-tema', 'comparar-uso', 'tipo', 'espaco', 'movimento', 'pecas'],
+};
 
 for (const arquivo of listarHtml(dist)) {
   const html = ler(arquivo);
@@ -131,29 +178,40 @@ for (const arquivo of listarHtml(dist)) {
 
   const baixaveis = links.filter((tag) => /\sdownload(?:[\s=>]|$)/i.test(tag)).map((tag) => atributo(tag, 'href'));
   for (const href of baixaveis) {
-    if (!href?.startsWith('/marca/') || !downloads.includes(href.slice('/marca/'.length)) || !existsSync(join(dist, href))) problemas.push(`${caminho} aponta para um download ausente.`);
+    if (href === PACOTE) continue;
+    if (!href?.startsWith('/marca/') || !downloads.includes(href.slice('/marca/'.length)) || !existsSync(join(dist, href))) problemas.push(`${caminho} aponta para um download ausente: ${href}.`);
   }
-  problemas.push(...confereTabelas(html).map((problema) => `${caminho} · ${problema}`));
+  for (const id of ANCORAS[caminho] ?? []) {
+    if (!html.includes(`id="${id}"`)) problemas.push(`${caminho}: falta a âncora #${id}.`);
+  }
 
   if (caminho === '/camarim') {
     conferePngs(html);
-    for (const id of ['indice', 'marca', 'site', 'logo', 'cores-da-marca', 'a-definir', 'temas', 'tipo', 'espaco', 'movimento', 'pecas']) {
-      if (!html.includes(`id="${id}"`)) problemas.push(`Falta a âncora #${id}.`);
-    }
-    for (const [, lista] of html.matchAll(/\sdata-pecas="([^"]+)"/g)) {
-      for (const peca of lista.split(' ')) faltamPecas.delete(peca);
-    }
     for (const nome of downloads) {
       if (!baixaveis.includes('/marca/' + nome)) problemas.push(`Falta o download de ${nome}.`);
+    }
+    if (!baixaveis.includes(PACOTE)) problemas.push(`Falta o download de ${PACOTE}.`);
+    // Endereços do Camarim de antes: o script da Arara leva cada um ao lugar novo.
+    for (const antigo of ['cores-da-marca', 'a-definir', 'site', 'temas']) {
+      if (!html.includes(`'${antigo}'`)) problemas.push(`A Arara não leva mais #${antigo} ao lugar novo.`);
+    }
+    const busca = (html.match(/\sdata-busca="/g) ?? []).length;
+    if (busca < logos.length / 2 + 2 + temas.length + 1) problemas.push(`A busca da Arara não cobre todos os itens (${busca}).`);
+  }
+  if (caminho === '/camarim/espelho') {
+    problemas.push(...confereTabelas(html).map((problema) => `${caminho} · ${problema}`));
+    confereColunas(html);
+    for (const [, lista] of html.matchAll(/\sdata-pecas="([^"]+)"/g)) {
+      for (const peca of lista.split(' ')) faltamPecas.delete(peca);
     }
   }
 }
 
 if (faltamPecas.size) problemas.push(`Peças sem amostra: ${[...faltamPecas].join(', ')}.`);
-if (paginas !== 1) problemas.push('O Camarim deve ter uma única página.');
+if (paginas !== Object.keys(ANCORAS).length) problemas.push(`O Camarim deve ter ${Object.keys(ANCORAS).length} páginas: ${Object.keys(ANCORAS).join(', ')}.`);
 
 if (problemas.length) {
   console.error(problemas.join('\n'));
   process.exit(1);
 }
-console.log(`Camarim em ordem: ${paginas} página(s) fora do índice, ${temas.length} temas por página, peças completas, ${logos.length} SVGs oficiais e ${downloads.length} downloads.`);
+console.log(`Camarim em ordem: ${paginas} páginas fora do índice, ${temas.length} temas no Espelho, peças completas, ${logos.length} SVGs oficiais, ${downloads.length} downloads e o pacote.`);

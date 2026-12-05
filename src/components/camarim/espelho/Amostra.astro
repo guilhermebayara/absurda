@@ -1,0 +1,48 @@
+---
+// Uma peça do site em exposição, que abre uma de cada vez: no título, o nome e onde mora no código;
+// aberta, quando se usa e a peça montada com o próprio componente e dados de exemplo, no tema que
+// veste o camarim. O confere:camarim lê data-pecas para saber que todo componente de
+// src/components/ tem amostra.
+interface Props {
+  titulo: string;
+  arquivos: string[];
+  uso: string;
+  id?: string;
+}
+const { titulo, arquivos, uso, id } = Astro.props;
+---
+<details class="amostra" name="peca" id={id} data-pecas={arquivos.join(' ')}>
+  <summary>
+    <span class="nome">{titulo}</span>
+    <code class="onde">src/components/{arquivos[0]}.astro{arquivos.length > 1 && ` +${arquivos.length - 1}`}</code>
+  </summary>
+  <div class="corpo">
+    <div class="ficha">
+      <p>{uso}</p>
+      <ul class="t-pequeno" aria-label="Onde mora">
+        {arquivos.map(arquivo => <li><code>src/components/{arquivo}.astro</code></li>)}
+      </ul>
+    </div>
+    <div class="palco"><slot /></div>
+  </div>
+</details>
+<style>
+  .amostra { border-top: 1px solid var(--linha); scroll-margin-top: 7.5rem; }
+  .amostra:last-of-type { border-bottom: 1px solid var(--linha); }
+  summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; min-height: 3.25rem; padding-block: 0.75rem; cursor: pointer; }
+  summary:focus-visible { outline-offset: -3px; }
+  .nome { font-size: var(--t-3); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+  @media (hover: hover) { summary:hover .nome { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+  .onde { font-size: 0.875rem; color: var(--suave); overflow-wrap: anywhere; }
+  .corpo { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr); gap: var(--e-2) var(--e-4); padding-bottom: var(--e-3); }
+  .ficha { display: grid; align-content: start; gap: var(--e-1); }
+  .ficha p { max-width: 24em; }
+  .ficha ul { display: grid; gap: 0.15rem; }
+  code { overflow-wrap: anywhere; }
+  /* O palco veste o tema do camarim. */
+  .palco { min-width: 0; overflow: clip; padding: var(--e-3); border-radius: clamp(0.6rem, 1.2vw, 1rem); background: var(--fundo); color: var(--texto); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 18%, transparent); }
+  @media (max-width: 860px) {
+    .corpo { grid-template-columns: minmax(0, 1fr); }
+    .palco { padding: var(--e-2); }
+  }
+</style>
