@@ -571,3 +571,36 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
 - **2026-12-05, troca do destaque da Home construída (ABS-28).** O build guarda um painel em `<template>` por evento que ainda pode subir, e o mesmo relógio do selo reaproveita esses painéis e os cartões para manter a fila atualizada até o aviso vazio. Assim as capas dos painéis de reserva ficam inertes até a troca. (CLAUDE.md, "Leveza" e "Cuidados que já custaram tempo".)
 - **2026-12-05, peso de cada achado (Gui, pela gestão).** Antes da próxima etapa, cada achado vai para ação imediata, trava o que vem depois ou espera. Por quê: cobrir os usos que se repetem sem ficar preso em caso raro e sem criar débito. (CLAUDE.md, "Peso de cada achado".)
 - **2026-12-05, camarim aprovado no ar (Gui).** O brief saiu; as regras ficam no CLAUDE.md, seção "Camarim".
+- **2026-12-05, a família de ícones fecha em 62 (Gui).** Os 56 da ABS-18, menos Pulseira e Voltar (54),
+  mais oito novos: Casa (o prédio da casa de festa), Início, Ajustes, Tema claro, Tema escuro, Recolher,
+  Pasta e Séries. A lista, por grupo: Navegação e ação (Seta para a direita, Seta para a esquerda, Seta
+  para cima, Seta para baixo, Seta na diagonal, Link externo, Mais, Menos, Fechar, Menu, Busca, Filtro,
+  Ordenar, Editar, Apagar, Copiar, Baixar, Compartilhar, Confirmar, Favorito, Play, Pausa, Início,
+  Ajustes, Tema claro, Tema escuro, Recolher, Pasta); Festa e evento (Data, Hora, Local, Ingresso, Lista,
+  Aniversário, Música ou DJ, Palco, Drag, Foto, Vídeo, Câmera, Crachá, Bebida, Casa); Comunicação e redes
+  (Instagram, TikTok, YouTube, Spotify, WhatsApp, E-mail, Mensagem, Site); Gestão (Festa, Despesa,
+  Pagamento, Recebido, Saldo, Pessoa, Equipe, Aviso, Plano, Negociação, Séries). Hora passa a ter um
+  ponteiro só, no traço e no cheio. Por quê: cobre o site e o que o Bastidores usa sem ícone que ninguém
+  pede. (CLAUDE.md, "Ícones"; `scripts/icones/familia.py`.)
+- **2026-12-05, redes com o desenho e a cor oficiais, fora do download da família (Gui).** Instagram,
+  TikTok, YouTube, Spotify e WhatsApp entram como cada marca publica, numa versão só, sem traço nem cheio:
+  TikTok só em preto ou branco, YouTube com o retângulo. Ficam na Arara em "Redes oficiais" e fora de
+  `absurda-icones.zip`. Por quê: as marcas não aceitam redesenho nem cor nova. (CLAUDE.md, "Ícones".)
+- **2026-12-05, o Bastidores copia a família e confere a versão (ABS-19).** A fonte é o
+  `manifesto.json` publicado em `/marca/icones/`, com versão, hash da família e sha256 de cada arquivo; o
+  script do Bastidores só grava se tudo bater, e o `confere:icones` garante, no build, que o manifesto
+  bate com os arquivos. Troca dos nomes do Bastidores: inicio → Início, festas → Festa, series → Séries,
+  apagar (A pagar) → Pagamento, casa → Casa, horarios → Hora, equipe → Equipe, pessoas e conta → Pessoa,
+  calendario → Data, listas → E-mail, drive → Pasta, site → Site, disco → Música ou DJ, cadastros →
+  Lista, ajustes → Ajustes, sol e lua → Tema claro e Tema escuro, recolher → Recolher, menu → Menu,
+  fechar → Fechar, seta e lado → Seta para a direita, baixo → Seta para baixo, mais → Mais, busca →
+  Busca, copiar → Copiar, baixar → Baixar, enviar → Compartilhar, feito → Confirmar, fora → Link externo.
+  Ficam como estão, por enquanto: visao, acertos, resultados, orcamentos, previsao, lineup, material. Por
+  quê: o Bastidores usa a família sem copiar à mão e sem perder uma mudança de desenho. (CLAUDE.md,
+  "Ícones", "Bastidores".)
+- **2026-12-05, o site troca os ícones soltos pela família e ganha o anel da ABS-17 (ABS-19).** Seta dos
+  botões, link externo (no menu, na pulseira e no lugar do ↗ de parceiros e da ficha de pessoa), local,
+  câmera do crédito, setas dos Lugares Improváveis e o "+" dos anos da Agenda e das tabelas do Espelho.
+  O anel dos botões é o novo: traço de 2,5, seta em 60% dele, aberto pelas linhas da seta, com o giro no
+  hover. O anel é peça do site, fora da família. A página de pessoa segue sem ícone de rede (GUI-203 fica
+  para depois). (CLAUDE.md, "Ícones".)

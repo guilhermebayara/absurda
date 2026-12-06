@@ -8,6 +8,7 @@ import type { Evento } from '../lib/eventos';
 import { partesDaData, fimDe } from '../lib/eventos';
 import { atributo } from '../lib/temas';
 import Botao from './Botao.astro';
+import Icone from './Icone.astro';
 import Arroba from './marca/Arroba.astro';
 import { foto } from '../lib/imagens';
 interface Props {
@@ -43,7 +44,7 @@ const plataformas = { shotgun: 'Ingressos na Shotgun', sympla: 'Ingressos na Sym
         <p class="ev-quando"><span class="so-leitor">Data: </span>{d.semana.slice(0, 3)}, {d.dia} {d.mes}, {d.hora}</p>
         {evento.local && (
           <p class="ev-local">
-            <svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0a8 8 0 0 0-8 8c0 5.6 8 12 8 12s8-6.4 8-12a8 8 0 0 0-8-8Zm0 11.2A3.2 3.2 0 1 1 8 4.8a3.2 3.2 0 0 1 0 6.4Z" /></svg>
+            <Icone nome="local" />
             <span><span class="so-leitor">Local: </span>{evento.local}</span>
           </p>
         )}
@@ -90,7 +91,7 @@ const plataformas = { shotgun: 'Ingressos na Shotgun', sympla: 'Ingressos na Sym
   /* Data e hora num degrau da escala, local no degrau abaixo: a queda é gradual */
   .ev-quando { margin-top: var(--e-3); font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
   .ev-local { display: flex; align-items: flex-start; margin-top: var(--e-1); font-size: var(--t-3); font-weight: 700; text-transform: uppercase; letter-spacing: 0; line-height: 1.15; }
-  .ev-local svg { flex: none; width: 0.72em; height: 0.9em; margin: 0.1em 0.4em 0 0; fill: currentColor; }
+  .ev-local :global(.icone) { flex: none; width: 1em; height: 1em; margin: 0.02em 0.3em 0 -0.1em; }
 
   .ev :global(.ev-botao) { --botao-fundo: var(--fundo); --botao-texto: var(--texto); width: 100%; }
 

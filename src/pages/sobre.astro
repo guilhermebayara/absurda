@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
 import MarcoSobre from '../components/MarcoSobre.astro';
 import PolaroideTrio from '../components/PolaroideTrio.astro';
 import BarraInclinada from '../components/BarraInclinada.astro';
@@ -233,8 +234,8 @@ const premios = [
     <div class="improvaveis-topo">
       <h3 class="titulo-secao">Lugares improváveis</h3>
       <p class="improvaveis-setas">
-        <button type="button" data-rolar="-1" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" /></svg></button>
-        <button type="button" data-rolar="1" aria-label="Próximo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg></button>
+        <button type="button" data-rolar="-1" aria-label="Anterior"><Icone nome="seta-esquerda" /></button>
+        <button type="button" data-rolar="1" aria-label="Próximo"><Icone nome="seta-direita" /></button>
       </p>
     </div>
     {/* Recebe foco pelo teclado e rola pelas setas do teclado (QA de produção, 22 nov 2026). */}
@@ -648,7 +649,7 @@ const premios = [
   .improvaveis-setas { display: flex; gap: 0.6rem; margin-inline-start: auto; }
   .improvaveis-setas button { width: 3rem; aspect-ratio: 1; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background 0.2s, color 0.2s; }
   .improvaveis-setas button:hover { background: var(--texto); color: var(--fundo); }
-  .improvaveis-setas svg { width: 40%; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .improvaveis-setas :global(.icone) { display: block; width: 50%; height: 50%; margin: auto; }
   .improvaveis { display: flex; gap: var(--e-3); margin-top: var(--e-3); padding: 1rem var(--margem) 1.25rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--margem); scrollbar-width: none; }
   .improvaveis::-webkit-scrollbar { display: none; }
   /* Cartões grandes: a foto ocupa quase a tela, o ano vira selo e o nome invade a foto por baixo */

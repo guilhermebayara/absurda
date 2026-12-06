@@ -1,7 +1,9 @@
 // A busca da Arara e a folha de cada tema. Motivo em CLAUDE.md, "Leveza": a busca só filtra o que
 // já está na página (nada vai à rede), e a folha de tema é montada só ao abrir, a partir de um
-// JSON pequeno, para os 49 temas não pesarem no HTML.
+// JSON pequeno, para os 49 temas não pesarem no HTML. A folha de cada ícone segue o mesmo modelo, e
+// o desenho dela vem do próprio SVG da família, pedido só quando a folha abre.
 
+type IconeDaFolha = { nome: string; grupo: string; leitura?: string; corte?: string; nota?: string; rede?: boolean; cor?: string };
 type Tema = { nome: string; paleta: string; codigo: string; onde: string; fundo: string; texto: string; destaque: string };
 
 const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -43,24 +45,24 @@ function busca() {
   campo.addEventListener('input', filtrar);
 }
 
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, texto?: string, classe?: string) => {
+  const no = document.createElement(tag);
+  if (texto) no.textContent = texto;
+  if (classe) no.className = classe;
+  return no;
+};
+const parte = (nome: string, ...filhos: Node[]) => {
+  const secao = el('div', undefined, 'parte');
+  secao.append(el('h4', nome), ...filhos);
+  return secao;
+};
+
 function folhaDosTemas() {
   const dados = JSON.parse(document.getElementById('arara-temas')!.textContent!) as Record<string, Tema>;
   const dialogo = document.querySelector<HTMLDialogElement>('[data-folha]')!;
   const titulo = dialogo.querySelector<HTMLElement>('[data-folha-titulo]')!;
   const corpo = dialogo.querySelector<HTMLElement>('[data-folha-corpo]')!;
   let quemAbriu: HTMLElement | null = null;
-
-  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, texto?: string, classe?: string) => {
-    const no = document.createElement(tag);
-    if (texto) no.textContent = texto;
-    if (classe) no.className = classe;
-    return no;
-  };
-  const parte = (nome: string, ...filhos: Node[]) => {
-    const secao = el('div', undefined, 'parte');
-    secao.append(el('h4', nome), ...filhos);
-    return secao;
-  };
   const linhaDeCor = (rotulo: string, cor: string) => {
     const botao = el('button', undefined, 'cor-linha');
     botao.type = 'button';
@@ -117,14 +119,100 @@ function folhaDosTemas() {
 
   // Endereço de um tema (#TEMAS_DO_SITE-3, como no Camarim antigo): abre a paleta e leva até ele.
   const alvo = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-  if (alvo?.classList.contains('tema-cartao')) {
+  if (alvo?.classList.contains('tema-cartao') || alvo?.classList.contains('icone-cartao')) {
     const paleta = alvo.closest('details');
     if (paleta) paleta.open = true;
     alvo.scrollIntoView({ block: 'center' });
   }
 }
 
+function folhaDosIcones() {
+  const dados = JSON.parse(document.getElementById('arara-icones')!.textContent!) as Record<string, IconeDaFolha>;
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-folha]')!;
+  const titulo = dialogo.querySelector<HTMLElement>('[data-folha-titulo]')!;
+  const corpo = dialogo.querySelector<HTMLElement>('[data-folha-corpo]')!;
+  let quemAbriu: HTMLElement | null = null;
+
+  const baixar = (href: string, medida: string, uso: string) => {
+    const link = el('a');
+    link.href = href;
+    link.setAttribute('download', '');
+    link.append(el('strong', 'SVG'), el('span', medida), el('span', uso, 'uso'));
+    return link;
+  };
+  const prancha = (rotulo: string, href: string, rede: boolean) => {
+    const caixa = el('span', undefined, 'icone-prancha');
+    if (rede) {
+      const papel = el('span', undefined, 'icone-papel-folha');
+      const img = el('img');
+      img.src = href;
+      img.alt = '';
+      papel.append(img);
+      caixa.append(papel);
+    } else {
+      const desenho = el('i');
+      desenho.style.setProperty('--desenho', `url("${href}")`);
+      caixa.append(desenho);
+    }
+    caixa.append(el('span', rotulo));
+    return caixa;
+  };
+
+  function abrir(id: string, origem: HTMLElement | null) {
+    const icone = dados[id];
+    if (!icone) return;
+    const pasta = '/marca/icones/';
+    const conteudo = document.createDocumentFragment();
+    const pranchas = el('div', undefined, 'icone-pranchas');
+    const lista = el('div', undefined, 'baixar');
+    const regra = el('p');
+    const codigo = el('p');
+    const manual = el('a', 'O que o manual diz dos ícones');
+    manual.href = '/camarim/manual#icones';
+    if (icone.rede) {
+      pranchas.append(prancha('Oficial', `${pasta}${id}.svg`, true));
+      lista.append(baixar(`${pasta}${id}.svg`, `vetor, ${icone.cor}`, 'oficial'));
+      regra.append(`${icone.nota} Fica fora do pacote da família e não leva traço nem cheio. `, manual, '.');
+      codigo.append(el('code', `public/marca/icones/${id}.svg`), '. No site, nenhuma página usa ícone de rede: os links de rede são texto.');
+    } else {
+      pranchas.append(prancha('Traço', `${pasta}${id}-traco.svg`, false), prancha('Cheio', `${pasta}${id}-cheio.svg`, false));
+      lista.append(baixar(`${pasta}${id}-traco.svg`, 'vetor, 24 px', 'traço, o padrão'), baixar(`${pasta}${id}-cheio.svg`, 'vetor, 24 px', 'cheio, selecionado'));
+      const pacote = el('a');
+      pacote.href = '/marca/absurda-icones.zip';
+      pacote.setAttribute('download', '');
+      pacote.append(el('strong', 'ZIP'), el('span', 'a família inteira'), el('span', 'pra guardar', 'uso'));
+      lista.append(pacote);
+      regra.append('O traço é o padrão; o cheio marca o que está selecionado ou pede peso. Ao lado de texto, o ícone é enfeite e fica escondido do leitor de tela; sozinho num botão, o botão leva o nome. ', manual, '.');
+      if (icone.corte) regra.append(el('br'), `Desenho: ${icone.corte}`);
+      codigo.append(el('code', `<Icone nome="${id}" />`), ' ou ', el('code', `<Icone nome="${id}" versao="cheio" />`), ', em ', el('code', 'src/components/Icone.astro'), '. Arquivos: ', el('code', `public/marca/icones/${id}-traco.svg`), ' e ', el('code', `${id}-cheio.svg`), '.');
+    }
+    conteudo.append(
+      el('p', icone.leitura ? `${icone.grupo}. Lê como: ${icone.leitura}.` : `${icone.grupo}.`),
+      pranchas,
+      parte('Pegar', lista),
+      parte('Regra', regra),
+      parte('No código', codigo),
+    );
+    if (dialogo.open) dialogo.close();
+    titulo.textContent = icone.nome;
+    corpo.replaceChildren(conteudo);
+    quemAbriu = origem;
+    dialogo.showModal();
+    titulo.focus();
+  }
+  dialogo.addEventListener('close', () => { quemAbriu?.focus(); quemAbriu = null; });
+
+  // Com JavaScript, o cartão inteiro abre a folha, e os links soltos do cartão saem do caminho do Tab.
+  for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-icone-ficha]')) botao.hidden = false;
+  for (const links of document.querySelectorAll<HTMLElement>('[data-icone-baixar]')) links.hidden = true;
+  document.addEventListener('click', (evento) => {
+    const botao = (evento.target as Element).closest<HTMLElement>('[data-icone-ficha]');
+    if (botao) abrir(botao.dataset.iconeFicha!, botao);
+  });
+}
+
 export function iniciarArara() {
   busca();
   folhaDosTemas();
+  folhaDosIcones();
 }

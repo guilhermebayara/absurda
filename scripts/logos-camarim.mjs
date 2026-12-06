@@ -1,4 +1,4 @@
-// Downloads da parte Marca do Camarim (/camarim/marca), gerados dos SVGs oficiais a cada build:
+// Downloads da Arara do Camarim (/camarim), gerados dos SVGs oficiais a cada build:
 // PNGs transparentes de 1000 e 3000 px e o pacote absurda-marca.zip com a marca inteira. Os dois
 // ficam em cache, para um build sem mudança na logo só copiar os arquivos.
 import { createHash } from 'node:crypto';
@@ -12,6 +12,9 @@ const CACHE = 'node_modules/.astro/absurda-logos';
 const TAMANHOS = [1000, 3000];
 // O pacote: o mesmo nome que a Arara anuncia (PACOTE, em src/components/camarim/comum/dados.ts).
 const PACOTE = 'absurda-marca.zip';
+// O pacote da família de ícones (ABS-19): traço e cheio, sem as redes, que têm desenho e regra de
+// cada marca. O mesmo nome que a Arara anuncia (PACOTE_ICONES, em dados.ts).
+const PACOTE_ICONES = 'absurda-icones.zip';
 // Uma pasta por formato dentro do pacote, com os arquivos com o mesmo nome dos downloads soltos.
 const pastaNoPacote = (nome) => 'absurda-marca/' + (nome.endsWith('.svg') ? 'svg' : nome.endsWith('-1000.png') ? 'png-1000-tela' : 'png-3000-impressao') + '/' + nome;
 
@@ -76,6 +79,13 @@ export default function logosCamarim() {
         const inicio = performance.now();
         const pasta = join(fileURLToPath(dir), 'marca');
         const arquivos = (await readdir(pasta)).filter((nome) => nome.endsWith('.svg')).sort();
+        // Ícones: só junta os SVGs que já estão no build, então não precisa de cache.
+        const icones = (await readdir(join(pasta, 'icones'))).filter((nome) => /-(traco|cheio)\.svg$/.test(nome)).sort();
+        const noPacoteIcones = await Promise.all(icones.map(async (nome) => ({
+          nome: `absurda-icones/${nome.endsWith('-traco.svg') ? 'traco' : 'cheio'}/${nome}`,
+          dados: await readFile(join(pasta, 'icones', nome)),
+        })));
+        await writeFile(join(pasta, PACOTE_ICONES), zip(noPacoteIcones));
         await mkdir(CACHE, { recursive: true });
         let bytes = 0;
         let gerados = 0;
@@ -124,7 +134,7 @@ export default function logosCamarim() {
         }
         await copyFile(cachePacote, join(pasta, PACOTE));
         const bytesPacote = (await stat(join(pasta, PACOTE))).size;
-        logger.info(`${arquivos.length * TAMANHOS.length} PNGs, ${gerados} gerados, ${bytes} bytes; ${PACOTE} com ${noPacote.length} arquivos, ${bytesPacote} bytes${pacoteNovo ? ', gerado' : ', do cache'}; em ${((performance.now() - inicio) / 1000).toFixed(3)} s`);
+        logger.info(`${arquivos.length * TAMANHOS.length} PNGs, ${gerados} gerados, ${bytes} bytes; ${PACOTE} com ${noPacote.length} arquivos, ${bytesPacote} bytes${pacoteNovo ? ', gerado' : ', do cache'}; ${PACOTE_ICONES} com ${icones.length} ícones; em ${((performance.now() - inicio) / 1000).toFixed(3)} s`);
       },
     },
   };

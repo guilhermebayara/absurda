@@ -2,7 +2,8 @@
 // O Manual: as regras da marca em leitura corrida (CLAUDE.md, "Camarim"). Só entra o que já foi
 // decidido, com a fonte da decisão; o que falta mora na linha "Na próxima edição" de cada capítulo.
 // O manual não tem cores próprias: as do site são as recomendadas.
-import { TINTAS, blocos, logos } from '../comum/dados';
+import { FAMILIA, GRUPOS_DE_ICONES, REDES, TINTAS, blocos, logos } from '../comum/dados';
+import Icone from '../../Icone.astro';
 import { dois, razaoEntre, nivelTexto } from '../../../../scripts/cores-temas.mjs';
 import { capitulos } from './capitulos';
 
@@ -13,6 +14,8 @@ const principais = logos.filter(({ grupo }) => grupo === 'principal');
 const alternativas = logos.filter(({ grupo }) => grupo === 'alternativa');
 const entreAsTintas = razaoEntre(TINTAS[0].codigo, TINTAS[1].codigo);
 const totalDeTemas = blocos.reduce((soma, { temas }) => soma + temas.length, 0);
+const totalDaFamilia = GRUPOS_DE_ICONES.reduce((soma, { itens }) => soma + itens.length, 0);
+const vitrine = ['ingresso', 'data', 'local', 'favorito', 'link-externo'];
 ---
 <p class="cap edicao etiqueta">Edição de dezembro de 2026</p>
 
@@ -68,6 +71,22 @@ const totalDeTemas = blocos.reduce((soma, { temas }) => soma + temas.length, 0);
   <p class="proxima"><span class="etiqueta">Na próxima edição</span> {proxima('tipografia')}</p>
 </section>
 
+<section class="cap leitura" id="icones" aria-labelledby="m-icones">
+  <h2 id="m-icones" class="titulo-secao cap-titulo"><span class="num">{num('icones')}</span>Ícones</h2>
+  <p>A família tem {totalDaFamilia} ícones, desenhados na lógica da logo: traço de 2,5 numa grade de 24, ponta redonda, e um corte que nasce de uma linha do próprio ícone e sobe para a direita. Cada um vem em duas versões do mesmo desenho.</p>
+  <div class="vitrine" aria-hidden="true">
+    {['traco', 'cheio'].map((versao) => (
+      <p><span class="etiqueta">{versao === 'traco' ? 'Traço' : 'Cheio'}</span>{vitrine.map((nome) => <Icone nome={nome} versao={versao as 'traco' | 'cheio'} />)}</p>
+    ))}
+  </div>
+  <p><strong>O traço é o padrão.</strong> O cheio marca o que está selecionado (a aba, o filtro, o favorito) e os momentos que pedem mais peso.</p>
+  <p>O ícone não tem cor própria: ele pega a cor do texto em volta (<code>currentColor</code>). Precisa de 3:1 contra o fundo, como todo enfeite do site: na cor do texto ou do destaque, os dois já passam.</p>
+  <p>Ao lado de uma palavra, o ícone é enfeite e fica escondido do leitor de tela (<code>aria-hidden</code>); quem lê é a palavra. Sozinho num botão, o botão leva o nome (<code>aria-label</code>). O desenho é feito para 24 px e lê a partir de 16 px.</p>
+  <p>As redes ({REDES.map(r => r.nome).join(', ')}) não são da família: entram com o desenho e a cor oficiais de cada marca, sem mudança, e ficam fora do pacote. No site, link de rede é texto.</p>
+  <p><a href="/camarim#icones">Pegar os ícones na Arara</a> · <a href="/camarim/espelho#pecas">Como o ícone é montado, no Espelho</a> · Versão {FAMILIA.versao}</p>
+  <p class="proxima"><span class="etiqueta">Na próxima edição</span> {proxima('icones')}</p>
+</section>
+
 <section class="cap leitura" id="voz" aria-labelledby="m-voz">
   <h2 id="m-voz" class="titulo-secao cap-titulo"><span class="num">{num('voz')}</span>Voz</h2>
   <p>A @bsurda fala perto, animada e com humor de pista, como nas legendas do Instagram. Fichas, datas, créditos e rótulos ficam secos. Quem produz o carnaval é o <strong>Trio da @bsurda</strong>, nunca "bloco".</p>
@@ -93,6 +112,10 @@ const totalDeTemas = blocos.reduce((soma, { temas }) => soma + temas.length, 0);
   .papel img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
   .fita { display: flex; flex: 1; max-width: 18rem; height: 1.25rem; }
   .fita i { flex: 1; border-bottom: 0.25rem solid; }
+  .vitrine { display: grid; gap: var(--e-1); margin-block: var(--e-3); }
+  .vitrine p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .vitrine .etiqueta { min-width: 4.5rem; }
+  .vitrine :global(.icone) { width: 2.5rem; height: 2.5rem; }
   .amostra-tipo { margin-block: var(--e-3); font-size: var(--t-5); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
   /* "Na próxima edição": o que o manual ainda não tem, no fim de cada capítulo. */
   .proxima { position: relative; margin-top: var(--e-3) !important; padding: var(--e-2) 0 0 1.5em; border-top: 1.5px solid var(--texto); font-size: 1rem !important; }

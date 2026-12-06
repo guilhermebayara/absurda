@@ -1,0 +1,18 @@
+---
+// Um ícone da família da @bsurda (CLAUDE.md, "Ícones"). O SVG entra inline, na cor do texto em volta
+// (currentColor), escondido do leitor de tela: quem dá o nome é o texto ao lado ou o aria-label do
+// botão. Os poucos que quase toda página usa vêm de um <symbol> único (src/lib/icones.ts).
+import { ICONES_COMUNS, desenho } from '../lib/icones';
+
+interface Props {
+  nome: string;
+  versao?: 'traco' | 'cheio';
+  class?: string;
+}
+const { nome, versao = 'traco', class: classe } = Astro.props;
+const comum = versao === 'traco' && (ICONES_COMUNS as readonly string[]).includes(nome);
+const paths = comum ? '' : desenho(nome, versao);
+---
+{comum
+  ? <svg class:list={['icone', classe]} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><use href={`#i-${nome}`} /></svg>
+  : <svg class:list={['icone', classe]} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" set:html={paths} />}

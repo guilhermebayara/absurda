@@ -131,7 +131,7 @@ Branch de sessão, de teste e de QA nasce sempre da `homologa` já igualada.
 1. `git fetch origin main` e traga a `main` para a branch.
 2. `npm run build` sem erro. Ele já roda a guarda da produção, `astro check` (tipos e
    diagnósticos do Astro) e, depois do site, `confere:temas`, `confere:links`, `confere:agenda`,
-   `confere:atracoes`, `confere:exemplos` e `confere:camarim`. É o mesmo build da Cloudflare, que roda a cada push e
+   `confere:atracoes`, `confere:exemplos`, `confere:camarim` e `confere:icones`. É o mesmo build da Cloudflare, que roda a cada push e
    não publica se ele falhar (ver "Conferências do site").
 3. `npm run confere:arquivo` passando.
 4. `npm run confere:calmo`, `npm run confere:parede`, `npm run confere:barra`,
@@ -176,7 +176,7 @@ Depois do merge, conferir se a prévia da `homologa` publicou. Quem apaga as bra
 
 ## Conferências do site
 
-Além das guardas do histórico, treze conferências rodam na máquina. Todas rodam depois do build.
+Além das guardas do histórico, catorze conferências rodam na máquina. Todas rodam depois do build.
 
 **Onde cada uma roda (GitHub Actions enxuto, do Gui, 20 nov 2026):** o que precisa travar a
 publicação roda no build da Cloudflare, que já acontece a cada push com cota própria; o GitHub não
@@ -184,8 +184,8 @@ repete esse trabalho. Motivo: depois de 10/12 o repositório volta a ser privado
 tem cota mensal de minutos.
 - **No build (`npm run build`, o comando da Cloudflare):** antes do site, a guarda da produção
   (ver "Histórico de eventos") e `astro check`; depois, a trava dos exemplos, `confere:temas`,
-  `confere:links`, `confere:agenda`, `confere:atracoes`, `confere:exemplos` e `confere:camarim`
-  (`npm run confere:rapidos` roda as seis). Qualquer falha falha o build, e a Cloudflare não
+  `confere:links`, `confere:agenda`, `confere:atracoes`, `confere:exemplos`, `confere:camarim` e
+  `confere:icones` (`npm run confere:rapidos` roda as sete). Qualquer falha falha o build, e a Cloudflare não
   publica a branch; o check "Workers Builds" do commit fica vermelho no GitHub. Tudo isso acrescenta
   uns 7 segundos ao build, quase todos do `astro check`.
 - **No GitHub, só por disparo manual:** `.github/workflows/confere-site.yml` (`workflow_dispatch`)
@@ -268,6 +268,9 @@ novo que o checklist deva olhar entra em `notas/manutencao.md` no mesmo PR.
   troca do destaque, o selo, os cartões, o painel único, o aviso vazio, a cor da abertura, o foco
   sem rolagem e a página sem JavaScript. Rode depois de `WORKERS_CI_BRANCH=tst-destaque-fim npm run
   build`, ou passe a URL de uma prévia com exemplos depois de `--`.
+
+- `npm run confere:icones`: falha se a família de ícones não bater com o manifesto ou o pacote estiver
+  incompleto (ver "Ícones").
 
 - `npm run confere:exemplos`: falha se a `main` ou a homologação tiverem evento de exemplo (ver
   "Eventos de exemplo nas prévias de teste").
@@ -416,10 +419,13 @@ camarim no ar em 5 dez 2026, e o brief saiu: as regras moram aqui.
 - **Cor nova:** tinta da logo em `TINTAS`; tema novo numa paleta de `src/lib/temas.ts`, que a Arara, o
   Manual e o Espelho leem por `scripts/cores-temas.mjs` (paleta ou par novo precisa de nome em `USOS` e
   `PALETAS`).
-- **Ícones (ABS-19):** a família entra na Arara como mais um capítulo (`arara/capitulos.ts`), com um
-  cartão por ícone (`data-busca`, link `data-ficha`) e a ficha no fim, em "Fichas" (Pegar, Regra, No
-  código). Se forem muitos, monte a folha no navegador como a dos temas. A regra de uso entra no Manual
-  como capítulo, com a sua linha "Na próxima edição". Os ícones de rede ficam fora do download da família.
+- **Ícones (ABS-19):** a família é o capítulo "Ícones" da Arara (`#icones`), lido do manifesto em
+  `comum/dados.ts` (`GRUPOS_DE_ICONES`, `REDES`, `PACOTE_ICONES`). Um cartão por ícone, com `data-busca`;
+  como são muitos, a folha é montada no navegador (`folhaDosIcones` em `arara.ts`, com o JSON
+  `arara-icones`), no modelo dos temas: sem JavaScript, o cartão já traz os links dos SVGs. O desenho na
+  folha vem do próprio arquivo, como máscara, pedido só ao abrir. As redes ficam em "Redes oficiais", na
+  cor da marca sobre papel branco, e fora do pacote `/marca/absurda-icones.zip`. A regra de uso é o
+  capítulo "Ícones" do Manual; as notas de construção ficam na peça "Ícone" do Espelho (Moldura).
 - **"Na próxima edição":** cada capítulo do Manual fecha com o que ele ainda não tem (texto em
   `manual/capitulos.ts`). Quando o Gui decidir um ponto, a regra entra no capítulo e sai da linha. Não
   existe "a definir" espalhado nem capítulo de pendências.
@@ -449,6 +455,53 @@ camarim no ar em 5 dez 2026, e o brief saiu: as regras moram aqui.
   O `confere:foco` e o `confere:contraste` abrem todas as gavetas do camarim e aplicam todos os temas.
   O `confere:foco` percorre o Espelho no celular também com as gavetas de Tipo, Espaço e Movimento fechadas.
 - Capturas da página ficam fora do repositório.
+
+## Ícones (ABS-19, 5 dez 2026)
+
+A família de ícones da @bsurda, na lógica "luz negra" (ABS-18 desenhou, ABS-19 fechou e construiu): 62
+ícones, lista fechada pelo Gui em 5 dez 2026. 57 são da família, cada um em traço e cheio, do mesmo
+esqueleto; 5 são redes (Instagram, TikTok, YouTube, Spotify, WhatsApp), com o desenho e a cor oficiais de
+cada marca, numa versão só e fora do pacote da família.
+
+- **Onde mora:** `public/marca/icones/` tem os SVGs (`<id>-traco.svg`, `<id>-cheio.svg`, `<rede>.svg`) e o
+  `manifesto.json` (família, versão, total, hash da família e, por ícone, grupo, nome, leitura, corte e o
+  sha256 de cada arquivo). No ar: `https://festaabsurda.com/marca/icones/manifesto.json`. Os SVGs da
+  família desenham em `currentColor`, num `path` só, na grade de 24.
+- **Quem gera:** `python3 -B scripts/icones/familia.py`, da raiz (precisa de shapely). Ele apaga a pasta,
+  grava os SVGs e o manifesto. Nada de editar SVG à mão nem usar gerador de imagem ou de vetor: o desenho
+  muda no script. Mudou um desenho, suba `VERSAO` lá (semver: correção de desenho sobe o terceiro número,
+  ícone novo o segundo, troca de nome ou retirada o primeiro). Ícone fora dos 62 só com decisão do Gui.
+- **Regras do desenho:** as da luz negra, no começo de `familia.py` (traço de 2,5, vão de 2,5, ponta
+  livre redonda e cortada reta, corte que nasce de uma linha do ícone e sobe para a direita, nenhum
+  círculo fechado, cheio com o mesmo esqueleto). Hora tem um ponteiro só, em pé.
+- **No site:** `<Icone nome="ingresso" />` (`src/components/Icone.astro`) põe o SVG inline, com
+  `aria-hidden` e `currentColor`; `versao="cheio"` para o cheio. Ele só inclui os ícones que a página usa,
+  sem pedido extra. Nome que não existe quebra o build. Os poucos que quase toda página usa (o anel, as
+  setas dos botões e o link externo, lista em `src/lib/icones.ts`) entram uma vez por página como
+  `<symbol>` (`Simbolos.astro`, no começo do `<body>` do `Base`), e cada uso é um `<use>`; o anel é
+  `<Aro />` (`Aro.astro`). Ícone que passar a se repetir em muitas páginas entra nessa lista. O componente pai mede o ícone com
+  `:global(svg)` ou `:global(.icone)`, porque o estilo com escopo não alcança o SVG do filho.
+- **Uso:** traço é o padrão; cheio marca o selecionado (aba, filtro, favorito) e o que pede peso. Ao lado
+  de texto, o ícone é enfeite; sozinho num botão, o botão leva `aria-label`. Contraste de 3:1, na cor do
+  texto ou do destaque. A regra para quem faz peça mora no Manual (`/camarim/manual#icones`).
+- **Redes:** desenho e cor oficiais, sem mudança (TikTok só preto ou branco; YouTube com o retângulo e o
+  triângulo branco). A página de pessoa continua sem ícone de rede (ver "Páginas de pessoa"; revisão
+  é a GUI-203).
+- **O anel dos botões** é peça do site, e não da família: `scripts/icones/anel.py` grava
+  `src/assets/anel/aro-seta.svg` e `aro-externo.svg`, que `<Aro />` usa (grade de 40, traço de 2,5, aberto pelas linhas da
+  seta, que ocupa 60% dele). É o mesmo anel no botão principal, no secundário, no sinal dos anos da
+  Agenda, na pulseira do celular e nas tabelas do Espelho; o giro no hover continua.
+- **Pacote:** `/marca/absurda-icones.zip` (traço e cheio, sem as redes), gerado no build por
+  `scripts/logos-camarim.mjs`.
+- **Conferência:** `npm run confere:icones` (no build, dentro do `confere:rapidos`) falha se um arquivo não
+  bater com o hash do manifesto, se sobrar SVG fora dele, se o hash da família não for o dos arquivos, se
+  o pacote não tiver exatamente o traço e o cheio de cada ícone ou se a lista não tiver os 62.
+- **Bastidores:** copia por script, sem mexer no desenho. O script baixa o `manifesto.json` publicado,
+  compara a `versao` com a que o Bastidores guarda e, se mudou, baixa cada arquivo de `arquivos` (de
+  `https://festaabsurda.com/marca/icones/<arquivo>`), confere o sha256 de cada um e refaz o hash da
+  família: sha256 das linhas `arquivo:sha256` com quebra de linha, em ordem de código (o `sorted` do
+  Python, o `.sort()` do JavaScript). Só grava se tudo bater. Nome que sumiu do manifesto é aviso, nunca
+  apagamento silencioso. A tabela de troca dos nomes do Bastidores está em `notas/decisoes.md` (5 dez 2026).
 
 ## Contato (do Gui, 22 nov 2026)
 
@@ -538,6 +591,11 @@ números de antes estão em `notas/leveza-auditoria.md` (Sessão J); as correç�
     cinco exemplos, `mede:leveza` mediu cerca de 1,4 KB a mais de HTML transferido. Depois de rolar,
     o total foi de 405 para 406 KB no celular e de 506 para 511 KB no desktop, onde o Chromium
     também pediu a versão de 480 px de uma capa já presente na fila de cartões.
+  - Ícones (ABS-19): cada página leva inline só os ícones que usa (`Icone.astro`), sem sprite e sem
+    pedido a mais; o anel dos botões também vai inline. O desenho sai em arcos e retas
+    (`scripts/icones/pecas.py`): o anel tem uns 220 bytes. Medido com gzip: cerca de 0,6 KB a mais por
+    página do site (os símbolos e o anel novo), e 14 KB a mais na Arara, que leva os 57 em traço, e a folha pede o SVG do traço e do cheio só ao abrir. O pacote
+    `absurda-icones.zip` é refeito a cada build, em milissegundos, sem rede.
   - Chamadas externas no build: a produção (`/estado.json`, guarda), as listas do Shotgun e uma capa
     pequena de cada evento futuro, para as cores. Nada mais (a "segunda imagem" saiu em 23 nov 2026).
 - **Fotos:** toda foto passa por `foto()` (ver "Fotos, ícones e prévia de compartilhamento"),

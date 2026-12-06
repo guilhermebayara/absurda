@@ -4,6 +4,8 @@
 // as células da tabela já montada: não existe uma segunda conta no navegador.
 import Capitulo from './Capitulo.astro';
 import Botao from '../../Botao.astro';
+import Icone from '../../Icone.astro';
+import Aro from '../../Aro.astro';
 import Cracha from '../../Cracha.astro';
 import Faixa from '../../Faixa.astro';
 import { coresDoTema, dois, medidasDoTema, nivelTexto, paletas, temas, PALETAS, REGRA_INFORMATIVA, USOS } from '../../../../scripts/cores-temas.mjs';
@@ -94,8 +96,9 @@ const pares = blocos[0].linhas[0].medidas.map(({ cor, superficie, minimo, confer
             {linhas.map(({ cores }) => <i style={`background:${cores.fundo};border-color:${cores.destaque}`}></i>)}
           </span>
           <span class="sinal" aria-hidden="true">
-            <svg class="sinal-arco" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" /></svg>
-            <svg class="sinal-mais" viewBox="0 0 16 16"><path d="M2.5 8h11" /><path class="sinal-v" d="M8 2.5v11" /></svg>
+            <span class="sinal-arco"><Aro /></span>
+            <span class="sinal-mais"><Icone nome="menos" /></span>
+            <span class="sinal-mais sinal-v"><Icone nome="menos" /></span>
           </span>
         </summary>
         <div class="paleta-corpo">
@@ -219,11 +222,12 @@ const pares = blocos[0].linhas[0].medidas.map(({ cor, superficie, minimo, confer
   .paleta-fita { display: flex; min-width: 0; height: 2.25rem; }
   .paleta-fita i { flex: 1; min-width: 0; border-bottom: 0.4rem solid; }
   .sinal { position: relative; width: clamp(2.5rem, 4vw, 3.5rem); aspect-ratio: 1; }
-  .sinal svg { position: absolute; inset: 0; fill: none; stroke: currentColor; stroke-linecap: round; }
-  .sinal-arco { stroke-width: 2; stroke-dasharray: 92 15; transform: rotate(-38deg); }
-  .sinal-mais { inset: 30% !important; stroke-width: 2; }
-  .sinal-v { transform-origin: center; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .paleta[open] .sinal-v { transform: scaleY(0); }
+  .sinal-arco { position: absolute; inset: 0; }
+  .sinal-mais { position: absolute; inset: 20%; }
+  .sinal :global(svg) { display: block; width: 100%; height: 100%; }
+  /* O "+" da família é o "−" mais o mesmo traço em pé (como no ano da Agenda). */
+  .sinal-v { transform: rotate(90deg); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .paleta[open] .sinal-v { transform: rotate(90deg) scaleX(0); }
   summary:hover .paleta-nome { text-decoration: underline; text-decoration-thickness: 0.05em; }
   @media (prefers-reduced-motion: reduce) { .sinal-v { transition: none; } }
   .paleta-corpo { padding-bottom: var(--e-4); }

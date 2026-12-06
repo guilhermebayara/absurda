@@ -1,4 +1,5 @@
 ---
+import Icone from './Icone.astro';
 // Mini tag de crédito sobre a foto: um símbolo pequeno que se expande e mostra o crédito.
 // Hover abre; no toque, toque no símbolo abre e toque fora fecha; teclado foca o símbolo e Enter abre.
 // Foto sem crédito não leva o componente. Tamanho em cqw da foto (o pai precisa de container-type).
@@ -12,9 +13,7 @@ const { credito, class: classe } = Astro.props;
 <span class:list={['credito-foto', classe]} data-credito-foto>
   <button type="button" class="credito-foto-botao" aria-expanded="false" aria-label="Crédito da foto">
     <span class="credito-foto-tag">
-      <svg class="credito-foto-simbolo" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-        <path d="M9.4 5.5 11 3.5h2l1.6 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h3.4ZM12 9.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0 1.7a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z" />
-      </svg>
+      <Icone nome="camera" class="credito-foto-simbolo" />
       <span class="credito-foto-texto">{credito}</span>
     </span>
   </button>
@@ -59,7 +58,7 @@ const { credito, class: classe } = Astro.props;
   }
   .credito-foto-botao:focus-visible { outline: none; }
   .credito-foto-botao:focus-visible .credito-foto-tag { outline: 2px solid var(--cf-leitura); outline-offset: -2px; }
-  .credito-foto-simbolo { flex: none; width: var(--cf-simbolo); height: var(--cf-simbolo); }
+  .credito-foto-tag :global(.credito-foto-simbolo) { flex: none; width: var(--cf-simbolo); height: var(--cf-simbolo); }
   .credito-foto-texto {
     display: block;
     max-width: 0;

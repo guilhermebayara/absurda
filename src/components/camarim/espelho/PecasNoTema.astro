@@ -19,6 +19,8 @@ import ElencoWig from '../../ElencoWig.astro';
 import EventosWig from '../../EventosWig.astro';
 import EspiaCursor from '../../EspiaCursor.astro';
 import Faixa from '../../Faixa.astro';
+import Icone from '../../Icone.astro';
+import Aro from '../../Aro.astro';
 import FichaPessoa from '../../FichaPessoa.astro';
 import LinhaEventoAgenda from '../../LinhaEventoAgenda.astro';
 import LinhaParceria from '../../LinhaParceria.astro';
@@ -81,6 +83,23 @@ const elenco = [
       <Vertical titulo="Marca vertical" />
       <Silabas titulo="Marca em sílabas" />
       <WigW />
+    </div>
+  </Amostra>
+
+  <Amostra titulo="Ícone e anel" arquivos={['Icone', 'Aro', 'Simbolos']} uso="Desenha um ícone da família, ou o anel dos botões, na cor do texto em volta e escondido do leitor de tela.">
+    <div class="icones-amostra">
+      <p class="icones-fila" aria-hidden="true">{['ingresso', 'data', 'hora', 'local', 'busca', 'menu'].map((nome) => <Icone nome={nome} />)}</p>
+      <p class="icones-fila" aria-hidden="true">{['ingresso', 'data', 'hora', 'local', 'busca', 'menu'].map((nome) => <Icone nome={nome} versao="cheio" />)}</p>
+      <p class="icones-fila icones-aneis" aria-hidden="true"><Aro /><Aro tipo="externo" /></p>
+      <ul class="t-pequeno icones-regras">
+        <li><strong>Grade</strong> de 24, com área útil de 20 no meio. Formas-guia: círculo de 20, quadrado de 18 e retângulos de 20 por 16, para todos parecerem do mesmo tamanho.</li>
+        <li><strong>Traço</strong> de 2,5, com ponta redonda; onde a linha é cortada, a ponta é reta.</li>
+        <li><strong>Vão</strong> de 2,5 entre peças. Nenhum círculo fecha por inteiro.</li>
+        <li><strong>Corte</strong>: nasce de uma linha do próprio ícone e sobe para a direita, como o vão da logo.</li>
+        <li><strong>Cheio</strong>: o mesmo esqueleto. Peça só de linha engrossa para 4,5; forma fechada enche o miolo e guarda os vazados que a leitura pede.</li>
+        <li>O anel dos botões é peça do site, numa grade de 40: o mesmo traço, aberto pelas linhas da seta, que ocupa 60% dele.</li>
+      </ul>
+      <p class="t-pequeno">Fonte: <code>scripts/icones/familia.py</code> e <code>anel.py</code>. Os arquivos saem em <code>public/marca/icones/</code> e <code>src/assets/anel/</code>. O anel e as setas que quase toda página usa entram uma vez só, como símbolo (<code>Simbolos.astro</code>).</p>
     </div>
   </Amostra>
 
@@ -297,6 +316,11 @@ const elenco = [
   .barras { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
   .barras :global(svg) { width: auto; height: 2.5rem; max-width: 100%; }
   .barras :global(.sinal) { display: block; width: .7rem; height: 2rem; background: var(--destaque); }
+  .icones-amostra { display: grid; gap: var(--e-2); max-width: 46rem; }
+  .icones-fila { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+  .icones-fila :global(.icone) { width: 2.5rem; height: 2.5rem; }
+  .icones-aneis :global(.aro) { width: 3.5rem; height: 3.5rem; }
+  .icones-regras { display: grid; gap: 0.4rem; padding-inline-start: 1.1rem; list-style: disc; }
   .eco-amostra { width: min(100%, 48rem); margin-inline: auto; }
   .historia { overflow: clip; }
   .grupo :global(.menu[open]:not(:modal)) { position: relative; inset: auto; width: 100%; height: auto; max-height: 32rem; margin-top: var(--e-2); }

@@ -1,0 +1,11 @@
+---
+// Os desenhos comuns a quase toda página, uma vez só (src/lib/icones.ts). Fica no começo do <body>.
+import { ANEIS, ICONES_COMUNS, desenho, desenhoDoAnel } from '../lib/icones';
+---
+<svg class="simbolos" aria-hidden="true" focusable="false">
+  {ICONES_COMUNS.map((nome) => <symbol id={`i-${nome}`} viewBox="0 0 24 24" set:html={desenho(nome)} />)}
+  {ANEIS.map((anel) => <symbol id={`anel-${anel}`} viewBox="0 0 40 40" set:html={desenhoDoAnel(anel)} />)}
+</svg>
+<style>
+  .simbolos { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>

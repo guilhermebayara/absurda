@@ -4,6 +4,8 @@ import { SITE, NAV } from '../config';
 import { TEMAS_DO_SITE, atributo, type Tema } from '../lib/temas';
 import Arroba from '../components/marca/Arroba.astro';
 import BarraInclinada from '../components/BarraInclinada.astro';
+import Icone from '../components/Icone.astro';
+import Simbolos from '../components/Simbolos.astro';
 import MenuCelular from '../components/MenuCelular.astro';
 import Rodape from '../components/Rodape.astro';
 import { compartilhar } from '../lib/imagens';
@@ -176,6 +178,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
     </script>
   </head>
   <body>
+    <Simbolos />
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="topo">
       <a class="topo-marca" href="/" aria-label="@bsurda, página inicial">
@@ -190,7 +193,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
         {NAV.map((item) => (
           <a href={item.href} aria-current={caminho.startsWith(item.href) ? 'page' : undefined}>{item.rotulo}</a>
         ))}
-        <a class="nav-fora" href={SITE.fotos} target="_blank" rel="noopener">Fotos<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h8v8M12.5 3.5 3.5 12.5" /></svg><span class="so-leitor"> (abre em outra aba)</span></a>
+        <a class="nav-fora" href={SITE.fotos} target="_blank" rel="noopener">Fotos<Icone nome="link-externo" /><span class="so-leitor"> (abre em outra aba)</span></a>
       </nav>
     </header>
 
@@ -676,8 +679,8 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
   .topo nav a:hover::before, .topo nav a:focus-visible::before, .topo nav a[aria-current='page']::before { transform: skewX(26.5deg) scaleY(1); }
   @media (prefers-reduced-motion: reduce) { .topo nav a::before { transition: none; } }
 
-  /* Link que sai do site: seta diagonal ao lado do nome */
-  .nav-fora svg { display: inline-block; width: 0.72em; height: 0.72em; margin-left: 0.4em; vertical-align: -0.02em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  /* Link que sai do site: o link externo da família de ícones (CLAUDE.md, "Ícones") ao lado do nome. */
+  .nav-fora svg { display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.3em; vertical-align: -0.1em; }
 
   /* Barras presas no topo, no toque. O trecho (data-trilho) é a linha do tempo; a barra
      (data-barra) desce na mesma medida em que o trecho sobe, do instante em que o trecho
