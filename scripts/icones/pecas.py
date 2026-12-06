@@ -142,4 +142,4 @@ def lado_xy(c, abaixo=True):
     return Polygon([(c + 80, -80), (c - 80, 80), (200, 200)]) if abaixo else Polygon([(c + 80, -80), (c - 80, 80), (-200, -200)])
 
 # ---------- anel dos botões ----------
-W4 = 2.5    # traço do aro (anel.py)
+W4 = 2.0    # traço do aro (anel.py): o mesmo da família Arroba
