@@ -456,9 +456,10 @@ camarim no ar em 5 dez 2026, e o brief saiu: as regras moram aqui.
   O `confere:foco` percorre o Espelho no celular também com as gavetas de Tipo, Espaço e Movimento fechadas.
 - Capturas da página ficam fora do repositório.
 
-## Ícones (ABS-19, 5 dez 2026)
+## Ícones (ABS-19, 5 dez 2026; trocados pela Arroba na ABS-30)
 
-A família de ícones da @bsurda, na lógica "luz negra" (ABS-18 desenhou, ABS-19 fechou e construiu): 62
+A família de ícones da @bsurda, a Arroba (desenhada no chat a partir da lógica da logo e aprovada pelo Gui
+grupo por grupo em 5 dez 2026, GUI-216; a ABS-19 construiu e a ABS-30 trocou os desenhos): 62
 ícones, lista fechada pelo Gui em 5 dez 2026. 57 são da família, cada um em traço e cheio, do mesmo
 esqueleto; 5 são redes (Instagram, TikTok, YouTube, Spotify, WhatsApp), com o desenho e a cor oficiais de
 cada marca, numa versão só e fora do pacote da família.
@@ -471,9 +472,24 @@ cada marca, numa versão só e fora do pacote da família.
   grava os SVGs e o manifesto. Nada de editar SVG à mão nem usar gerador de imagem ou de vetor: o desenho
   muda no script. Mudou um desenho, suba `VERSAO` lá (semver: correção de desenho sobe o terceiro número,
   ícone novo o segundo, troca de nome ou retirada o primeiro). Ícone fora dos 62 só com decisão do Gui.
-- **Regras do desenho:** as da luz negra, no começo de `familia.py` (traço de 2,5, vão de 2,5, ponta
-  livre redonda e cortada reta, corte que nasce de uma linha do ícone e sobe para a direita, nenhum
-  círculo fechado, cheio com o mesmo esqueleto). Hora tem um ponteiro só, em pé.
+- **Regras do desenho (Arroba, Gui, 5 dez 2026),** também no começo de `familia.py`:
+  - Traço único de 2, ponta sempre reta, vão de 2 entre peças.
+  - Curva de compasso onde o desenho é redondo e nos cantos das caixas (raio 3,5 no eixo). Quina viva só
+    no ângulo de A: pontas de seta, do lápis e do alfinete.
+  - Traço contínuo, com no máximo uma abertura por ícone, onde uma linha dele continua. Os ângulos saem
+    do próprio ícone.
+  - Seta: a haste corre e dobra no braço de baixo, e o braço de cima para a um vão da quina. Para cima
+    e para baixo são a seta para a direita girada.
+  - Cheio: forma fechada enche até a borda de fora do traço; o desenho de dentro vira vazado de 2; onde
+    a abertura passa pela forma, vira fenda com vão de 2 dos dois lados da linha; ponta de seta vira o
+    A cheio, com quina viva só na ponta; ícone só de linha fica igual ao traço (a pausa vira duas
+    barras, e o infinito de Séries fica igual). Na busca, o aro segue de traço e a lente enche por
+    dentro, a um vão dele. Na hora e no site, a abertura do aro vira entalhe na borda.
+  - Redes no desenho e na cor oficiais, fora do pacote.
+  - Versão: correção de desenho sobe o terceiro número, ícone novo o segundo, troca de nome ou retirada
+    o primeiro. A família Arroba ainda não foi publicada, então começa em 1.0.0.
+  - Cada ícone tem no manifesto o campo `corte`, com uma ou duas frases sobre a abertura e o cheio dele,
+    e `leitura`, com o que ele quer dizer. Ícone novo leva os dois.
 - **No site:** `<Icone nome="ingresso" />` (`src/components/Icone.astro`) põe o SVG inline, com
   `aria-hidden` e `currentColor`; `versao="cheio"` para o cheio. Ele só inclui os ícones que a página usa,
   sem pedido extra. Nome que não existe quebra o build. Os poucos que quase toda página usa (o anel, as

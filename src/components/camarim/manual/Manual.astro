@@ -73,13 +73,14 @@ const vitrine = ['ingresso', 'data', 'local', 'favorito', 'link-externo'];
 
 <section class="cap leitura" id="icones" aria-labelledby="m-icones">
   <h2 id="m-icones" class="titulo-secao cap-titulo"><span class="num">{num('icones')}</span>Ícones</h2>
-  <p>A família tem {totalDaFamilia} ícones, desenhados na lógica da logo: traço de 2,5 numa grade de 24, ponta redonda, e um corte que nasce de uma linha do próprio ícone e sobe para a direita. Cada um vem em duas versões do mesmo desenho.</p>
+  <p>A família tem {totalDaFamilia} ícones, desenhados na lógica da logo: traço único de 2 numa grade de 24, ponta sempre reta e vão de 2 entre as peças. Onde o desenho é redondo, a curva é de compasso, e os cantos das caixas têm raio de 3,5. A quina viva fica só no ângulo de A: nas pontas de seta, do lápis e do alfinete. Cada ícone vem em duas versões do mesmo desenho.</p>
+  <p>O traço é contínuo, com no máximo uma abertura por ícone, e ela fica onde uma linha dele continua. Na seta, a haste corre e dobra no braço de baixo, e o braço de cima para a um vão da quina; as setas para cima e para baixo são a seta para a direita girada.</p>
   <div class="vitrine" aria-hidden="true">
     {['traco', 'cheio'].map((versao) => (
       <p><span class="etiqueta">{versao === 'traco' ? 'Traço' : 'Cheio'}</span>{vitrine.map((nome) => <Icone nome={nome} versao={versao as 'traco' | 'cheio'} />)}</p>
     ))}
   </div>
-  <p><strong>O traço é o padrão.</strong> O cheio marca o que está selecionado (a aba, o filtro, o favorito) e os momentos que pedem mais peso.</p>
+  <p><strong>O traço é o padrão.</strong> O cheio marca o que está selecionado (a aba, o filtro, o favorito) e os momentos que pedem mais peso. No cheio, a forma fechada enche até a borda de fora do traço e o desenho de dentro vira vazado de 2. A abertura vira fenda, com vão de 2 dos dois lados da linha, e a ponta de seta vira o A cheio. Ícone só de linha fica igual ao traço.</p>
   <p>O ícone não tem cor própria: ele pega a cor do texto em volta (<code>currentColor</code>). Precisa de 3:1 contra o fundo, como todo enfeite do site: na cor do texto ou do destaque, os dois já passam.</p>
   <p>Ao lado de uma palavra, o ícone é enfeite e fica escondido do leitor de tela (<code>aria-hidden</code>); quem lê é a palavra. Sozinho num botão, o botão leva o nome (<code>aria-label</code>). O desenho é feito para 24 px e lê a partir de 16 px.</p>
   <p>As redes ({REDES.map(r => r.nome).join(', ')}) não são da família: entram com o desenho e a cor oficiais de cada marca, sem mudança, e ficam fora do pacote. No site, link de rede é texto.</p>
