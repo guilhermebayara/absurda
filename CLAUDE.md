@@ -149,7 +149,7 @@ Cada sessão (no Claude Code, no Codex ou em outra ferramenta) recebe da convers
 identificador no começo do título ("ABS-1 · assunto", "ABS-2 · assunto"; as sessões até a L usaram
 uma letra). Regras de toda sessão:
 
-- Ler este arquivo, `notas/decisoes.md` e `notas/a-fazer.md` antes de começar.
+- Ler este arquivo, `notas/painel.md`, `notas/decisoes.md` e `notas/a-fazer.md` antes de começar.
 - Trazer a `main` para a `homologa` e nascer dela, numa `tst-<assunto>`.
 - Construir só os itens de "A construir" nomeados no prompt.
 - Antes de cada push: `npm run build` e as conferências de "Levar para a `main`".
