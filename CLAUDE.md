@@ -504,8 +504,9 @@ cada marca, numa versão só e fora do pacote da família.
   triângulo branco). A página de pessoa continua sem ícone de rede (ver "Páginas de pessoa"; revisão
   é a GUI-203).
 - **O anel dos botões** é peça do site, e não da família: `scripts/icones/anel.py` grava
-  `src/assets/anel/aro-seta.svg` e `aro-externo.svg`, que `<Aro />` usa (grade de 40, traço de 2,5, aberto pelas linhas da
-  seta, que ocupa 60% dele). É o mesmo anel no botão principal, no secundário, no sinal dos anos da
+  `src/assets/anel/aro-seta.svg` e `aro-externo.svg`, que `<Aro />` usa (grade de 40, seta em 60% dele). O traço é de 2,
+  o mesmo da seta da Arroba. A boca abre entre a haste e o braço de baixo da seta prolongados, com as pontas rentes à
+  borda de dentro de cada linha. Mudar o anel não sobe a versão da família, porque ele fica fora do manifesto. É o mesmo anel no botão principal, no secundário, no sinal dos anos da
   Agenda, na pulseira do celular e nas tabelas do Espelho; o giro no hover continua.
 - **Pacote:** `/marca/absurda-icones.zip` (traço e cheio, sem as redes), gerado no build por
   `scripts/logos-camarim.mjs`.

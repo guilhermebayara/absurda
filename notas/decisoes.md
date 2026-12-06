@@ -604,3 +604,9 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   O anel dos botões é o novo: traço de 2,5, seta em 60% dele, aberto pelas linhas da seta, com o giro no
   hover. O anel é peça do site, fora da família. A página de pessoa segue sem ícone de rede (GUI-203 fica
   para depois). (CLAUDE.md, "Ícones".)
+- **2026-12-06, o anel dos botões passa para a Arroba (ABS-31).** O aro ganha o traço de 2, o mesmo da seta,
+  e a boca do @ abre entre a haste e o braço de baixo da seta prolongados, com as pontas rentes à borda de
+  dentro de cada linha. O Gui escolheu a proposta B, desenhada no chat. O anel segue fora do manifesto e do
+  pacote, então a versão da família fica em 1.0.0. A entrada de 5 dez 2026 sobre o traço de 2,5 fica como
+  histórico. Por quê: o anel ficou no desenho da luz negra quando o PR 36 trouxe a família Arroba. (CLAUDE.md,
+  "Ícones"; `scripts/icones/anel.py`.)
