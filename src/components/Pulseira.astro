@@ -1,5 +1,7 @@
 ---
 import Arroba from './marca/Arroba.astro';
+import Icone from './Icone.astro';
+import Aro from './Aro.astro';
 
 interface Props {
   nome: string;
@@ -19,7 +21,7 @@ const Tag = url ? 'a' : 'span';
     <span class="pulseira-estampa" aria-hidden="true">
       <span class="pulseira-trilho">{Array.from({ length: 24 }).map(() => <><Arroba class="pulseira-marca" /><span>{area}</span></>)}</span>
     </span>
-    {url && <span class="pulseira-destino"><span class="pulseira-destino-nome">{destino ?? 'Abrir'}</span><span class="pulseira-seta" aria-hidden="true">↗</span><span class="pulseira-anel" aria-hidden="true"><svg class="anel-arco" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" /></svg><svg class="anel-seta" viewBox="0 0 16 16"><path d="M4.5 3.5h8v8M12.5 3.5 3.5 12.5" /></svg></span><span class="so-leitor"> (abre em outra aba)</span></span>}
+    {url && <span class="pulseira-destino"><span class="pulseira-destino-nome">{destino ?? 'Abrir'}</span><span class="pulseira-seta" aria-hidden="true"><Icone nome="link-externo" /></span><span class="pulseira-anel" aria-hidden="true"><span class="anel-aro"><Aro tipo="externo" /></span><span class="anel-seta"><Icone nome="seta-diagonal" /></span></span><span class="so-leitor"> (abre em outra aba)</span></span>}
     <span class="pulseira-rabo" aria-hidden="true"></span>
   </Tag>
 </li>
@@ -44,7 +46,8 @@ const Tag = url ? 'a' : 'span';
     li:hover .pulseira-trilho, li:focus-within .pulseira-trilho { animation-play-state: running; }
   }
   /* Pulseira com link: o destino fica escrito perto da sobra, com a seta de link externo. */
-  .pulseira-seta { margin-left: 0.35em; }
+  .pulseira-seta { display: inline-block; width: 1.25em; height: 1.25em; margin-left: 0.35em; vertical-align: -0.3em; }
+  .pulseira-seta :global(svg), .anel-aro :global(svg), .anel-seta :global(svg) { display: block; width: 100%; height: 100%; }
   .pulseira-anel { display: none; }
   .pulseira-destino { flex: none; padding: 0 0.9rem; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; }
   .pulseira-estampa :global(.pulseira-marca) { flex: none; height: 1.35rem; width: auto; }
@@ -65,9 +68,8 @@ const Tag = url ? 'a' : 'span';
     .pulseira-destino-nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .pulseira-seta { display: none; }
     .pulseira-anel { display: block; position: relative; width: 2rem; height: 2rem; }
-    .anel-arco { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(158.5deg); }
-    .anel-arco circle { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-dasharray: 75.8 31; }
-    .anel-seta { position: absolute; inset: 0; margin: auto; width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .anel-aro { position: absolute; inset: 0; }
+    .anel-seta { position: absolute; inset: 20%; }
   }
   @media (prefers-reduced-motion: reduce) { .pulseira-trilho { animation: none; } }
 </style>

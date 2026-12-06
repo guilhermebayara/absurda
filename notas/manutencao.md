@@ -40,6 +40,14 @@ cat .guarda-producao.json
 npm run confere:arquivo
 ```
 
+O build já roda o `confere:icones` (manifesto da família de ícones contra os arquivos). Confira também
+que o manifesto publicado é o do repositório (a versão e o hash têm de ser iguais):
+
+```bash
+curl -s https://festaabsurda.com/marca/icones/manifesto.json | head -c 300; echo
+head -c 300 public/marca/icones/manifesto.json; echo
+```
+
 Os seis de navegador, um depois do outro (não em paralelo: o `confere:barra` mede quadros):
 
 ```bash

@@ -10,12 +10,13 @@ interface Props {
   indice: number;
 }
 const { tituloComo: Titulo = 'h3', nome, papel, logo, texto, url, destino, indice } = Astro.props;
+import Icone from './Icone.astro';
 ---
 <li class:list={['marca', { 'marca-b': indice % 2 === 1 }]} data-anima="surge" style={`--i:${indice}`}>
   {papel && <p class="marca-papel">{papel}</p>}
   <Titulo class="marca-nome">{logo ? <img src={logo} alt={nome} /> : nome}</Titulo>
   {texto && <p class="marca-texto">{texto}</p>}
-  {url && <p class="marca-link"><a href={url} target="_blank" rel="noopener">{destino ?? 'Conhecer'}<span aria-hidden="true"> ↗</span><span class="so-leitor"> (abre em outra aba)</span></a></p>}
+  {url && <p class="marca-link"><a href={url} target="_blank" rel="noopener">{destino ?? 'Conhecer'}<span class="marca-seta" aria-hidden="true"><Icone nome="link-externo" /></span><span class="so-leitor"> (abre em outra aba)</span></a></p>}
 </li>
 
 <style>
@@ -27,6 +28,8 @@ const { tituloComo: Titulo = 'h3', nome, papel, logo, texto, url, destino, indic
   .marca-texto { max-width: 26em; margin-top: var(--e-2); font-size: 1.0625rem; line-height: 1.4; }
   .marca-link { margin-top: var(--e-3); padding-top: 0.9rem; border-top: 2px solid var(--m-texto); font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.16em; }
   .marca-link a { text-decoration: none; }
+  .marca-seta { display: inline-block; width: 1.3em; height: 1.3em; margin-left: 0.4em; vertical-align: -0.3em; }
+  .marca-seta :global(svg) { display: block; width: 100%; height: 100%; }
   .marca-link a:focus-visible { outline-color: var(--m-texto); }
   .marca-link a:hover, .marca-link a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 </style>

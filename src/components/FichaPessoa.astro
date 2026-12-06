@@ -15,13 +15,14 @@ const linhas = [
   { rotulo: 'Na @bsurda', itens: projetos, externa: false },
   { rotulo: 'Fora daqui', itens: links, externa: true, empilhada: true },
 ].filter((linha) => linha.itens.length > 0);
+import Icone from './Icone.astro';
 ---
 <dl class="ficha">
   {linhas.map(({ rotulo, itens, externa, empilhada }) => (
     <div>
       <dt>{rotulo}</dt>
       <dd><ul class={empilhada ? 'ficha-pilha' : 'ficha-lado'}>{itens.map((item) => (
-        <li><a href={item.url} target={externa ? '_blank' : undefined} rel={externa ? 'noopener' : undefined}>{item.rotulo}{externa && <><span class="ficha-seta" aria-hidden="true">↗</span><span class="so-leitor"> (abre em outra aba)</span></>}</a>{item.papel && <span class="pessoa-papel">{item.papel}</span>}</li>
+        <li><a href={item.url} target={externa ? '_blank' : undefined} rel={externa ? 'noopener' : undefined}>{item.rotulo}{externa && <><span class="ficha-seta" aria-hidden="true"><Icone nome="link-externo" /></span><span class="so-leitor"> (abre em outra aba)</span></>}</a>{item.papel && <span class="pessoa-papel">{item.papel}</span>}</li>
       ))}</ul></dd>
     </div>
   ))}
@@ -35,7 +36,8 @@ const linhas = [
   .ficha a { text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
   .ficha-lado { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; }
   .ficha-pilha { display: grid; gap: 0.45rem; }
-  .ficha-seta { display: inline-block; margin-left: 0.3em; font-size: 0.8em; font-weight: 500; }
+  .ficha-seta { display: inline-block; width: 0.95em; height: 0.95em; margin-left: 0.3em; vertical-align: -0.12em; }
+  .ficha-seta :global(svg) { display: block; width: 100%; height: 100%; }
   .pessoa-papel { margin-left: 0.7em; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--suave); white-space: nowrap; }
   @media (max-width: 720px) { .ficha > div { grid-template-columns: minmax(0, 1fr); } }
 </style>

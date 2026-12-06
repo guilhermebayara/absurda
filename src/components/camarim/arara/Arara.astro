@@ -1,9 +1,11 @@
 ---
-// A Arara: o lugar de pegar a logo, as cores e a fonte (CLAUDE.md, "Camarim"). Cada item abre uma
+// A Arara: o lugar de pegar a logo, as cores, a fonte e os ícones (CLAUDE.md, "Camarim"). Cada item abre uma
 // folha com o que levar, a regra e o nome no código. A busca acha qualquer item pelo nome.
-// Item novo (versão de logo, tinta, fonte e, com a ABS-19, a família de ícones): uma linha no dado,
-// um cartão com data-busca e a ficha correspondente no fim, em "Fichas".
-import { FONTE, PACOTE, TINTAS, blocos, logos, paraBusca } from '../comum/dados';
+// Item novo (versão de logo, tinta, fonte): uma linha no dado, um cartão com data-busca e a ficha
+// correspondente no fim, em "Fichas". Os ícones (ABS-19) seguem o modelo dos temas: são muitos, então
+// a folha é montada no navegador a partir de um JSON pequeno, e sem JavaScript o cartão já traz os SVGs.
+import { FAMILIA, FONTE, GRUPOS_DE_ICONES, PACOTE, PACOTE_ICONES, REDES, TINTAS, blocos, logos, paraBusca } from '../comum/dados';
+import Icone from '../../Icone.astro';
 import { dois, razaoEntre, nivelTexto } from '../../../../scripts/cores-temas.mjs';
 
 const [principal] = logos;
@@ -19,6 +21,10 @@ const [doSite, ...outras] = blocos;
 // Dados de cada tema para montar a folha no navegador: a folha dos temas não pesa no HTML.
 const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas }) =>
   temas.map(tema => [tema.id, { nome: tema.nome, paleta: nome, codigo: id, onde, fundo: tema.fundo, texto: tema.texto, destaque: tema.destaque }])));
+// O mesmo para cada ícone: o que a folha precisa dizer, sem o desenho (a folha lê o SVG do arquivo).
+const iconesDaFolha = Object.fromEntries([...GRUPOS_DE_ICONES.flatMap(({ nome, itens }) => itens.map(icone => [icone.id, { nome: icone.nome, grupo: nome, leitura: icone.leitura, corte: icone.corte, nota: icone.nota }])),
+  ...REDES.map(icone => [icone.id, { nome: icone.nome, grupo: 'Redes', rede: true, cor: icone.cor, nota: icone.nota }])]);
+const totalDaFamilia = GRUPOS_DE_ICONES.reduce((soma, { itens }) => soma + itens.length, 0);
 ---
 <section class="cap destaque-cap" aria-label="A logo principal">
   <div class="logo-destaque">
@@ -35,7 +41,7 @@ const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas 
 
 <div class="cap busca" role="search" data-busca-caixa hidden>
   <label for="busca-arara" class="etiqueta">Procurar na arara</label>
-  <input id="busca-arara" type="search" placeholder="Arroba, vinho, Urbanist…" autocomplete="off" spellcheck="false" />
+  <input id="busca-arara" type="search" placeholder="Arroba, vinho, Urbanist, ingresso…" autocomplete="off" spellcheck="false" />
   <p class="t-pequeno" aria-live="polite" data-busca-conta></p>
 </div>
 
@@ -128,7 +134,48 @@ const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas 
   </a>
 </section>
 
-<p class="cap busca-vazia t-apoio" data-busca-vazia hidden>Nada com esse nome na arara. Tente "logo", "cor" ou o nome de um tema.</p>
+<section class="cap" id="icones" aria-labelledby="icones-titulo" data-grupo-busca>
+  <h2 id="icones-titulo" class="titulo-secao cap-titulo"><span class="num">04</span>Ícones</h2>
+  <p class="t-apoio">{totalDaFamilia} ícones, cada um em traço e cheio, do mesmo desenho. O traço é o padrão; o cheio marca o que está selecionado. Toque num deles para pegar.</p>
+  {GRUPOS_DE_ICONES.map(({ nome, itens }) => (
+    <div data-grupo-busca>
+      <h3 class="sub">{nome}</h3>
+      <ul class="icones">
+        {itens.map((icone) => (
+          <li class="icone-cartao" id={'icone-' + icone.id} data-busca={paraBusca(`icone ${icone.nome} ${icone.id.replace(/-/g, ' ')} ${icone.leitura} ${icone.busca} ${nome}`)}>
+            <Icone nome={icone.id} class="icone-desenho" />
+            <p class="icone-nome">{icone.nome}</p>
+            <p class="icone-baixar" data-icone-baixar>
+              <a href={'/marca/icones/' + icone.arquivos.traco.arquivo} download>SVG traço</a>
+              <a href={'/marca/icones/' + icone.arquivos.cheio.arquivo} download>SVG cheio</a>
+            </p>
+            <button type="button" class="cobre" data-icone-ficha={icone.id} hidden><span class="so-leitor">Ficha do ícone {icone.nome}</span></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <div data-grupo-busca>
+    <h3 class="sub">Redes oficiais</h3>
+    <p class="grupo-texto">O desenho e a cor de cada marca, sem mudança. Ficam fora do pacote da família.</p>
+    <ul class="icones">
+      {REDES.map((icone) => (
+        <li class="icone-cartao icone-rede" id={'icone-' + icone.id} data-busca={paraBusca(`icone rede ${icone.nome} ${icone.busca}`)}>
+          <span class="icone-papel"><img src={'/marca/icones/' + icone.arquivos.oficial.arquivo} width="24" height="24" alt="" loading="lazy" /></span>
+          <p class="icone-nome">{icone.nome}</p>
+          <p class="icone-baixar" data-icone-baixar><a href={'/marca/icones/' + icone.arquivos.oficial.arquivo} download>SVG oficial</a></p>
+          <button type="button" class="cobre" data-icone-ficha={icone.id} hidden><span class="so-leitor">Ficha do ícone {icone.nome}</span></button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <a class="pacote" href={PACOTE_ICONES.href} download data-busca={paraBusca('icone pacote zip familia inteira')}>
+    <strong>A família num arquivo</strong>
+    <span>ZIP · {PACOTE_ICONES.medida} · versão {FAMILIA.versao}, sem as redes</span>
+  </a>
+</section>
+
+<p class="cap busca-vazia t-apoio" data-busca-vazia hidden>Nada com esse nome na arara. Tente "logo", "cor", "ícone" ou o nome de um tema.</p>
 
 <section class="fichas" aria-labelledby="fichas-titulo">
   <h2 id="fichas-titulo" class="sub">Fichas</h2>
@@ -203,6 +250,7 @@ const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas 
 </section>
 
 <script type="application/json" id="arara-temas" set:html={JSON.stringify(temasDaFolha)} />
+<script type="application/json" id="arara-icones" set:html={JSON.stringify(iconesDaFolha)} />
 
 <script>
   import { iniciarArara } from './arara';
@@ -273,6 +321,16 @@ const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas 
   .fonte-pesos { font-size: 0.875rem; font-weight: 600; }
   .fonte-amostra-ficha { font-size: var(--t-4); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
 
+  .icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 8.5rem), 1fr)); gap: 0.6rem; }
+  .icone-cartao { position: relative; display: grid; justify-items: start; align-content: space-between; gap: 0.6rem; min-height: 8rem; padding: 0.85rem 0.9rem; border-radius: 0.9rem; box-shadow: inset 0 0 0 1px var(--linha); scroll-margin-top: 8rem; }
+  .icone-cartao :global(.icone-desenho) { width: 2.5rem; height: 2.5rem; }
+  .icone-papel { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
+  .icone-papel img { width: 1.75rem; height: 1.75rem; }
+  .icone-nome { font-size: 0.875rem; font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+  .icone-baixar { display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; font-size: 0.8125rem; font-weight: 700; }
+  .icone-baixar[hidden] { display: none; }
+  @media (hover: hover) { .icone-cartao:has(.cobre:hover) .icone-nome { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+
   .pranchas { display: grid; gap: var(--e-3); }
   .prancha { display: grid; gap: var(--e-1); }
   .prancha .papel { aspect-ratio: 5 / 2; }
@@ -288,4 +346,14 @@ const temasDaFolha = Object.fromEntries(blocos.flatMap(({ id, nome, onde, temas 
     .tinta { min-height: 0; }
     .temas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+</style>
+
+<style is:global>
+  /* A folha de um ícone, montada no navegador (arara.ts). O desenho vem do arquivo, como máscara na
+     cor do texto da folha; a rede vem como imagem, na cor dela, sobre o papel claro. */
+  .icone-pranchas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+  .icone-prancha { display: grid; gap: 0.4rem; justify-items: center; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .icone-prancha i { width: 5.5rem; height: 5.5rem; background: currentColor; -webkit-mask: var(--desenho) center / 75% no-repeat; mask: var(--desenho) center / 75% no-repeat; }
+  .icone-prancha .icone-papel-folha { display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border-radius: 0.75rem; background: #fff; }
+  .icone-prancha .icone-papel-folha img { width: 75%; height: 75%; }
 </style>

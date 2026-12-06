@@ -5,3 +5,6 @@ dist/
 .env.*
 .DS_Store
 .guarda-producao.json
+
+# Geradores de ícones (scripts/icones/)
+__pycache__/

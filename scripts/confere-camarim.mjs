@@ -92,6 +92,7 @@ function conferePngs(html) {
 
 // O pacote: os 36 arquivos da marca, em pastas por formato (scripts/logos-camarim.mjs).
 const PACOTE = '/marca/absurda-marca.zip';
+const PACOTE_ICONES = '/marca/absurda-icones.zip';
 const pastaNoPacote = (nome) => 'absurda-marca/' + (nome.endsWith('.svg') ? 'svg' : nome.endsWith('-1000.png') ? 'png-1000-tela' : 'png-3000-impressao') + '/' + nome;
 function conferePacote() {
   const arquivo = join(dist, PACOTE);
@@ -150,7 +151,7 @@ let paginas = 0;
 // As três páginas e as âncoras que cada uma precisa ter (os capítulos, a ficha de cada logo e os temas).
 const ANCORAS = {
   '/camarim': ['logo', 'cores', 'fonte', 'logo-completo', 'logo-arroba', 'logo-vertical', 'logo-silabas', 'logo-arroba-escrito', 'logo-arroba-escrito-grande', 'cor-escura', 'cor-branca', 'fonte-urbanist', ...temas.map(({ id }) => id)],
-  '/camarim/manual': ['logo', 'cores', 'tipografia', 'voz'],
+  '/camarim/manual': ['logo', 'cores', 'tipografia', 'icones', 'voz'],
   '/camarim/espelho': ['tokens', 'contraste', 'provar-tema', 'comparar-uso', 'tipo', 'espaco', 'movimento', 'pecas'],
 };
 
@@ -179,6 +180,8 @@ for (const arquivo of listarHtml(dist)) {
   const baixaveis = links.filter((tag) => /\sdownload(?:[\s=>]|$)/i.test(tag)).map((tag) => atributo(tag, 'href'));
   for (const href of baixaveis) {
     if (href === PACOTE) continue;
+    // Ícones (ABS-19): o pacote e os SVGs da família; o confere:icones confere o conteúdo.
+    if ((href === PACOTE_ICONES || href?.startsWith('/marca/icones/')) && existsSync(join(dist, href))) continue;
     if (!href?.startsWith('/marca/') || !downloads.includes(href.slice('/marca/'.length)) || !existsSync(join(dist, href))) problemas.push(`${caminho} aponta para um download ausente: ${href}.`);
   }
   for (const id of ANCORAS[caminho] ?? []) {
@@ -191,6 +194,7 @@ for (const arquivo of listarHtml(dist)) {
       if (!baixaveis.includes('/marca/' + nome)) problemas.push(`Falta o download de ${nome}.`);
     }
     if (!baixaveis.includes(PACOTE)) problemas.push(`Falta o download de ${PACOTE}.`);
+    if (!baixaveis.includes(PACOTE_ICONES)) problemas.push(`Falta o download de ${PACOTE_ICONES}.`);
     // Endereços do Camarim de antes: o script da Arara leva cada um ao lugar novo.
     for (const antigo of ['cores-da-marca', 'a-definir', 'site', 'temas']) {
       if (!html.includes(`'${antigo}'`)) problemas.push(`A Arara não leva mais #${antigo} ao lugar novo.`);

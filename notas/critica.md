@@ -151,7 +151,7 @@ Matriz padrão da base: 320, 390, 768, 1024 e 1440 px. Acrescentar:
 - Regras do repositório: CLAUDE.md inteiro, com atenção a "Conferências do site", "Fotos, ícones e prévia
   de compartilhamento", "Leveza" e "Cuidados que já custaram tempo".
 - O que os testes já travam: `confere:temas`, `confere:links`, `confere:agenda`, `confere:atracoes`,
-  `confere:exemplos`, `confere:camarim` (no build); `confere:calmo`, `confere:parede`, `confere:barra`,
+  `confere:exemplos`, `confere:camarim`, `confere:icones` (no build); `confere:calmo`, `confere:parede`, `confere:barra`,
   `confere:pilha` e `confere:contraste` (navegador, na máquina ou por `confere-site.yml`). A sessão de
   QA não repete o que eles já garantem.
 - Norma de acessibilidade: WCAG 2.2 AA (alvo de toque de 24 px, 44 px como recomendação).

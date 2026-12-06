@@ -1,0 +1,1495 @@
+{
+ "familia": "@bsurda, Arroba",
+ "versao": "1.0.0",
+ "total": 62,
+ "hash": "d496f0083815fbf1de2fa7e2402c48dd9e0632e5d9b5ce4d9e19c4ccfa0b9f24",
+ "regras": "https://festaabsurda.com/camarim/manual#icones",
+ "grupos": [
+  {
+   "id": "navegacao",
+   "nome": "Navegação e ação"
+  },
+  {
+   "id": "festa",
+   "nome": "Festa e evento"
+  },
+  {
+   "id": "redes",
+   "nome": "Comunicação e redes"
+  },
+  {
+   "id": "gestao",
+   "nome": "Gestão"
+  }
+ ],
+ "icones": [
+  {
+   "grupo": "navegacao",
+   "id": "seta-direita",
+   "nome": "Seta para a direita",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A haste corre e dobra no braço de baixo. O braço de cima para a um vão da quina. No cheio, a ponta vira o A cheio.",
+   "leitura": "seta, avançar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "seta-direita-traco.svg",
+     "sha256": "f08abc32b50a53e6577cd09a82021da3515e0925e354f69713420b892c356326"
+    },
+    "cheio": {
+     "arquivo": "seta-direita-cheio.svg",
+     "sha256": "3936532191eed4c710f9ec3a2925866a0b09bcbea144f8c591bb78159e7ab9fa"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-esquerda",
+   "nome": "Seta para a esquerda",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A seta para a direita espelhada: a haste segue dobrando no braço de baixo.",
+   "leitura": "seta, voltar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "seta-esquerda-traco.svg",
+     "sha256": "453f54b497ffd6505ab54765a19d8bf37e09c305295418b50ce57c3dd0e54339"
+    },
+    "cheio": {
+     "arquivo": "seta-esquerda-cheio.svg",
+     "sha256": "fe8f7f375badd9fda5074808aea1d8673a51a4231598fc2b2f86c6df1a89d025"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-cima",
+   "nome": "Seta para cima",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A seta para a direita girada para cima, com o mesmo corte.",
+   "leitura": "seta para cima, subir",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "seta-cima-traco.svg",
+     "sha256": "9dffd7027c28a8cc44b3d79e411bb0f7b1445680d9b3b9f56c231cef31b010dd"
+    },
+    "cheio": {
+     "arquivo": "seta-cima-cheio.svg",
+     "sha256": "5b801127778c9abc2f38335c353bd6a54b2d31228bdd396e1993d196986e6ae5"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-baixo",
+   "nome": "Seta para baixo",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A seta para a direita girada para baixo, com o mesmo corte.",
+   "leitura": "seta para baixo, descer",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "seta-baixo-traco.svg",
+     "sha256": "36764246b8a4799f4a933d6c5a3f3f1bf28787cd0e2facee978eaa09c0a3d44b"
+    },
+    "cheio": {
+     "arquivo": "seta-baixo-cheio.svg",
+     "sha256": "79b7a68943d7b7976a42e620eb81de343ffe84f8abf5a0ca3a3b4e5ecd6abda6"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "seta-diagonal",
+   "nome": "Seta na diagonal",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A haste sobe para a direita e dobra no braço em pé. O braço deitado para a um vão da quina.",
+   "leitura": "seta para fora, abrir",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "seta-diagonal-traco.svg",
+     "sha256": "f0071c8e0ce82e5c7f4f4790cb0ab0a68753e74fc611b442d0f0c124249846ed"
+    },
+    "cheio": {
+     "arquivo": "seta-diagonal-cheio.svg",
+     "sha256": "880f981e73c1a328cc5ca5ca55433600a776f8c8e534fbb751705d9905f71812"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "link-externo",
+   "nome": "Link externo",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A haste, prolongada, abre o canto da caixa com vão de 2 dos dois lados. O braço de cima da ponta para a um vão da quina. No cheio, a abertura vira fenda.",
+   "leitura": "abrir fora, link",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "link-externo-traco.svg",
+     "sha256": "432b12b30f2f5e0e9c01f1eaa8993d9e00d8d689af7e1a3e5d93e01b407f2644"
+    },
+    "cheio": {
+     "arquivo": "link-externo-cheio.svg",
+     "sha256": "bcb931db99be5899265fc645181a5692728f25769a8e3fb171cd30d5ae7d18a4"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "mais",
+   "nome": "Mais",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Sem abertura: as duas linhas se cruzam inteiras.",
+   "leitura": "mais, adicionar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "mais-traco.svg",
+     "sha256": "51e0f8ede1b6fd2d23939fe363bdc1b9b81425586344fdb19eab55de44e5bc25"
+    },
+    "cheio": {
+     "arquivo": "mais-cheio.svg",
+     "sha256": "51e0f8ede1b6fd2d23939fe363bdc1b9b81425586344fdb19eab55de44e5bc25"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "menos",
+   "nome": "Menos",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Uma linha só, sem abertura.",
+   "leitura": "menos, recolher",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "menos-traco.svg",
+     "sha256": "42be55ebea2631f0c406f58672f4eca439f8d57450ef6e220ddf8f9f64cd562d"
+    },
+    "cheio": {
+     "arquivo": "menos-cheio.svg",
+     "sha256": "42be55ebea2631f0c406f58672f4eca439f8d57450ef6e220ddf8f9f64cd562d"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "fechar",
+   "nome": "Fechar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Sem abertura: as duas diagonais se cruzam inteiras.",
+   "leitura": "fechar, x",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "fechar-traco.svg",
+     "sha256": "1b201e7fece4df24a0e5eeffc7423c90f2ed3a9c552133f350dd6d232c33a800"
+    },
+    "cheio": {
+     "arquivo": "fechar-cheio.svg",
+     "sha256": "1b201e7fece4df24a0e5eeffc7423c90f2ed3a9c552133f350dd6d232c33a800"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "menu",
+   "nome": "Menu",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Linhas paralelas do mesmo comprimento, sem abertura.",
+   "leitura": "menu",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "menu-traco.svg",
+     "sha256": "41f702d4d214088cf29ec2b3875983de9a445cd04f70ee11a0bd8bbacb56148e"
+    },
+    "cheio": {
+     "arquivo": "menu-cheio.svg",
+     "sha256": "41f702d4d214088cf29ec2b3875983de9a445cd04f70ee11a0bd8bbacb56148e"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "busca",
+   "nome": "Busca",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Um traço só: sai do cabo e dá a volta no vidro, deixando a abertura ao lado do cabo. No cheio, a lente enche por dentro, a um vão do aro.",
+   "leitura": "busca, lupa",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "busca-traco.svg",
+     "sha256": "d14193e6134bb3c43d93e8e4e8da40465a236020b083afe3ee4a9185369097dc"
+    },
+    "cheio": {
+     "arquivo": "busca-cheio.svg",
+     "sha256": "40842fc4d4f15c23b2291d79e3c875b0b164710d7f1de2a14e0b9285b6380b76"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "filtro",
+   "nome": "Filtro",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Sem abertura: o funil é um contorno só, de quinas vivas. No cheio, enche até a borda de fora.",
+   "leitura": "filtro, funil",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "filtro-traco.svg",
+     "sha256": "3b326fe2cd848ee3697fa44eac059bfa2921df2e9face5bfe115fb09c7e97edb"
+    },
+    "cheio": {
+     "arquivo": "filtro-cheio.svg",
+     "sha256": "b1d4bc31eed57a54dd5198875c94014a02a268b77a5d6846f8324b3b1e5b320b"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "ordenar",
+   "nome": "Ordenar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Cada seta tem o corte da seta: a haste dobra num braço e o outro para a um vão da quina. No cheio, as pontas viram o A cheio.",
+   "leitura": "ordenar, subir e descer",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "ordenar-traco.svg",
+     "sha256": "01b3fe357b4dedbc70f363f672c1710652d648c357619038a3ba74f69ac8668a"
+    },
+    "cheio": {
+     "arquivo": "ordenar-cheio.svg",
+     "sha256": "162c76421c2a24efa4880da41fa01fc5cf5c57a052eaca9a83a9e8664d1ec3f9"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "editar",
+   "nome": "Editar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Um traço contorna o corpo e a ponta, com quina viva na ponta do lápis. A cinta da borracha cruza o corpo e, no cheio, vira vazado.",
+   "leitura": "editar, lápis",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "editar-traco.svg",
+     "sha256": "3f4d63995cb0d2ce1742e09f102a7f285ce5c5e69cf4f42d8c9ac3ed281211a2"
+    },
+    "cheio": {
+     "arquivo": "editar-cheio.svg",
+     "sha256": "5ac285bc1ed6b260b2d1621df37ffe73d8c6b999b50314b66ca3690cbb75abe3"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "apagar",
+   "nome": "Apagar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A tampa fica inteira e o corpo abre embaixo dela, num traço que desce, faz os cantos de baixo e sobe. No cheio, os riscos de dentro ficam vazados.",
+   "leitura": "apagar, lixeira",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "apagar-traco.svg",
+     "sha256": "c1c2799e4d558673bbfd5c696d08746bb8664d9e11bafbc6eec04cca16e39a67"
+    },
+    "cheio": {
+     "arquivo": "apagar-cheio.svg",
+     "sha256": "a43bead39b6cf589413ec02ec0f99db9d0481b2abe931ee6afad182634807b16"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "copiar",
+   "nome": "Copiar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A folha de trás para a um vão da folha da frente. No cheio, a da frente enche.",
+   "leitura": "copiar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "copiar-traco.svg",
+     "sha256": "de2097966229d120b9b9b3b4a6a0bc3beefb0d2ea93b47e0a5f18ba69892ad6e"
+    },
+    "cheio": {
+     "arquivo": "copiar-cheio.svg",
+     "sha256": "b041c8d4fc5679f6938821095a45d2b49829af55991854b51e5ae2c53ac52685"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "baixar",
+   "nome": "Baixar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A haste desce e dobra num braço da seta; o outro braço para a um vão da quina. A bandeja fica aberta no alto, de ponta reta.",
+   "leitura": "baixar, download",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "baixar-traco.svg",
+     "sha256": "fa02ec28cdf738506b15e0343a19905739fbb23207de3037dde7d8e688cff2e6"
+    },
+    "cheio": {
+     "arquivo": "baixar-cheio.svg",
+     "sha256": "b0739d80daf62173722b04b8fa5716c130fb980d4fb3326362c8fbbe90e733be"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "compartilhar",
+   "nome": "Compartilhar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A caixa abre no alto para a haste sair. A seta dobra num braço e o outro para a um vão da quina.",
+   "leitura": "compartilhar, enviar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "compartilhar-traco.svg",
+     "sha256": "ba37f22c50d8fb8ff27ff2d00bd69e25b178383daaa8cc3fcac6981fd2eac1bf"
+    },
+    "cheio": {
+     "arquivo": "compartilhar-cheio.svg",
+     "sha256": "a8fb17a70b8fbd5342975377940b5120c75cf288cf298908fdbe492c55f729dd"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "confirmar",
+   "nome": "Confirmar",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Uma linha só, dobrada uma vez.",
+   "leitura": "confirmar, ok",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "confirmar-traco.svg",
+     "sha256": "472c7dcab84cedcce9a049ceac239fdf1001128d654861c182beea4b3bbefac7"
+    },
+    "cheio": {
+     "arquivo": "confirmar-cheio.svg",
+     "sha256": "472c7dcab84cedcce9a049ceac239fdf1001128d654861c182beea4b3bbefac7"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "favorito",
+   "nome": "Favorito",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Dois lóbulos de compasso se juntam na ponta de baixo, num contorno fechado e sem abertura. No cheio, enche até a borda de fora.",
+   "leitura": "favorito, curtir",
+   "nota": "",
+   "busca": "coracao salvar curtir",
+   "arquivos": {
+    "traco": {
+     "arquivo": "favorito-traco.svg",
+     "sha256": "3af75beafe0531ae2c4df127961b6acb4b0bb36811a3e010c8cf94f63bec489e"
+    },
+    "cheio": {
+     "arquivo": "favorito-cheio.svg",
+     "sha256": "0b6f90f44149bbde89980b4b391bbd2c098c46844d17288752375ecdc425854f"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "play",
+   "nome": "Play",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Sem abertura: o triângulo é um contorno fechado. No cheio, enche até a borda de fora.",
+   "leitura": "play, tocar",
+   "nota": "",
+   "busca": "tocar video set",
+   "arquivos": {
+    "traco": {
+     "arquivo": "play-traco.svg",
+     "sha256": "0e8178d078c07caf1e7ca0487fccb2a239100a9ea7d3ccd21f2f6d63c45cabbc"
+    },
+    "cheio": {
+     "arquivo": "play-cheio.svg",
+     "sha256": "c6c3f2ede18ec8f7131e3b333156eb9627cdea74f8f780368fa70ebbeb58652d"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "pausa",
+   "nome": "Pausa",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Duas linhas paralelas. No cheio, viram duas barras.",
+   "leitura": "pausa",
+   "nota": "",
+   "busca": "parar",
+   "arquivos": {
+    "traco": {
+     "arquivo": "pausa-traco.svg",
+     "sha256": "048f1e2e684cb8c76c239cdec972fdb87f1a84d90d2505db76a0404efbe42086"
+    },
+    "cheio": {
+     "arquivo": "pausa-cheio.svg",
+     "sha256": "4fa01658e063c14f451194380f8f2dfda219ac0b142f23e60732b0c7c7eb5e1a"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "inicio",
+   "nome": "Início",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O beiral corre inteiro até a direita e a parede da direita para a um vão dele. No cheio, a casa enche e a porta vira vazado.",
+   "leitura": "início, casa",
+   "nota": "",
+   "busca": "home casa pagina inicial",
+   "arquivos": {
+    "traco": {
+     "arquivo": "inicio-traco.svg",
+     "sha256": "12621a57930437ed0a3496780805bfc508c912e8236112bce8fbc3149f0ed975"
+    },
+    "cheio": {
+     "arquivo": "inicio-cheio.svg",
+     "sha256": "197f76af1868233771a89653117168bb91a37e441d73b4aeb20970444db38526"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "ajustes",
+   "nome": "Ajustes",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Um contorno fechado de seis dentes, com um aro dentro, a um vão dele. No cheio, enche e o miolo vira vazado.",
+   "leitura": "ajustes, configurações",
+   "nota": "",
+   "busca": "engrenagem configuracoes preferencias",
+   "arquivos": {
+    "traco": {
+     "arquivo": "ajustes-traco.svg",
+     "sha256": "c050fca05e8758732f170b38fb1eeec468b32254a7e366a379e549a95fe07291"
+    },
+    "cheio": {
+     "arquivo": "ajustes-cheio.svg",
+     "sha256": "df0d852047254d9daa21cf01ed64b1e35e4f463424332806467f824772716d0f"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "tema-claro",
+   "nome": "Tema claro",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Os raios ficam soltos em volta do aro, cada um a mais de um vão dele. No cheio, o aro vira disco.",
+   "leitura": "sol, claro",
+   "nota": "",
+   "busca": "sol dia luz modo",
+   "arquivos": {
+    "traco": {
+     "arquivo": "tema-claro-traco.svg",
+     "sha256": "138d79839facce5d9f0434823f9a14108c3cb3d9efe2c387f733c449b3e441e6"
+    },
+    "cheio": {
+     "arquivo": "tema-claro-cheio.svg",
+     "sha256": "6a7049988ccce0861c4a414e486c98982442cf4f2254c52bd62d19bd274c2276"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "tema-escuro",
+   "nome": "Tema escuro",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A lua é um contorno fechado de duas curvas de compasso. No cheio, enche até a borda de fora.",
+   "leitura": "lua, escuro",
+   "nota": "",
+   "busca": "lua noite modo",
+   "arquivos": {
+    "traco": {
+     "arquivo": "tema-escuro-traco.svg",
+     "sha256": "5c7529d431961242905adb823d0f88c897859cac76bdf8aeb901a2644d6e5a57"
+    },
+    "cheio": {
+     "arquivo": "tema-escuro-cheio.svg",
+     "sha256": "97ef39218ac4391712e91b5736593f171fbced4ca0741525703df90cdc49b7db"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "recolher",
+   "nome": "Recolher",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A divisa separa o painel do resto da caixa. No cheio, o painel enche.",
+   "leitura": "recolher, fechar painel",
+   "nota": "",
+   "busca": "menu lateral fechar painel",
+   "arquivos": {
+    "traco": {
+     "arquivo": "recolher-traco.svg",
+     "sha256": "734f85a8fbd2fbb9d1b21c8cb95ceff97c0690d99d2540c7dae6ebc75577dea3"
+    },
+    "cheio": {
+     "arquivo": "recolher-cheio.svg",
+     "sha256": "eadd516c9f082cd3f857d0c3a18720dbad9607c12e57ded89b0e7a6062e0c53b"
+    }
+   }
+  },
+  {
+   "grupo": "navegacao",
+   "id": "pasta",
+   "nome": "Pasta",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A aba é um degrau no contorno fechado, sem abertura. No cheio, enche até a borda de fora.",
+   "leitura": "pasta, arquivos",
+   "nota": "",
+   "busca": "drive arquivos documentos",
+   "arquivos": {
+    "traco": {
+     "arquivo": "pasta-traco.svg",
+     "sha256": "91999b60f77bc5ca6ec12608d4df56425f213c56b67e779d5c6fd2dcec7659b9"
+    },
+    "cheio": {
+     "arquivo": "pasta-cheio.svg",
+     "sha256": "0a2a0d4769bd0a87a515f6e81e268962d4433b3f7b166079e79251b0d2ff2e47"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "data",
+   "nome": "Data",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "As abas atravessam a borda de cima da caixa. No cheio, elas param nessa borda e o cabeçalho vira vazado.",
+   "leitura": "calendário, data",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "data-traco.svg",
+     "sha256": "32b1122113719ffbdf3ce99cd8c9c005d8aa1b68d28e5789c7733c67ed3d3e39"
+    },
+    "cheio": {
+     "arquivo": "data-cheio.svg",
+     "sha256": "a796d01d1f8befec568517a5bbe1c2e284b23293db53d3a5248766fe3816a020"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "hora",
+   "nome": "Hora",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A abertura do aro continua o ponteiro, do outro lado do centro. No cheio, o disco enche, o ponteiro vira vazado e a abertura vira entalhe na borda.",
+   "leitura": "relógio, hora",
+   "nota": "",
+   "busca": "horario relogio tempo",
+   "arquivos": {
+    "traco": {
+     "arquivo": "hora-traco.svg",
+     "sha256": "19d6e9885bf1188a4fac474714abd2b5177fef8cd15fe5486900c23c1d0b6b5b"
+    },
+    "cheio": {
+     "arquivo": "hora-cheio.svg",
+     "sha256": "6d22eafd8b19bf9b4292aef313859e2d4f2180ec6834c6127b68b1f433ba1c08"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "local",
+   "nome": "Local",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O alfinete fecha em curva de compasso e termina numa ponta de quina viva, a do A. O aro de dentro, no cheio, vira vazado.",
+   "leitura": "local, mapa",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "local-traco.svg",
+     "sha256": "b26f5f9d0f88a644089d0411ccad1460350657985515b4d488bc0aa030bfcc16"
+    },
+    "cheio": {
+     "arquivo": "local-cheio.svg",
+     "sha256": "6ad16fb133b52e58531eece0550cf90834d26ca3fc1fb919547bf8dfe308d7b3"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "ingresso",
+   "nome": "Ingresso",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Os dois entalhes laterais são curvas de compasso e o picote fica solto, a um vão da borda. No cheio, o picote vira vazado.",
+   "leitura": "ingresso, entrada",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "ingresso-traco.svg",
+     "sha256": "cdaabe834c3da8bc43fa573da18a2ce059d7f9b42766c0de979c9cc140c42e4d"
+    },
+    "cheio": {
+     "arquivo": "ingresso-cheio.svg",
+     "sha256": "aeb2c896c7d7111125a952b1fbbb3d85640c93a9ce7fd51a27708505e1658dea"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "lista",
+   "nome": "Lista",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Cada fileira tem um marcador curto e uma linha, sem abertura de traço.",
+   "leitura": "lista de nomes",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "lista-traco.svg",
+     "sha256": "53dbd980ba2c6caddfd7a1e56a595c2352d81861d15f4afe36ee37516164fe80"
+    },
+    "cheio": {
+     "arquivo": "lista-cheio.svg",
+     "sha256": "53dbd980ba2c6caddfd7a1e56a595c2352d81861d15f4afe36ee37516164fe80"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "aniversario",
+   "nome": "Aniversário",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O corpo do bolo faz os cantos de baixo em curva de compasso e o recheio o cruza. No cheio, o recheio vira vazado.",
+   "leitura": "bolo, aniversário",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "aniversario-traco.svg",
+     "sha256": "cdd95517326994d19d7761ee1b924328dca1d06f0b31532206ca1c6fe577004b"
+    },
+    "cheio": {
+     "arquivo": "aniversario-cheio.svg",
+     "sha256": "234dd671041b820d3bcda685c92c2388d35d35309ca7d7e51e216621aaf934d1"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "musica",
+   "nome": "Música ou DJ",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Um traço só: a alça desce e vira a parede de fora de cada fone. No cheio, os fones enchem.",
+   "leitura": "fone, música, DJ",
+   "nota": "Fone no lugar da nota musical: a nota é de toda música; o fone é de quem toca.",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "musica-traco.svg",
+     "sha256": "8a109a3638af3623d7895e8620da4087003f6ed0fe00932d18a429d44f248543"
+    },
+    "cheio": {
+     "arquivo": "musica-cheio.svg",
+     "sha256": "4a1cd04e46de67ccd985de631c9a60133a18c95e3096d3a826562c6ba4c6e28c"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "palco",
+   "nome": "Palco",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A cápsula fica dentro do aro, que tem as laterais retas, e o pé continua o aro por baixo, sem base. No cheio, a cápsula enche.",
+   "leitura": "microfone, palco",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "palco-traco.svg",
+     "sha256": "4cc1886275299f0aeba169d80ae6fd4720dd13a6f022b94b59ad68edd363c149"
+    },
+    "cheio": {
+     "arquivo": "palco-cheio.svg",
+     "sha256": "919b86a5de32374e557b6b8622782a70c2b4882334f929f2de7e8a1ba2bcb24c"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "drag",
+   "nome": "Drag",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Um traço contorna o sapato e a linha de trás desce e vira o salto. No cheio, o sapato enche e o salto segue de traço.",
+   "leitura": "batom, drag",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "drag-traco.svg",
+     "sha256": "0044a61e7c0b98c2ede20b34f2042a8854ad9f49d84535bb8e95e42d5a190080"
+    },
+    "cheio": {
+     "arquivo": "drag-cheio.svg",
+     "sha256": "f424266e3b22ff2862226f81954531457ee9da1162793d9a8a15ccb831e65aae"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "foto",
+   "nome": "Foto",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A montanha e o sol ficam dentro da moldura. No cheio, os dois viram vazados.",
+   "leitura": "foto, imagem",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "foto-traco.svg",
+     "sha256": "7030c690686396a92ace9cae184bc079a5f9ef5f9224f77cc11ab16aea1c4809"
+    },
+    "cheio": {
+     "arquivo": "foto-cheio.svg",
+     "sha256": "95e296c1317e5cefa51ae130bbd1d0b3eb59ce66ae6bbb90840f657098780b0d"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "video",
+   "nome": "Vídeo",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O corpo faz os cantos em curva de compasso e a lente fica a um vão dele. No cheio, os dois enchem.",
+   "leitura": "vídeo, filmar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "video-traco.svg",
+     "sha256": "1cdb376512217805866dc5bd5dd61151a6a4eb2938146c6f399c52810f395edd"
+    },
+    "cheio": {
+     "arquivo": "video-cheio.svg",
+     "sha256": "af7b0926c1ec2717a17a0a0cecbddf60279a8b4dec54f5db46390bf6b092145c"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "camera",
+   "nome": "Câmera",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O visor é um degrau no contorno fechado do corpo. No cheio, a lente vira vazado.",
+   "leitura": "câmera, fotografia",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "camera-traco.svg",
+     "sha256": "fa9635a7addc55dc87d3a82ef89de653517f8edfe2b03d98d2d2ec8089031662"
+    },
+    "cheio": {
+     "arquivo": "camera-cheio.svg",
+     "sha256": "480824ac7dbc2bd56ea5b84324e64467fd6b53ce8b84a166759a95f923cc8d23"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "cracha",
+   "nome": "Crachá",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A presilha encosta no alto do crachá. No cheio, a foto e as linhas viram vazados.",
+   "leitura": "crachá, equipe",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "cracha-traco.svg",
+     "sha256": "43f403f82fd3d8b12319e031dcfcb281178a733341bb1796f3034b23e59e762b"
+    },
+    "cheio": {
+     "arquivo": "cracha-cheio.svg",
+     "sha256": "5f675ead12ead9353f4a584ad22998c79acee97c063edf3f22bc51656dc7b878"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "bebida",
+   "nome": "Bebida",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A taça é um triângulo fechado e o pé sai da ponta de baixo. No cheio, a taça enche.",
+   "leitura": "drink, bar",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "bebida-traco.svg",
+     "sha256": "a621ffd9447caadfb03c9a2019cff6138d1ee53c7b61bc80a9eea75cb8831d5e"
+    },
+    "cheio": {
+     "arquivo": "bebida-cheio.svg",
+     "sha256": "78bc0fdc573e5f5c48c595b81244ec6a40331634a0449117d972c7c3584e4671"
+    }
+   }
+  },
+  {
+   "grupo": "festa",
+   "id": "casa",
+   "nome": "Casa",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A porta abre o contorno do galpão embaixo, onde as paredes seguem, e a ripa a cruza. No cheio, a porta vira entalhe.",
+   "leitura": "casa de show, prédio",
+   "nota": "",
+   "busca": "local predio balada clube",
+   "arquivos": {
+    "traco": {
+     "arquivo": "casa-traco.svg",
+     "sha256": "34d56aabf262cf30f7fce477c38b07dac99ffbf6e271e9edac9db700ba56ddaa"
+    },
+    "cheio": {
+     "arquivo": "casa-cheio.svg",
+     "sha256": "92ff1acec59dfcb1a348a771a37cc94b9f8eed95f8c2d94a77ffc38ac3b71817"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "instagram",
+   "nome": "Instagram",
+   "rede": true,
+   "cor": "#000000",
+   "versoes": [
+    "oficial"
+   ],
+   "corte": "Sem corte: desenho e cor oficiais da marca, sem mudança.",
+   "leitura": "Instagram",
+   "nota": "Glifo oficial em preto (ou branco no fundo escuro). Não se redesenha nem se recolore.",
+   "busca": "rede social insta",
+   "arquivos": {
+    "oficial": {
+     "arquivo": "instagram.svg",
+     "sha256": "c6421dab019fd26a130155b7fc40eed978ea8bb643583dfa05ecdac7aa1682f2"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "tiktok",
+   "nome": "TikTok",
+   "rede": true,
+   "cor": "#000000",
+   "versoes": [
+    "oficial"
+   ],
+   "corte": "Sem corte: desenho e cor oficiais da marca, sem mudança.",
+   "leitura": "TikTok",
+   "nota": "Nota oficial, só em preto ou branco. O uso pede a licença da marca.",
+   "busca": "rede social video",
+   "arquivos": {
+    "oficial": {
+     "arquivo": "tiktok.svg",
+     "sha256": "e7a3fe38b593ab5407ee475b773e36004c70d27a1e3bb54a6573956530082710"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "youtube",
+   "nome": "YouTube",
+   "rede": true,
+   "cor": "#ff0000",
+   "versoes": [
+    "oficial"
+   ],
+   "corte": "Sem corte: desenho e cor oficiais da marca, sem mudança.",
+   "leitura": "YouTube",
+   "nota": "Ícone oficial, sempre com o retângulo e o triângulo branco na versão vermelha; também em preto ou branco. Sem outra cor.",
+   "busca": "rede social video",
+   "arquivos": {
+    "oficial": {
+     "arquivo": "youtube.svg",
+     "sha256": "c2a1bc367f53230048b7ed3da4972033586a74bcdb00eb06a08129ddd49ee890"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "spotify",
+   "nome": "Spotify",
+   "rede": true,
+   "cor": "#1ed760",
+   "versoes": [
+    "oficial"
+   ],
+   "corte": "Sem corte: desenho e cor oficiais da marca, sem mudança.",
+   "leitura": "Spotify",
+   "nota": "Ícone oficial em verde, preto ou branco; o verde só sobre preto, branco ou foto. Mínimo de 21 px.",
+   "busca": "musica playlist",
+   "arquivos": {
+    "oficial": {
+     "arquivo": "spotify.svg",
+     "sha256": "ec432dffe2c8d0ba6b78179d25a885b1f0c4e8e1b6037e788abf35d04f5bee21"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "whatsapp",
+   "nome": "WhatsApp",
+   "rede": true,
+   "cor": "#111b21",
+   "versoes": [
+    "oficial"
+   ],
+   "corte": "Sem corte: desenho e cor oficiais da marca, sem mudança.",
+   "leitura": "WhatsApp",
+   "nota": "Glifo oficial, na cor do arquivo da marca. A marca não aceita mudança de cor.",
+   "busca": "mensagem zap conversa",
+   "arquivos": {
+    "oficial": {
+     "arquivo": "whatsapp.svg",
+     "sha256": "a6aabace85b90991592099ecdeef3c667c516c969ed2dd9900cfbfc4cc1903df"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "email",
+   "nome": "E-mail",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A aba é uma linha solta dentro do envelope. No cheio, ela vira vazado.",
+   "leitura": "e-mail, envelope",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "email-traco.svg",
+     "sha256": "08726d7c7d225c36baae94bf55e0d795615644f48a494be3ebbe0eef888e4036"
+    },
+    "cheio": {
+     "arquivo": "email-cheio.svg",
+     "sha256": "4cc5fb5f8c82814f1db40d3711742671b137376dee9db75ecac8e6074e2eb8f3"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "mensagem",
+   "nome": "Mensagem",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A parede da esquerda desce além do balão e volta em diagonal: é a cauda. No cheio, o balão enche.",
+   "leitura": "mensagem, conversa",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "mensagem-traco.svg",
+     "sha256": "c00e6531ea789d0001d8ad27c16f34c4f142cabb50dd002f7926a870e46eac53"
+    },
+    "cheio": {
+     "arquivo": "mensagem-cheio.svg",
+     "sha256": "8a58574a7082594e58ade69b3ac370269b0b76ff5db20f14ab0e7bce30e5c685"
+    }
+   }
+  },
+  {
+   "grupo": "redes",
+   "id": "site",
+   "nome": "Site",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O aro abre no alto à direita, com vão de 2. No cheio, a abertura vira entalhe na borda e o meridiano e o equador viram vazados.",
+   "leitura": "site, internet",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "site-traco.svg",
+     "sha256": "8feeb7d0dff327710ffeed2176d13f9b8b49da881a670ece4a35b614e681a6bf"
+    },
+    "cheio": {
+     "arquivo": "site-cheio.svg",
+     "sha256": "0997a25966510b15aaf8ec87021e6afb97019135f0d50582b07c163b10cf40b1"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "festa",
+   "nome": "Festa",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O cone é um triângulo fechado e o confete fica solto em volta. No cheio, o cone enche.",
+   "leitura": "festa, comemoração",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "festa-traco.svg",
+     "sha256": "2d432d50ab2fec838ed320887421db48c71344532503f129a26eea89d1e8eb99"
+    },
+    "cheio": {
+     "arquivo": "festa-cheio.svg",
+     "sha256": "9f9d807e14220fdee1c4a6c07eb75dc39b21603e67cb5185748a634542b27d74"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "despesa",
+   "nome": "Despesa",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A moeda fica à esquerda, com o fio dentro, e a seta sobe ao lado, com o corte da seta. No cheio, o fio vira vazado e a ponta vira o A cheio.",
+   "leitura": "saída, despesa",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "despesa-traco.svg",
+     "sha256": "dac2b1b60617154abd818a3f3eff234b1d8c0c8b53973f21690cc20c94d75828"
+    },
+    "cheio": {
+     "arquivo": "despesa-cheio.svg",
+     "sha256": "27c94aef2703688a546a70aec69efca134e5ccdd4460ba58f9073d0896b7427f"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "pagamento",
+   "nome": "Pagamento",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A faixa e o número são linhas dentro do cartão. No cheio, viram vazados.",
+   "leitura": "cartão, pagamento",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "pagamento-traco.svg",
+     "sha256": "5d50b152f5b62fe92a708535343de138c0db3654d01bb48fcbccddaf1bf216c2"
+    },
+    "cheio": {
+     "arquivo": "pagamento-cheio.svg",
+     "sha256": "1d4e975ef9e7e65a02570afc433da59f371fa8c1629596acea44133a22f9757e"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "recebido",
+   "nome": "Recebido",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A moeda fica à esquerda, com o fio dentro, e a seta desce ao lado, com o corte da seta. No cheio, o fio vira vazado e a ponta vira o A cheio.",
+   "leitura": "entrada, recebido",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "recebido-traco.svg",
+     "sha256": "19cb603b227b88fcc2606fbe21e7edd2e6cb14da00324446e826dc424f09c720"
+    },
+    "cheio": {
+     "arquivo": "recebido-cheio.svg",
+     "sha256": "d0715e062b9c6292d55e406b33a036f375127eee851b6ec4aecc1afa789b0cd0"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "saldo",
+   "nome": "Saldo",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Cada prato é um laço só: as cordas descem do A na viga e a tigela rasa liga as duas pontas. No cheio, a tigela enche por dentro do laço.",
+   "leitura": "balança, saldo",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "saldo-traco.svg",
+     "sha256": "acae1be0e4ff06b5a77288072ef8cfbe7ea8c48873eab8a276b4e07925063e5c"
+    },
+    "cheio": {
+     "arquivo": "saldo-cheio.svg",
+     "sha256": "5de7d057f70cc0d9836a23d7430460bb4c220382a444b12dd3cb1ef689601d11"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "pessoa",
+   "nome": "Pessoa",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A cabeça abre embaixo, onde a linha do ombro continua. No cheio, cabeça e ombro enchem.",
+   "leitura": "pessoa, perfil",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "pessoa-traco.svg",
+     "sha256": "d1f878251b67ca151b28c87ee71d49adcadc02e881e784d481fa81269b4883a3"
+    },
+    "cheio": {
+     "arquivo": "pessoa-cheio.svg",
+     "sha256": "2fa5833982b0f7fbb2c6f21396874f93fea14e5161e3cce5db7172dc02be9836"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "equipe",
+   "nome": "Equipe",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "A pessoa de trás para a um vão da da frente. Só a da frente abre a cabeça, como o ícone Pessoa.",
+   "leitura": "equipe, grupo",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "equipe-traco.svg",
+     "sha256": "7f564f44da1d7fcb2b820522d9a177d9aa9496ffa4c7dcbfec3252cc1432b3d1"
+    },
+    "cheio": {
+     "arquivo": "equipe-cheio.svg",
+     "sha256": "e80f1876884ecef6a24b0c53e1f0f71e443777eaf87e9e07fc162cc26eb356c4"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "aviso",
+   "nome": "Aviso",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O triângulo é um contorno fechado, de quinas vivas, e a exclamação fica solta dentro. No cheio, a exclamação vira vazado.",
+   "leitura": "aviso, atenção",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "aviso-traco.svg",
+     "sha256": "9e42c963b9fd5177e9715e84dabaa3c379b681b1a795dfa5943981a772dadd9d"
+    },
+    "cheio": {
+     "arquivo": "aviso-cheio.svg",
+     "sha256": "afdc7437c1e293bbc94040139708c5e6e66517aba63bdc51522677cba6280611"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "plano",
+   "nome": "Plano",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Cada linha de tarefa tem o seu visto. No cheio, o visto vira vazado numa caixa.",
+   "leitura": "plano, lista de tarefas",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "plano-traco.svg",
+     "sha256": "28c6aae3f2309b9927ccdf4f9183e91b497c8b755cd53982ad6759b2c7db8ab5"
+    },
+    "cheio": {
+     "arquivo": "plano-cheio.svg",
+     "sha256": "d6184ea2da3c71ec6bb3c9eb2592d5abfd705a91df7418c695e8db424a304427"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "negociacao",
+   "nome": "Negociação",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "Duas setas em sentidos contrários, cada uma com o corte da seta. No cheio, as pontas viram o A cheio.",
+   "leitura": "troca, negociação",
+   "nota": "",
+   "busca": "",
+   "arquivos": {
+    "traco": {
+     "arquivo": "negociacao-traco.svg",
+     "sha256": "e53076bc66c820d8a2e727a8a48cacf55ff96a27c440178aa35b7ebd40e6c20a"
+    },
+    "cheio": {
+     "arquivo": "negociacao-cheio.svg",
+     "sha256": "daee4763fb921e5d4e3385bca0c7b526e7b095ebb6fa82ca0fe02f389794a918"
+    }
+   }
+  },
+  {
+   "grupo": "gestao",
+   "id": "series",
+   "nome": "Séries",
+   "rede": false,
+   "versoes": [
+    "traco",
+    "cheio"
+   ],
+   "corte": "O infinito é um laço só, de duas curvas de compasso. No cheio, fica igual ao traço.",
+   "leitura": "pilha, coleção",
+   "nota": "",
+   "busca": "serie recorrente edicoes colecao",
+   "arquivos": {
+    "traco": {
+     "arquivo": "series-traco.svg",
+     "sha256": "1666bd66ed49107d6dac3db1d68b746a453a1a89498cde52371a623f048c5363"
+    },
+    "cheio": {
+     "arquivo": "series-cheio.svg",
+     "sha256": "1666bd66ed49107d6dac3db1d68b746a453a1a89498cde52371a623f048c5363"
+    }
+   }
+  }
+ ]
+}

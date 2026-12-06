@@ -4,11 +4,12 @@
 // (scripts/cores-temas.mjs). Nada aqui é inventado: o que falta decidir mora em
 // manual/regras.ts, na linha "Na próxima edição" de cada capítulo.
 import { coresDoTema, paletas, PALETAS } from '../../../../scripts/cores-temas.mjs';
+import manifesto from '../../../../public/marca/icones/manifesto.json';
 
 // ---- Lugares ----------------------------------------------------------------------------
 export type Lugar = 'arara' | 'manual' | 'espelho';
 export const LUGARES: { id: Lugar; nome: string; href: string; faz: string }[] = [
-  { id: 'arara', nome: 'Arara', href: '/camarim', faz: 'Pegar a logo, as cores e a fonte.' },
+  { id: 'arara', nome: 'Arara', href: '/camarim', faz: 'Pegar a logo, as cores, a fonte e os ícones.' },
   { id: 'manual', nome: 'Manual', href: '/camarim/manual', faz: 'As regras da marca.' },
   { id: 'espelho', nome: 'Espelho', href: '/camarim/espelho', faz: 'Tokens, contraste e as peças do site.' },
 ];
@@ -69,6 +70,18 @@ export const FONTE = {
   pesos: [500, 600, 700, 800],
   css: "'Urbanist Variable', sans-serif",
 };
+
+// ---- Ícones ----------------------------------------------------------------------------
+// A família da ABS-19: os SVGs e o manifesto saem de scripts/icones/familia.py para
+// public/marca/icones/. Ícone novo entra lá, nunca aqui: a Arara, o Manual e o Espelho leem o manifesto.
+type IconeLido = { grupo: string; id: string; nome: string; rede: boolean; versoes: string[]; corte: string; leitura: string; nota: string; busca: string; cor?: string; arquivos: Record<string, { arquivo: string; sha256: string }> };
+export const FAMILIA = { versao: manifesto.versao, total: manifesto.total, hash: manifesto.hash };
+export const ICONES = manifesto.icones as unknown as IconeLido[];
+/** Grupos da família na ordem do manifesto; as redes oficiais ficam à parte (REDES). */
+export const GRUPOS_DE_ICONES = manifesto.grupos.map((grupo) => ({ ...grupo, itens: ICONES.filter((icone) => icone.grupo === grupo.id && !icone.rede) })).filter(({ itens }) => itens.length);
+export const REDES = ICONES.filter((icone) => icone.rede);
+/** O pacote da família, gerado no build por scripts/logos-camarim.mjs. */
+export const PACOTE_ICONES = { href: '/marca/absurda-icones.zip', medida: `${ICONES.length - REDES.length} ícones × traço e cheio, SVG` };
 
 // ---- Temas ------------------------------------------------------------------------------
 // Nome de cada cor de um tema, na língua de quem faz peça.

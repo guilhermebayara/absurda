@@ -18,8 +18,7 @@ Como usar:
 
 ## A construir
 
-- **Família de ícones da @bsurda (Gui, 2 dez 2026).** Conceito em duas propostas e parada para a
-  escolha (ABS-14); depois, a construção da família inteira. Brief em `notas/briefs/icones.md`.
+- `estado.json` com o hash do commit. Hoje traz só `commitNoAr: main`, e a rodada confirma a publicação pelo `situacao: ok` depois do push. Entra quando o `estado.json` ou a guarda forem mexidos de novo. (Peso: espera; achado da ABS-29.)
 
 Não fazer agora: **e-mail de contato.** O Gui pausou; ainda decide quais formas de contato o site
 oferece. Não acrescentar e-mail nem o pix do trio ao site.

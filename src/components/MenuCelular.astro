@@ -1,6 +1,7 @@
 ---
 import { SITE, NAV } from '../config';
 import BarraInclinada from './BarraInclinada.astro';
+import Icone from './Icone.astro';
 import Arroba from './marca/Arroba.astro';
 
 interface Props {
@@ -25,7 +26,7 @@ const Moldura = estatico ? 'header' : 'dialog';
   </nav>
   <ul class="menu-fora">
     <li><a href={SITE.ingressos} target="_blank" rel="noopener">Ingressos</a></li>
-    <li><a class="nav-fora" href={SITE.fotos} target="_blank" rel="noopener">Fotos<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h8v8M12.5 3.5 3.5 12.5" /></svg></a></li>
+    <li><a class="nav-fora" href={SITE.fotos} target="_blank" rel="noopener">Fotos<Icone nome="link-externo" /></a></li>
     <li><a href={SITE.redes.instagram} target="_blank" rel="noopener">Instagram</a></li>
   </ul>
 </Moldura>
