@@ -803,6 +803,7 @@ Antes de decidir a próxima etapa, cada achado (defeito de revisão, caso de bor
 - Quanto mais de borda e menos crítico, mais dá para esperar e ver se o problema existe de fato.
 - Deixar um caso sem solução só vale se não cria débito (dado inconsistente, regra espalhada, conserto mais caro depois). Se cria, vira ação imediata.
 - A revisão, a crítica e o QA continuam procurando tudo; o peso decide só o que vira trabalho agora. Revisão nova depois de correção só quando a correção mexe além dos itens apontados.
+- Quem separa é o coordenador (painel-gestao.md do repo gestao): antes de corrigir, põe cada achado num dos três grupos e diz ao Gui o porquê em uma linha.
 
 ## Cuidados que já custaram tempo
 
