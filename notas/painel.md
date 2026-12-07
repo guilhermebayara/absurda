@@ -47,7 +47,7 @@ Achado da ABS-2 para depois: o recorte do crachá vivo em dois (decisão de apar
 ## Como o coordenador trabalha aqui
 
 - Fila em notas/a-fazer.md; decisões em notas/decisoes.md; item grande ganha brief em notas/briefs/. O Linear está em teste desde 7/12: só leitura, sem issue nova e sem mover issue.
-- Cada thread nasce da homologa em tst-<assunto>, abre PR com squash para a homologa e para. Merge e apagar branch são do Gui.
+- Cada thread nasce da homologa em tst-<assunto>, abre PR com squash para a homologa e para. O coordenador faz o merge com squash pela linha de comando de todo PR liberado (checagens verdes, sem pendência do Gui) e avisa o Gui com o link; se achar que ele deve olhar antes, avisa e espera. Nunca force push. Só do Gui: apagar branch, senha, conta, escolher o modelo no seletor e `claude rc`.
 - Peso de cada achado: regra no CLAUDE.md. O coordenador separa os achados nos três grupos antes de corrigir, com o porquê de cada um em uma linha para o Gui.
 - Relatório de revisão externa, de crítica ou de QA: conferir cada achado no código e na tela antes de aceitar, e também contra a seção 5 da ficha (notas/critica.md). Achado que bate em decisão fechada não vira trabalho.
 - Crítica rasa não vira construção (lição da ABS-20): achado que mexe em estrutura ou direção volta ao Gui como direção.
