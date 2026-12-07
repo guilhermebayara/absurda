@@ -18,7 +18,7 @@ const { tituloComo: Titulo = 'h2' } = Astro.props;
       <div data-anima="surge">
         <Titulo class="rodape-titulo">Fora daqui</Titulo>
         <ul>
-          <li><a href={SITE.ingressos} target="_blank" rel="noopener">Ingressos na Shotgun</a></li>
+          <li><a href={SITE.ingressos} target="_blank" rel="noopener" data-sa-event="ingresso">Ingressos na Shotgun</a></li>
           <li><a href={SITE.fotos} target="_blank" rel="noopener">Fotos no Pixieset</a></li>
           <li><a href={SITE.redes.instagram} target="_blank" rel="noopener">Instagram</a></li>
           <li><a href={SITE.redes.tiktok} target="_blank" rel="noopener">TikTok</a></li>
@@ -30,6 +30,7 @@ const { tituloComo: Titulo = 'h2' } = Astro.props;
         <ul>
           <li><a href={SITE.mensagem} target="_blank" rel="noopener">Mensagem no Instagram</a></li>
           <li><a href="/parcerias">Sua marca na @bsurda</a></li>
+          <li><a href="/privacidade">Privacidade</a></li>
         </ul>
       </div>
     </div>

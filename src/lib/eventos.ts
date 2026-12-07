@@ -600,3 +600,27 @@ export function partesDaData(iso: string) {
     ano: Number(new Intl.DateTimeFormat('pt-BR', { year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date(iso))),
   };
 }
+
+// Divã (medição de audiência do Gui, ver CLAUDE.md, "Divã"). O texto de `data-sa-festa` e
+// `data-sa-festa-venda` segue a regra do Divã: até 60 caracteres; letras, números, espaço e
+// . _ - / ' & ( ) !; sem arroba, sem 5 dígitos seguidos e sem 9 dígitos no total. Nome que a limpeza
+// altera aparece no PR da mudança; se algum nome real quebrar a regra, vale uma versão curta dita
+// pelo Gui.
+export function nomeParaDiva(nome: string) {
+  let t = nome.normalize('NFC').replace(/[^\p{L}\p{N} ._\-/'&()!]/gu, ' ').replace(/\s+/g, ' ').trim();
+  // Números longos viram o que cabe: corta os dígitos que passam de 4 seguidos e de 8 no total.
+  let total = 0;
+  t = t.replace(/\d/g, (d, i, s) => {
+    const antes = /\d{4}$/.test(s.slice(0, i));
+    if (antes || total >= 8) return '';
+    total++;
+    return d;
+  });
+  return t.slice(0, 60).trim();
+}
+
+// A festa à venda agora: a primeira que ainda não acabou e tem link de ingressos (a mesma regra do
+// destaque da Home; link de álbum de fotos não é ingresso).
+export function festaAVenda(proximos: Evento[]) {
+  return proximos.find((e) => e.url && !e.album);
+}

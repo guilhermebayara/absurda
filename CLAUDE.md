@@ -529,6 +529,26 @@ cada marca, numa versão só e fora do pacote da família.
   Python, o `.sort()` do JavaScript). Só grava se tudo bater. Nome que sumiu do manifesto é aviso, nunca
   apagamento silencioso. A tabela de troca dos nomes do Bastidores está em `notas/decisoes.md` (5 dez 2026).
 
+## Divã (do Gui, 7 dez 2026)
+
+Medição de audiência própria, sem cookies. Marcas que o site precisa manter:
+- **`data-sa-festa-venda` no `<html>`**, em toda página, sempre presente (vazio sem festa à venda). O valor
+  é `nomeParaDiva(...)` do primeiro evento de `proximos` com link de ingressos que não seja álbum
+  (`festaAVenda`, `src/lib/eventos.ts`), calculado em `Base.astro`. Sai no HTML do build, que é o que o Divã
+  lê; a troca que o relógio da Home faz no navegador não conta, e a festa nova só aparece lá no build
+  seguinte (o diário). O Astro escreve atributo vazio sem `=""`: `scripts/diva.mjs` acrescenta e falha o
+  build se uma página ficar sem o atributo ou se duas disserem festas diferentes.
+- **`data-sa-event="ingresso"` e `data-sa-festa`** (mesmo texto do `data-sa-festa-venda` daquela festa) no
+  botão e na capa de `PainelEvento` e `CartaoEvento`. Os links gerais de ingressos (menu e rodapé,
+  `SITE.ingressos`) levam só `data-sa-event`. O Divã guarda só `festa`; outro `data-sa-*` é jogado fora.
+  Link novo para ingressos de uma festa leva os dois.
+- **`data-sa-404`** no `<body>` da página de erro (`erro404` em `Base.astro`).
+- **Texto da marca:** `nomeParaDiva` aplica a regra do Divã (até 60 caracteres; letras, números, espaço e
+  `. _ - / ' & ( ) !`; sem arroba, sem 5 dígitos seguidos e sem 9 no total). A arroba de "@bsurda" cai: o
+  nome vira "bsurda".
+- **Aviso:** `/privacidade` (`src/pages/privacidade.astro`), com link no rodapé e no sitemap. O texto da
+  medição é do Gui; mudar o que o Divã registra muda o texto junto.
+
 ## Contato (do Gui, 22 nov 2026)
 
 - **Só pelo Instagram.** Nenhum e-mail entra no site enquanto o contato estiver pausado (nem no
@@ -588,6 +608,12 @@ números de antes estão em `notas/leveza-auditoria.md` (Sessão J); as correç�
   (custava um script e um envio por página vista, para todo visitante, sem motivo escrito); conferido
   no mesmo dia, nenhuma página da produção traz mais o `static.cloudflareinsights.com`. Ligar de novo,
   ou pôr qualquer script de fora, é decisão do Gui, com o motivo escrito aqui.
+- **Exceção: o Divã (Gui, 7 dez 2026).** `<script defer src="https://diva.bayara.design/catraca.js"
+  data-outbound="true">` no `<head>` de `Base.astro`. Motivo: o Divã é do próprio Gui, mede audiência e
+  cliques de ingresso por festa para o Bastidores, tem cerca de 2 KB, não usa cookie nem armazenamento
+  no navegador e manda um envio por página vista e por clique marcado. Só aceita envios de
+  festaabsurda.com e www.festaabsurda.com (prévias são recusadas lá) e não mede em localhost, nem com Do
+  Not Track ou Global Privacy Control. Outro script de fora continua dependendo de decisão do Gui.
 - **Motivo de cada automático:**
   - `atualiza-agenda.yml`: guarda os eventos que passaram e pede um build para a agenda futura vir do
     Shotgun. Uma vez por dia, às 5h43 de Brasília (`43 8 * * *` UTC), fora da hora cheia. O GitHub

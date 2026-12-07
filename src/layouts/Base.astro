@@ -9,6 +9,7 @@ import Simbolos from '../components/Simbolos.astro';
 import MenuCelular from '../components/MenuCelular.astro';
 import Rodape from '../components/Rodape.astro';
 import { compartilhar } from '../lib/imagens';
+import { getEventos, festaAVenda, nomeParaDiva } from '../lib/eventos';
 // Arquivo da fonte usado em quase todo o texto: pedido logo no início do carregamento.
 import fonteLatina from '@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2?url';
 
@@ -24,8 +25,13 @@ interface Props {
   imagem?: string;
   // Página que não deve aparecer em buscadores (a de erro, por exemplo).
   semIndice?: boolean;
+  // Página de erro: o body leva data-sa-404 para o Divã contar os endereços que não existem.
+  erro404?: boolean;
 }
-const { titulo, descricao = SITE.descricao, tema, temas, imagem, semIndice = false } = Astro.props;
+const { titulo, descricao = SITE.descricao, tema, temas, imagem, semIndice = false, erro404 = false } = Astro.props;
+// Festa à venda agora, marcada no <html> para o Divã (ver CLAUDE.md, "Divã"). Sai no HTML do build, em
+// toda página; sem festa à venda o atributo fica vazio, nunca some.
+const festaVenda = nomeParaDiva(festaAVenda((await getEventos()).proximos)?.nome ?? '');
 const tituloPagina = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}, ${SITE.lema.toLowerCase()}`;
 const inicial = tema ?? temas?.[0] ?? TEMAS_DO_SITE[0];
 const sorteio = (temas?.length ? temas : TEMAS_DO_SITE).map(atributo);
@@ -39,9 +45,10 @@ const canonico = new URL(caminho.replace(/(?:\/index)?(?:\.html)?\/?$/, '') || '
 const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="pt-BR" style={`--fundo:${inicial.fundo};--texto:${inicial.texto};--destaque:${inicial.destaque};--enfeite:${inicial.destaque}`}>
+<html lang="pt-BR" data-sa-festa-venda={festaVenda} style={`--fundo:${inicial.fundo};--texto:${inicial.texto};--destaque:${inicial.destaque};--enfeite:${inicial.destaque}`}>
   <head>
     <meta charset="utf-8" />
+    <script defer src="https://diva.bayara.design/catraca.js" data-outbound="true"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <noscript><style is:inline>@media (max-width: 860px) { .topo.topo { display: none; } }</style></noscript>
     <title>{tituloPagina}</title>
@@ -177,7 +184,7 @@ const imagemCompleta = new URL(imagem ? compartilhar(imagem) : '/compartilhar.pn
       })();
     </script>
   </head>
-  <body>
+  <body data-sa-404={erro404 ? '' : undefined}>
     <Simbolos />
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="topo">

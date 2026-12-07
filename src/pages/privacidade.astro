@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+// Aviso de privacidade (Divã, 7 dez 2026). O texto da medição é do Gui e fica como ele escreveu;
+// se o Divã mudar o que registra, o texto muda junto (ver CLAUDE.md, "Divã").
+---
+<Base titulo="Privacidade" descricao="Como o site da @bsurda mede a audiência: sem cookies, sem guardar nada no seu navegador e sem apontar para ninguém.">
+  <header class="abre abre-cima">
+    <h1 class="t-gigante ecoa ecoa-cima" data-eco="Privacidade">Privacidade</h1>
+    <p class="t-apoio">O que o site registra de quem passa por aqui, em poucas linhas.</p>
+  </header>
+
+  <div class="conteudo texto-privacidade">
+    <h2>Medição de audiência</h2>
+    <p>Este site mede a audiência com o Divã, uma ferramenta própria, sem cookies e sem guardar nada no seu navegador.</p>
+    <p>A cada página vista, registramos o endereço da página (sem parâmetros), o site de onde você veio, o país, o estado e a cidade aproximados e o tipo de aparelho (computador, celular ou tablet). Também contamos cliques em links para outros sites e em botões marcados, como o de ingressos. Não registramos navegador, sistema, idioma nem tamanho de tela.</p>
+    <p>Seu endereço IP é usado só para contar a mesma pessoa uma vez por dia: ele vira um código que muda todo dia e é apagado quando o dia termina. O IP em si nunca é gravado.</p>
+    <p>Os registros de cada dia ficam guardados por 90 dias. Depois disso, ficam só totais, sem nada que aponte para alguém. Se o seu navegador pede para não ser rastreado (Do Not Track ou Global Privacy Control), nada é medido.</p>
+    <p>Os dados ficam na Cloudflare, que guarda fora do Brasil. A base legal é o legítimo interesse (LGPD, art. 7º, IX), com o mínimo de dados. Como nada é ligado a você, não temos como encontrar, mostrar ou apagar registros de uma pessoa.</p>
+  </div>
+</Base>
+
+<style>
+  .texto-privacidade { max-width: 40rem; }
+</style>

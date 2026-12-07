@@ -610,3 +610,8 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   pacote, então a versão da família fica em 1.0.0. A entrada de 5 dez 2026 sobre o traço de 2,5 fica como
   histórico. Por quê: o anel ficou no desenho da luz negra quando o PR 36 trouxe a família Arroba. (CLAUDE.md,
   "Ícones"; `scripts/icones/anel.py`.)
+- **2026-12-07, o Divã passa a medir o site (Gui, projeto do Divã).** Tag `catraca.js` em todas as páginas,
+  `data-sa-festa-venda` no `<html>`, cliques de ingresso por festa e página `/privacidade` com o aviso. O
+  site abre exceção à regra "sem script de terceiro" porque o Divã é do Gui, pesa cerca de 2 KB e não usa
+  cookie. A festa à venda só muda no Divã a cada build, não na troca da Home. O merge desta mudança espera o
+  Gui confirmar o Divã novo no ar em diva.bayara.design. (CLAUDE.md, "Divã" e "Leveza".)
