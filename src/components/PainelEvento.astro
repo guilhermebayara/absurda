@@ -5,7 +5,7 @@
 // O desenho se adapta ao formato da capa: deitada (16:9) ou em pé (3:4).
 // A página troca para as cores do evento quando o bloco chega ao meio da tela.
 import type { Evento } from '../lib/eventos';
-import { partesDaData, fimDe } from '../lib/eventos';
+import { partesDaData, nomeParaDiva, fimDe } from '../lib/eventos';
 import { atributo } from '../lib/temas';
 import Botao from './Botao.astro';
 import Icone from './Icone.astro';
@@ -21,6 +21,8 @@ interface Props {
 }
 const { tituloComo: Titulo = 'h2', evento, destaque = false, trocaTema = true, selo = destaque, prioridade = destaque } = Astro.props;
 const d = partesDaData(evento.data);
+// Divã: clique de ingresso, com o nome da festa igual ao de data-sa-festa-venda (ver CLAUDE.md, "Divã").
+const sa = { 'data-sa-event': 'ingresso', 'data-sa-festa': nomeParaDiva(evento.nome) || undefined };
 const emPe = (evento.proporcao ?? 1.78) < 1;
 // Nomes longos usam um corpo menor para não tomar o bloco inteiro.
 const tamanho = evento.nome.length <= 16 ? 'curto' : evento.nome.length <= 34 ? 'medio' : 'longo';
@@ -49,10 +51,10 @@ const plataformas = { shotgun: 'Ingressos na Shotgun', sympla: 'Ingressos na Sym
           </p>
         )}
       </div>
-      <Botao href={evento.url} externo class="ev-botao">{plataformas[evento.origem]}</Botao>
+      <Botao href={evento.url} externo class="ev-botao" {...sa}>{plataformas[evento.origem]}</Botao>
     </div>
 
-    <a class="ev-capa" href={evento.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-anima="capa">
+    <a class="ev-capa" href={evento.url} target="_blank" rel="noopener" {...sa} tabindex="-1" aria-hidden="true" data-anima="capa">
       {evento.capa
         ? <img {...foto(evento.capa, '(max-width: 720px) 92vw, 50vw')} alt="" loading={prioridade ? 'eager' : 'lazy'} fetchpriority={prioridade ? 'high' : undefined} style={evento.proporcao ? `aspect-ratio:${evento.proporcao}` : undefined} />
         : <span class="ev-sem-capa"><Arroba /></span>}

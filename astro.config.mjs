@@ -4,6 +4,8 @@ import imagens from './scripts/imagens.mjs';
 import logosCamarim from './scripts/logos-camarim.mjs';
 // Cache de um ano para cada arquivo de /_astro/, escrito no dist/_headers (ver o script).
 import cabecalhos from './scripts/cabecalhos.mjs';
+// Marca do Divã no <html> de todas as páginas (ver o script).
+import diva from './scripts/diva.mjs';
 
 // Endereço definitivo do site.
 export default defineConfig({
@@ -13,5 +15,5 @@ export default defineConfig({
   // /agenda. Com pastas (agenda/index.html), todo clique no menu passava por um redirecionamento.
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [imagens(), logosCamarim(), cabecalhos()],
+  integrations: [imagens(), logosCamarim(), cabecalhos(), diva()],
 });
