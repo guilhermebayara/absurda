@@ -32,7 +32,8 @@ relatório, tabela e prompt use sempre esse endereço, nunca o `workers.dev`.
   "Antes de começar qualquer rodada"). Assim a sessão encontra a documentação nova, que mora na
   `homologa`, e o que já foi juntado.
 - Caminho de uma mudança de código: `tst-<assunto>` → PR para a `homologa`, sem merge → o Gui olha a
-  prévia da branch → a conversa junta o PR com squash → QA → `main` por fast-forward da `homologa`, em
+  prévia da branch → o coordenador junta o PR com squash, pela linha de comando, quando ele está liberado
+  (checagens verdes, sem pendência do Gui) → QA → `main` por fast-forward da `homologa`, em
   rodadas, com o ok do Gui. Nunca force um push.
 - **Mudança só de documentação ou de regras de trabalho** (`CLAUDE.md`, `notas/`) vai direto para a
   `homologa`. Chega à `main` na rodada seguinte.
@@ -42,10 +43,16 @@ relatório, tabela e prompt use sempre esse endereço, nunca o `workers.dev`.
 
 ## Quem faz o quê (do Gui, desde 16 nov 2026)
 
-- **Conversa no claude.ai (projeto "Gestão de projetos") é a gestão.** O Gui discute, decide e vê resultados.
-  A conversa coordena: registra decisões na documentação (commit direto na `homologa`), escreve os
-  prompts das sessões de código e cuida dos PRs com conflito; o Gui junta os outros e apaga as branches. Também cuida do
-  Drive, da planilha de pendências e de documentos para outras pessoas. Não escreve código do site.
+- **O coordenador do projeto no Claude (desde 7 dez 2026) planeja com o Gui, executa em threads e
+  registra no repositório.** O Gui discute, decide e vê resultados. O coordenador escreve a fila e as
+  decisões na documentação (commit direto na `homologa`), abre as threads com o prompt de cada
+  sessão, junta os PRs liberados e avisa o Gui com o link; se achar que o Gui deve olhar antes, avisa e
+  espera. Também cuida do Drive, da planilha de pendências e de documentos para outras pessoas. Não
+  escreve código do site. Só do Gui: apagar branch, senha, conta, escolher o modelo no seletor e
+  `claude rc`. Nunca force push.
+- **Desenho gráfico** (ícones, conceito visual) nasce no projeto de chats e chega aqui como link do
+  artefato escolhido e decisão do Gui. Se faltar conceito para algo novo de interface, a construção
+  espera.
 - **Código:** feito em sessões do Claude Code (ver "Sessões de código"). O Opus constrói. O Fable entra
   só em conceito visual, porque o limite dele é curto. Sessão grande só quando o Gui disser que há
   limite.
@@ -153,7 +160,8 @@ uma letra). Regras de toda sessão:
 - Trazer a `main` para a `homologa` e nascer dela, numa `tst-<assunto>`.
 - Construir só os itens de "A construir" nomeados no prompt.
 - Antes de cada push: `npm run build` e as conferências de "Levar para a `main`".
-- Abrir PR para a `homologa` e **não fazer o merge**. Quando os PRs forem empilhados (um nascido do
+- Abrir PR para a `homologa`. O merge segue "Quem faz o quê": só com o PR liberado, e a sessão de
+  código deixa esse passo para o coordenador. Quando os PRs forem empilhados (um nascido do
   outro), dizer a ordem de juntar.
 - **Redesenho grande é conceito primeiro, com parada:** duas propostas numa branch de teste, e a
   sessão espera a escolha do Gui antes de construir.
@@ -165,14 +173,15 @@ uma letra). Regras de toda sessão:
   e o que não deu para conferir. Por último, a tabela "O quê | Onde ver", uma linha por assunto, com
   o endereço completo e clicável da prévia da branch (ver "Prévias").
 
-Depois da sessão, a conversa confere os PRs e registra as respostas do Gui. **Quem junta é o Gui
-(19 nov 2026):** PR sem conflito para a `homologa` ele junta com squash e apaga a branch pelo botão do PR. A
+Depois da sessão, a conversa confere os PRs e registra as respostas do Gui. **Quem junta é o coordenador
+(7 dez 2026):** PR liberado para a `homologa` (checagens verdes, sem pendência do Gui) ele junta com squash
+pela linha de comando e avisa o Gui com o link. Se achar que o Gui deve olhar antes, avisa e espera. A
 passagem da `homologa` para a `main` não usa o botão (ele cria um commit que a `homologa` não tem e trava
-o fast-forward): a conversa faz o fast-forward, só com o ok do Gui (20 nov 2026). PRs
-empilhados entram em ordem. A conversa só cuida do PR com conflito: trazer a `homologa` para a
+o fast-forward): o coordenador faz o fast-forward, só com o ok do Gui (20 nov 2026). PRs
+empilhados entram em ordem. O coordenador também cuida do PR com conflito: trazer a `homologa` para a
 branch, juntar os dois lados, rodar build e conferências, fazer o push, esperar as conferências do
 GitHub e só então juntar. PR que entrou dentro de outro é fechado com um comentário dizendo em qual.
-Depois do merge, conferir se a prévia da `homologa` publicou. Quem apaga as branches incorporadas é o Gui: a conversa lista quais apagar e quando, e nem a sessão nem a conversa apagam branch. Branch que nunca foi incorporada só se apaga com pedido do Gui.
+Depois do merge, conferir se a prévia da `homologa` publicou. Quem apaga as branches incorporadas é o Gui: o coordenador lista quais apagar e quando, e nem a sessão nem o coordenador apagam branch. Branch que nunca foi incorporada só se apaga com pedido do Gui.
 
 ## Conferências do site
 
@@ -765,7 +774,7 @@ inteiras; esta seção diz o que muda quando o trabalho é QA.
 A sessão trabalha numa branch `qa-AAAA-MM-DD`, nascida da `homologa` depois de trazer a `main`, e
 abre PR para a `homologa` sem fazer o merge. Correção grande ou arriscada vai numa `qa-<assunto>`
 separada, com PR próprio. A sessão de QA **nunca commita nem publica na `homologa` nem na `main`**:
-a conversa junta o PR depois que o Gui olhar, e a `homologa` vai para a `main` com a aprovação dele.
+o coordenador junta o PR depois que o Gui olhar, e a `homologa` vai para a `main` com a aprovação dele.
 
 Outra sessão pode estar publicando ao mesmo tempo. Traga a `main` de
 novo antes de cada push e nunca force um push. Se o push for recusado, traga a `main`,
@@ -829,6 +838,7 @@ Antes de decidir a próxima etapa, cada achado (defeito de revisão, caso de bor
 - Quanto mais de borda e menos crítico, mais dá para esperar e ver se o problema existe de fato.
 - Deixar um caso sem solução só vale se não cria débito (dado inconsistente, regra espalhada, conserto mais caro depois). Se cria, vira ação imediata.
 - A revisão, a crítica e o QA continuam procurando tudo; o peso decide só o que vira trabalho agora. Revisão nova depois de correção só quando a correção mexe além dos itens apontados.
+- Quem separa é o coordenador (painel-gestao.md do repo gestao): antes de corrigir, põe cada achado num dos três grupos e diz ao Gui o porquê em uma linha.
 
 ## Cuidados que já custaram tempo
 

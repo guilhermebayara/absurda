@@ -18,6 +18,8 @@ Como usar:
 
 ## A construir
 
+- **Ações sociais em construção (Gui, 5 dez 2026, [GUI-18](https://linear.app/gui-bayara/issue/GUI-18/acoes-sociais-ativo-sem-foto-e-sem-links)).** O cartão e a página de `acoes-sociais` ficam marcados como "em construção" até ter foto e links. Vai junto da próxima thread que mexer em projetos; a decisão entra em `notas/decisoes.md` nela. (Peso: espera.)
+- **Conferência da capa que acompanha o cursor ([GUI-21](https://linear.app/gui-bayara/issue/GUI-21/conferir-capa-da-previa-nunca-maior-que-o-dobro-da-caixa)).** A regra já está no CLAUDE.md ("Capas que acompanham o cursor": a maior versão até o dobro da largura da caixa); falta a conferência automática que falha se a capa pedida passar disso. Veio da ABS-3. Entra quando o `EspiaCursor.astro` for mexido de novo. (Peso: espera.)
 - `estado.json` com o hash do commit. Hoje traz só `commitNoAr: main`, e a rodada confirma a publicação pelo `situacao: ok` depois do push. Entra quando o `estado.json` ou a guarda forem mexidos de novo. (Peso: espera; achado da ABS-29.)
 
 Não fazer agora: **e-mail de contato.** O Gui pausou; ainda decide quais formas de contato o site
@@ -28,6 +30,9 @@ oferece. Não acrescentar e-mail nem o pix do trio ao site.
 Estas perguntas estão na planilha "Pendências do site". Quando a
 resposta chegar lá, o item vira trabalho:
 
+- **Ícones de rede na página de pessoa ([GUI-203](https://linear.app/gui-bayara/issue/GUI-203/icones-de-rede-na-pagina-de-pessoa)).** a) links em texto, sem ícone, como hoje; b) ícone ao lado do texto; c) só o ícone, com nome acessível.
+- **Programação da Parada fora de 2020 e 2021 ([GUI-17](https://linear.app/gui-bayara/issue/GUI-17/parada-programacao-a-mao-so-em-2020-e-2021)).** a) a dos outros anos mora na Agenda e a página aponta para ela; b) escrever à mão, como em 2020 e 2021. Adiada pelo Gui em 5 dez 2026.
+- **Regras da logo ([GUI-19](https://linear.app/gui-bayara/issue/GUI-19/regras-da-logo)).** Uso de cada desenho, área de proteção, tamanho mínimo, o que não fazer. Destrava o manual de marca, abaixo.
 - **Manual de marca completo (ideia do Gui, 26 nov 2026).** A parte Marca do `/camarim` vira o
   manual de marca da @bsurda, com todas as regras que a marca precisa. Dois formatos do mesmo
   conteúdo: um PDF bem institucional, para baixar (a criar), e a própria página como versão do manual
@@ -60,6 +65,35 @@ resposta chegar lá, o item vira trabalho:
 - **WIG: próximos eventos na página.** Depende de a Charlotte liberar um acesso ao Shotgun dela.
 - **Agenda: sessão no painel do Sympla.** Com o Ed logado, para conferir eventos que a página pública
   não mostra.
+
+## Do Linear (lido em 7 dez 2026)
+
+O Linear está em teste desde 7 dez 2026: só leitura, sem issue nova e sem mover issue. Isto é o que
+estava em Backlog e em Todo no projeto "@bsurda", uma linha por issue, com o estado conferido no
+repositório. A fila de verdade são as seções acima.
+
+- [GUI-376](https://linear.app/gui-bayara/issue/GUI-376/abs-32-rodada-da-homologa-para-a-main-arroba-e-anel), ABS-32, rodada da homologa para a main (Arroba e anel). Andando: o PR #37 já entrou na homologa (6 dez 2026); falta o confere-site.yml verde e o ok do Gui. Cuida a thread da rodada.
+- [GUI-375](https://linear.app/gui-bayara/issue/GUI-375/juntar-o-pr-37-anel-e-disparar-o-confere-siteyml-na-homologa), juntar o PR #37 e disparar o confere-site.yml. Metade feita: o #37 entrou; o disparo na homologa segue com o Gui. O passo "avisar o chat da @bsurda" ficou velho.
+- [GUI-23](https://linear.app/gui-bayara/issue/GUI-23/limpeza-da-bsurda), limpeza. Os itens ainda abertos estão em "Limpeza", abaixo.
+- [GUI-203](https://linear.app/gui-bayara/issue/GUI-203/icones-de-rede-na-pagina-de-pessoa), ícones de rede na página de pessoa. Decisão do Gui; a família já existe, então dá para responder. O "como responder" da issue (chat, prévia da ABS-14) ficou velho.
+- [GUI-17](https://linear.app/gui-bayara/issue/GUI-17/parada-programacao-a-mao-so-em-2020-e-2021), programação da Parada fora de 2020 e 2021. Decisão do Gui, adiada em 5 dez 2026.
+- [GUI-19](https://linear.app/gui-bayara/issue/GUI-19/regras-da-logo), regras da logo. Decisão do Gui. Velhos na issue: o ponto "quando separar o camarim em duas páginas" (o camarim já tem três, aprovadas em 5 dez 2026) e o link para `notas/briefs/camarim.md`, que saiu.
+- [GUI-20](https://linear.app/gui-bayara/issue/GUI-20/manual-de-marca-completo), manual de marca completo. Espera a GUI-19; o item está em "Esperando o Gui".
+- [GUI-18](https://linear.app/gui-bayara/issue/GUI-18/acoes-sociais-ativo-sem-foto-e-sem-links), Ações sociais. Decidido ("em construção"); foi para "A construir".
+- [GUI-21](https://linear.app/gui-bayara/issue/GUI-21/conferir-capa-da-previa-nunca-maior-que-o-dobro-da-caixa), conferência da capa da prévia. Foi para "A construir".
+- [GUI-22](https://linear.app/gui-bayara/issue/GUI-22/conteudo-pendente-de-outras-pessoas), conteúdo pendente de outras pessoas. Espelha a planilha "Pendências do site" e as seções "Esperando o Gui" e "Esperando outras pessoas"; é o que falta para o go-live.
+
+## Limpeza
+
+Só o Gui faz (merge, fechar PR, apagar branch, arquivar sessão). Ao fazer, apague a linha.
+
+- Fechar sem merge o PR #32 (conceito do camarim) e o PR #28 (luz negra, ABS-16 a ABS-18). Os dois estão com a thread da rodada.
+- Apagar as branches `tst-camarim-balcao` e `tst-icones-ideias` depois de fechar os PRs, e a `tst-camarim-rotas` (o PR #30 já está fechado).
+- Decidir se apaga a `tst-vazio-qa` (nunca juntada; serve de prévia do estado sem evento).
+- Arquivar no Claude Code as sessões ABS-18, ABS-19, ABS-25, ABS-26, ABS-27, ABS-29 e ABS-30, e a da ABS-20 se ainda estiver aberta.
+- Apagar do projeto "Gestão de projetos" o documento claude/painel-absurda.md: o painel mora em notas/painel.md.
+
+A `tst-icones-familia` já não existe (feito).
 
 ## Engavetado
 
