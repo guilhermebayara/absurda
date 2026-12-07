@@ -28,8 +28,11 @@ concurrency:
 jobs:
   conferir:
     runs-on: ubuntu-latest
-    # Uma rodada com cache leva uns 6 a 7 minutos; sem cache passa de 15. Travada, para aqui e não come a cota.
-    timeout-minutes: 30
+    # Uma rodada leva uns 22 minutos (os testes de navegador, ~21 min). Em 7 dez 2026 a instalação das
+    # bibliotecas do sistema do WebKit (apt) levou 9 minutos em vez de 20 segundos, mesmo com o navegador
+    # no cache, e a rodada passou dos 30. Os testes duraram o mesmo. Com 45, essa lentidão cabe; travada,
+    # para aqui e não come a cota.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
