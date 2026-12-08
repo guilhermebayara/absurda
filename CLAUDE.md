@@ -166,6 +166,9 @@ porque o camarim é quase um produto dentro do site.
   e segue a regra da seção "Ícones".
 - **Quem sobe:** o coordenador, na rodada para a `main`, escrevendo as duas versões e a data em
   `notas/painel.md` (linha "Versões"). A rodada diz no relatório o que subiu e por quê.
+- **Changelog:** `notas/changelog.md`, com as duas séries. Cada rodada que sobe versão ganha uma entrada
+  nele, escrita pelo coordenador junto com a linha "Versões" do painel. Entrada nova vai no topo da série,
+  no formato descrito no próprio arquivo. Rodada que não sobe a versão de uma série não escreve nela.
 - **Nomes:** só a versão MAIOR ganha nome. O tema do site é cartazes e lambes. O tema do camarim é objetos
   de camarim. Os nomes em si o Gui escolhe com o coordenador quando a MAIOR chegar, e entram em
   `notas/decisoes.md`.

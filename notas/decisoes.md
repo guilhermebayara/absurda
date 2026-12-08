@@ -622,3 +622,6 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   ganha nome. Tema da série do site: cartazes e lambes. Tema da série do camarim: objetos de camarim. Por
   quê: o site ainda não foi divulgado e falta conteúdo, então não está no uso diário; o camarim tem ritmo e
   público próprios. (CLAUDE.md, "Versões".)
+- **2026-12-08, o site e o camarim passam a ter changelog (Gui).** Fica em `notas/changelog.md`, com as duas
+  séries, começando no site 0.9.0 e no camarim 0.1.0. Cada rodada que sobe versão ganha entrada nele. Por
+  quê: ter à mão o que mudou em cada versão sem abrir o histórico do git. (CLAUDE.md, "Versões".)
