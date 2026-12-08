@@ -1,0 +1,23 @@
+---
+// Selo da versão (Gui, 8 dez 2026): pílula de contorno fino, sem fundo, com a barra inclinada da marca
+// num círculo e o número em mono. Abre o cartão Sobre (SobreVersao.astro). Sem JavaScript é um link para
+// a página de versões (site) ou fica sem destino (camarim, que é oculto e não leva a páginas públicas).
+import versoes from '../data/versoes.json';
+interface Props { serie?: 'site' | 'camarim'; class?: string }
+const { serie = 'site', class: classe } = Astro.props;
+const v = versoes[serie];
+const href = serie === 'site' ? '/versoes' : undefined;
+const Etiqueta = href ? 'a' : 'span';
+---
+<Etiqueta class:list={['selo', classe]} {href} data-sobre-abre={serie} aria-haspopup="dialog" aria-label={`Sobre: ${v.nome}, versão ${v.versao}`}>
+  <span class="selo-icone" aria-hidden="true"><span></span></span>
+  <span class="selo-numero" aria-hidden="true">{v.versao}</span>
+</Etiqueta>
+
+<style is:global>
+  .selo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.85rem 0 0.55rem; border: 1px solid currentColor; border-radius: 2rem; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+  .selo-icone { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--vivo); color: var(--sobre-vivo); overflow: hidden; }
+  .selo-icone > span { width: 0.2em; height: 0.8em; font-size: 1rem; background: currentColor; transform: skewX(26.5deg); }
+  .selo-numero { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.8125rem; letter-spacing: 0.02em; white-space: nowrap; }
+  span.selo { cursor: pointer; }
+</style>

@@ -625,3 +625,8 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
 - **2026-12-08, o site e o camarim passam a ter changelog (Gui).** Fica em `notas/changelog.md`, com as duas
   séries, começando no site 0.9.0 e no camarim 0.1.0. Cada rodada que sobe versão ganha entrada nele. Por
   quê: ter à mão o que mudou em cada versão sem abrir o histórico do git. (CLAUDE.md, "Versões".)
+- **2026-12-08, selo da versão e cartão Sobre no site (Gui, a partir do conceito do Memórias).** Selo
+  no rodapé, abaixo da assinatura; marca é a barra inclinada num círculo; o texto do cartão é seco (nome,
+  versão, série, "O que mudou" para `/versoes`); o camarim ganha selo próprio na barra, com a série dele,
+  e o cartão dele não leva a página pública. Por quê: mostrar a versão sem competir com ingressos e sem
+  inventar ícone, já que só a versão MAIOR tem nome. (CLAUDE.md, "Versões".)

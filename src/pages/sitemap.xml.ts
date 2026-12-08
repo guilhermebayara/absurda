@@ -3,7 +3,7 @@
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 
-const fixas = ['/', '/agenda', '/projetos', '/sobre', '/equipe', '/parcerias', '/contato', '/privacidade'];
+const fixas = ['/', '/agenda', '/projetos', '/sobre', '/equipe', '/parcerias', '/contato', '/privacidade', '/versoes'];
 
 export async function GET({ site }: APIContext) {
   const projetos = (await getCollection('projetos')).map((p) => `/projetos/${p.id}`);

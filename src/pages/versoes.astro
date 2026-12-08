@@ -1,0 +1,48 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+// Versões do site (Gui, 8 dez 2026): mostra a série do site de notas/changelog.md, a mesma que a
+// conversa escreve a cada rodada. A série do camarim fica de fora, porque o camarim é oculto.
+// Sem a seção "Próxima rodada", que é rascunho. Só o que o changelog usa: título, parágrafo e lista.
+const texto = readFileSync(join(process.cwd(), 'notas/changelog.md'), 'utf-8');
+const site = texto.split(/^## /m).find((s) => s.startsWith('Site'))?.split(/^### /m).slice(1) ?? [];
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (t: string) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+const versoes = site
+  .filter((bloco) => !bloco.startsWith('Próxima rodada'))
+  .map((bloco) => {
+    const [titulo, ...linhas] = bloco.trim().split('\n');
+    const itens: string[] = [];
+    const paragrafos: string[] = [];
+    for (const l of linhas) {
+      if (l.startsWith('- ')) itens.push(inline(l.slice(2)));
+      else if (itens.length && l.startsWith('  ') ) itens[itens.length - 1] += ' ' + inline(l.trim());
+      else if (l.trim()) paragrafos.push(inline(l.trim()));
+    }
+    return { titulo, paragrafos, itens };
+  });
+---
+<Base titulo="Versões" descricao="O que mudou em cada versão do site da @bsurda.">
+  <header class="abre abre-cima">
+    <h1 class="t-gigante ecoa ecoa-cima" data-eco="Versões">Versões</h1>
+    <p class="t-apoio">O que mudou em cada versão do site, da mais nova para a mais antiga.</p>
+  </header>
+
+  <div class="conteudo texto-versoes">
+    {versoes.map((v) => (
+      <section>
+        <h2>{v.titulo}</h2>
+        {v.paragrafos.map((p) => <p set:html={p} />)}
+        {v.itens.length > 0 && <ul>{v.itens.map((i) => <li set:html={i} />)}</ul>}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .texto-versoes { max-width: 40rem; }
+  .texto-versoes ul { margin-top: 1rem; padding-left: 1.25rem; list-style: disc; }
+  .texto-versoes li + li { margin-top: 0.5rem; }
+  .texto-versoes h2 { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; text-transform: none; letter-spacing: 0; }
+</style>

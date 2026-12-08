@@ -173,6 +173,17 @@ porque o camarim é quase um produto dentro do site.
   de camarim. Os nomes em si o Gui escolhe com o coordenador quando a MAIOR chegar, e entram em
   `notas/decisoes.md`.
 
+- **Selo e cartão Sobre (Gui, 8 dez 2026).** `SeloVersao.astro` é uma pílula de contorno fino, sem
+  fundo, com a barra inclinada da marca num círculo (`--vivo` e `--sobre-vivo`) e o número em mono. Fica
+  no rodapé (`Rodape.astro`), abaixo da assinatura, à direita no computador e no meio no celular, e na
+  barra das três páginas do camarim, com a série dele. Abre o cartão Sobre (`SobreVersao.astro`), um
+  `<dialog>` por página: ícone grande, nome, "Versão X.Y.Z", "Série ..." e, no site, o link "O que
+  mudou". No celular o cartão nasce embaixo, como cartão (`--folga-cartao`). Sem JavaScript o selo do
+  site é link para `/versoes`; o do camarim, que é oculto, não leva a página pública. Os números e os
+  temas das séries moram em `src/data/versoes.json`: a rodada que sobe versão troca o número lá, junto
+  com o painel e o changelog. `/versoes` (`src/pages/versoes.astro`) lê a série do site de
+  `notas/changelog.md` no build, sem a "Próxima rodada", e não mostra a do camarim.
+
 ## Sessões de código
 
 Cada sessão (no Claude Code, no Codex ou em outra ferramenta) recebe da conversa um prompt com o

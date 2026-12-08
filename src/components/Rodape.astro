@@ -2,6 +2,8 @@
 import { SITE, NAV } from '../config';
 import BarraInclinada from './BarraInclinada.astro';
 import Completo from './marca/Completo.astro';
+import SeloVersao from './SeloVersao.astro';
+import SobreVersao from './SobreVersao.astro';
 interface Props { tituloComo?: 'h2' | 'h5' }
 const { tituloComo: Titulo = 'h2' } = Astro.props;
 ---
@@ -36,6 +38,8 @@ const { tituloComo: Titulo = 'h2' } = Astro.props;
     </div>
   </div>
   <p class="rodape-fim"><BarraInclinada oculta /><b><em>© {new Date().getFullYear()} @bsurda.</em> <em class="solta"><i>{SITE.lema},</i> <i>desde 2009.</i></em> <em>Belo Horizonte.</em></b><BarraInclinada oculta /></p>
+  <p class="rodape-versao"><SeloVersao /></p>
+  <SobreVersao />
   <a class="rodape-marca" href="/" aria-label="@bsurda, página inicial" data-anima="rodape">
     <span class="rm-eco rm-eco2" aria-hidden="true"><Completo /></span>
     <span class="rm-eco rm-eco1" aria-hidden="true"><Completo /></span>
@@ -71,6 +75,10 @@ const { tituloComo: Titulo = 'h2' } = Astro.props;
   .rodape-fim em.solta { white-space: normal; }
   .rodape-fim em.solta i { display: inline-block; font-style: normal; white-space: nowrap; }
   .rodape-fim > span { flex: none; width: 0.5rem; height: 2.4rem; background: currentColor; }
+  /* Selo da versão: abaixo da assinatura, à direita no computador e no meio no celular */
+  .rodape-versao { display: flex; justify-content: flex-end; margin-top: 1rem; }
+  .rodape a:focus-visible, .rodape .selo:focus-visible { outline-color: var(--fundo); }
+  @media (max-width: 860px) { .rodape-versao { justify-content: center; } }
   /* Logo gigante sangrando para fora da página, com ecos que sobem quando ele entra na tela */
   .rodape-marca { --lw: min(100cqw, 165svh); position: relative; display: block; width: var(--lw); margin: calc(var(--lw) * 0.1 + 1rem) auto calc(var(--lw) * -0.052); }
   .rodape-marca svg { width: 100%; height: auto; }
