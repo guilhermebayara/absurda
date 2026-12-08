@@ -150,6 +150,26 @@ Branch de sessão, de teste e de QA nasce sempre da `homologa` já igualada.
    ferramenta do GitHub) e só segue com ele verde. Então `main`, por fast-forward da `homologa`. A
    publicação na Cloudflare sai sozinha a cada push.
 
+## Versões (Gui, 8 dez 2026)
+
+Regra comum do repositório gestao (painel-gestao.md, "Versões"), aplicada aqui em duas séries separadas,
+porque o camarim é quase um produto dentro do site.
+
+- **Numeração MAIOR.MENOR.CORREÇÃO.** MAIOR é mudança de conceito ou do jeito de usar e zera as outras
+  duas. MENOR é funcionalidade nova que chega à produção numa rodada e zera a CORREÇÃO. CORREÇÃO é só
+  conserto. Antes do 1.0 a versão é 0.x, porque ninguém usa o produto no dia a dia.
+- **Site: 0.9.0 desde 8 dez 2026.** Cada rodada para a `main` sobe a MENOR (a próxima é a 0.10.0). Rodada só
+  de conserto sobe a CORREÇÃO. O 1.0.0 chega no go-live.
+- **Camarim: série própria, começa em 0.1.0 na próxima rodada.** Sobe a MENOR quando uma rodada traz algo
+  novo no camarim (Arara, Manual ou Espelho) e a CORREÇÃO quando traz só conserto nele. Rodada que não
+  mexe no camarim não mexe na versão dele. A versão da família de ícones (`manifesto.json`) é outra coisa
+  e segue a regra da seção "Ícones".
+- **Quem sobe:** o coordenador, na rodada para a `main`, escrevendo as duas versões e a data em
+  `notas/painel.md` (linha "Versões"). A rodada diz no relatório o que subiu e por quê.
+- **Nomes:** só a versão MAIOR ganha nome. O tema do site é cartazes e lambes. O tema do camarim é objetos
+  de camarim. Os nomes em si o Gui escolhe com o coordenador quando a MAIOR chegar, e entram em
+  `notas/decisoes.md`.
+
 ## Sessões de código
 
 Cada sessão (no Claude Code, no Codex ou em outra ferramenta) recebe da conversa um prompt com o

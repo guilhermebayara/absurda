@@ -7,6 +7,8 @@ Prioridade: Alta, fora do foco atual da gestão (24/11); o camarim entrou por es
 
 ## Situação
 
+Versões (Gui, 8/12): site 0.9.0, camarim ainda sem versão e começa em 0.1.0 na próxima rodada (ABS-32 leva o site para 0.10.0). Regra e temas das séries (cartazes e lambes; objetos de camarim) no CLAUDE.md, seção "Versões".
+
 Produção na main em 758e15b (ABS-29, 5/12). A homologa está à frente com a família Arroba (PR #36), o anel dos botões (PR #37, ABS-31, juntado em 6/12) e este painel. A rodada para a main (ABS-32) leva os dois numa vez só; antes dela, o confere-site.yml roda na homologa (disparo do Gui). Próximo número de sessão: ABS-33.
 
 Família de ícones: a Arroba está na homologa, 114 de 114 SVGs iguais aos do desenho escolhido, versão 1.0.0. O anel é peça do site, fora do manifesto. O Espelho fica só com a grade de 24. A troca dentro do repo bastidor é do coordenador do Bastidores.
