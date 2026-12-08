@@ -1,13 +1,15 @@
 # Painel: @bsurda
 
 Estado atual do projeto. Quem escreve aqui é o coordenador da @bsurda (projeto "@bsurda" do Claude), a cada merge ou decisão. Ao atualizar, substitua o que ficou velho; o histórico fica no git e nas threads. A fila mora em notas/a-fazer.md. Regras comuns a todos os projetos: https://github.com/guilhermebayara/gestao (painel-gestao.md, "Três lugares, três papéis").
-Atualizado: 7 dez 2026 (formato novo: o coordenador planeja, executa em threads e registra aqui; o Linear fica só para leitura).
+Atualizado: 8 dez 2026 (selo da versão juntado; antes: 7 dez 2026, formato novo: o coordenador planeja, executa em threads e registra aqui; o Linear fica só para leitura).
 
 Prioridade: Alta, fora do foco atual da gestão (24/11); o camarim entrou por escolha do Gui em 26/11. Go-live: falta conteúdo (parcerias, leitura da Charlotte na WIG); código pronto.
 
 ## Situação
 
 Versões (Gui, 8/12): site 0.9.0, camarim ainda sem versão e começa em 0.1.0 na próxima rodada (ABS-32 leva o site para 0.10.0). Regra e temas das séries (cartazes e lambes; objetos de camarim) no CLAUDE.md, seção "Versões".
+
+Selo da versão (PR #44, juntado em 8/12): selo no rodapé e na barra do camarim, cartão Sobre e página /versoes com versão e changelog juntos. As versões moram em `src/data/versoes.json` (campo `icone` por versão, barra inclinada enquanto não houver; SVG em `src/assets/versoes/`) e em notas/changelog.md. A rodada para a main põe a entrada nova nos dois (o build falha se faltar). Não conferido no WebKit: disparar o confere-site.yml na homologa antes da rodada.
 
 Produção na main em 758e15b (ABS-29, 5/12). A homologa está à frente com a família Arroba (PR #36), o anel dos botões (PR #37, ABS-31, juntado em 6/12) e este painel. A rodada para a main (ABS-32) leva os dois numa vez só; antes dela, o confere-site.yml roda na homologa (disparo do Gui). Próximo número de sessão: ABS-33.
 
