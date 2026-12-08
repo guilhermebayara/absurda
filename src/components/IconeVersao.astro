@@ -1,0 +1,14 @@
+---
+// Ícone de uma versão: o SVG próprio dela (src/assets/versoes/, ver src/lib/versoes.ts) ou, sem ele, a
+// barra inclinada da marca. Vai dentro de um círculo de quem usa: o SVG ocupa o círculo e desenha em currentColor.
+import { iconeDaVersao } from '../lib/versoes';
+interface Props { icone?: string | null }
+const { icone = null } = Astro.props;
+const svg = iconeDaVersao(icone);
+---
+{svg ? <Fragment set:html={svg} /> : <span class="iv-barra"></span>}
+
+<style is:global>
+  .iv-barra { display: block; width: 0.2em; height: 0.8em; background: currentColor; transform: skewX(26.5deg); }
+  .selo-icone svg, .sobre-icone svg, .versao-icone svg { display: block; width: 100%; height: 100%; }
+</style>

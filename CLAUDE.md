@@ -174,15 +174,22 @@ porque o camarim é quase um produto dentro do site.
   `notas/decisoes.md`.
 
 - **Selo e cartão Sobre (Gui, 8 dez 2026).** `SeloVersao.astro` é uma pílula de contorno fino, sem
-  fundo, com a barra inclinada da marca num círculo (`--vivo` e `--sobre-vivo`) e o número em mono. Fica
-  no rodapé (`Rodape.astro`), abaixo da assinatura, à direita no computador e no meio no celular, e na
-  barra das três páginas do camarim, com a série dele. Abre o cartão Sobre (`SobreVersao.astro`), um
-  `<dialog>` por página: ícone grande, nome, "Versão X.Y.Z", "Série ..." e, no site, o link "O que
-  mudou". No celular o cartão nasce embaixo, como cartão (`--folga-cartao`). Sem JavaScript o selo do
-  site é link para `/versoes`; o do camarim, que é oculto, não leva a página pública. Os números e os
-  temas das séries moram em `src/data/versoes.json`: a rodada que sobe versão troca o número lá, junto
-  com o painel e o changelog. `/versoes` (`src/pages/versoes.astro`) lê a série do site de
-  `notas/changelog.md` no build, sem a "Próxima rodada", e não mostra a do camarim.
+  fundo, com o ícone da versão num círculo (`--vivo` e `--sobre-vivo`) e o número em mono. Fica no rodapé
+  (`Rodape.astro`), abaixo da assinatura, à direita no computador e no meio no celular, e na barra das três
+  páginas do camarim, com a série dele. Abre o cartão Sobre (`SobreVersao.astro`), um `<dialog>` por
+  página: ícone, nome, "Versão X.Y.Z", "Série ..." e, no site, o link "O que mudou". No celular o cartão
+  nasce embaixo, como cartão (`--folga-cartao`). Sem JavaScript o selo do site é link para `/versoes`; o do
+  camarim, que é oculto, não leva a página pública.
+- **Fonte das versões: `src/data/versoes.json` (lógica em `src/lib/versoes.ts`).** Uma lista por série,
+  da mais nova para a mais antiga; a primeira é a versão em uso. Cada versão tem `versao`, `data` (ISO) e
+  `icone`. A rodada que sobe a versão põe a entrada nova no topo do json e a seção no
+  `notas/changelog.md`; o build falha se a versão do site não tiver seção no changelog.
+- **Ícone por versão.** `icone` é o nome de um SVG em `src/assets/versoes/<nome>.svg` (64 x 64, um
+  desenho só em `currentColor`, sem cor própria, para vestir o tema). Com `icone: null` vale a barra
+  inclinada da marca. `IconeVersao.astro` desenha um ou outro no selo, no cartão e em `/versoes`; nome sem
+  arquivo quebra o build. O desenho de cada ícone vem do projeto de chats, como todo desenho do site.
+- **`/versoes`** (`src/pages/versoes.astro`): a versão em uso em destaque e o que mudou em cada uma, com
+  o ícone de cada versão, lido do json e de `notas/changelog.md`. Não mostra a série do camarim.
 
 ## Sessões de código
 

@@ -1,16 +1,18 @@
 ---
 // Cartão Sobre (Gui, 8 dez 2026): um só por página, aberto pelo selo da versão. No celular nasce
 // embaixo, como um cartão; no computador fica no meio. Mostra a série que abriu (data-serie).
-import versoes from '../data/versoes.json';
+import { serie } from '../lib/versoes';
+import IconeVersao from './IconeVersao.astro';
+const series = { site: serie('site'), camarim: serie('camarim') };
 ---
 <dialog class="sobre" id="sobre-versao" aria-labelledby="sobre-titulo" data-serie="site" data-sobre>
   <button class="sobre-fecha" type="button" data-sobre-fecha>Fechar</button>
-  <span class="sobre-icone" aria-hidden="true"><span></span></span>
   {(['site', 'camarim'] as const).map((s) => (
     <div class="sobre-serie" data-serie-de={s}>
-      <h2 class="sobre-titulo" id={s === 'site' ? 'sobre-titulo' : undefined}>{versoes[s].nome}</h2>
-      <p class="sobre-versao">Versão {versoes[s].versao}</p>
-      <p>Série {versoes[s].serie}</p>
+      <span class="sobre-icone" aria-hidden="true"><IconeVersao icone={series[s].atual.icone} /></span>
+      <h2 class="sobre-titulo" id={s === 'site' ? 'sobre-titulo' : undefined}>{series[s].nome}</h2>
+      <p class="sobre-versao">Versão {series[s].atual.versao}</p>
+      <p>Série {series[s].serie}</p>
       {s === 'site' && <p><a href="/versoes">O que mudou</a></p>}
     </div>
   ))}
@@ -42,7 +44,7 @@ import versoes from '../data/versoes.json';
   .sobre a { font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
   .sobre-fecha { float: right; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1em; border: 1.5px solid currentColor; border-radius: 99rem; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; }
   .sobre-icone { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin-bottom: 1rem; border: 2px solid var(--fundo); border-radius: 50%; background: var(--vivo); color: var(--sobre-vivo); }
-  .sobre-icone > span { width: 0.7rem; height: 2.4rem; background: currentColor; transform: skewX(26.5deg); }
+  .sobre-icone { font-size: 3rem; }
   .sobre-serie > * + * { margin-top: 0.5rem; }
   .sobre-titulo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
   .sobre-versao { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.9375rem; }
