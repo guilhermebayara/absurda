@@ -4,6 +4,7 @@
 // Base.astro): presa por sticky só com mouse; no toque, pela animação ligada à rolagem.
 // O tema escolhido veste o camarim inteiro e as amostras, e vale nas três páginas durante a visita.
 import Base from '../../../layouts/Base.astro';
+import SeloVersao from '../../SeloVersao.astro';
 import { TEMAS_DE_POSICAO, TEMAS_DA_PARADA, TEMAS_DA_WIG, TEMAS_DO_SITE, TEMAS_DO_TIBUM, TEMAS_DO_TRIO } from '../../../lib/temas';
 import { LUGARES, PRIMEIRO, blocos, type Lugar } from './dados';
 
@@ -49,6 +50,7 @@ const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({
         <ul class="lugares">
           {LUGARES.map(({ id, nome, href }) => <li><a href={href} aria-current={id === lugar ? 'page' : undefined}>{nome}</a></li>)}
         </ul>
+        <SeloVersao serie="camarim" class="selo-camarim" />
         <button type="button" class="tema-botao" data-abre-temas aria-haspopup="dialog" hidden>
           <span class="tom tom-atual" aria-hidden="true"></span>
           <span class="tema-rotulo"><span class="so-leitor">Tema do camarim: </span><span data-tema-nome>{PRIMEIRO.nome}</span></span>
@@ -99,6 +101,7 @@ const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({
      Base.astro (pino-novo). Sem essa animação no toque, a barra rola com a página. */
   .barra { position: sticky; top: 0; z-index: 5; display: grid; gap: 0.35rem; padding: 0.6rem var(--margem) 0; background: var(--fundo); border-bottom: 1.5px solid var(--texto); }
   :global(html.toque) .barra { position: relative; }
+  .barra-cima :global(.selo-camarim) { margin-left: auto; margin-right: 0.5rem; }
   .barra-cima { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .lugares { display: flex; padding: 3px; border: 1.5px solid var(--texto); border-radius: 99rem; }
   .lugares a { display: grid; place-items: center; min-height: 2.75rem; padding: 0 clamp(0.85rem, 2.4vw, 1.5rem); border-radius: 99rem; font-size: clamp(0.875rem, 1.1vw, 1rem); font-weight: 800; letter-spacing: 0.04em; text-decoration: none; }

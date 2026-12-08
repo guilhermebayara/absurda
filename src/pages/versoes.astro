@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import IconeVersao from '../components/IconeVersao.astro';
+import { serie, mudancasDoSite, dataLonga } from '../lib/versoes';
+// Sobre este site (Gui, 8 dez 2026): a versão em uso em destaque e, logo abaixo, o que mudou em cada
+// uma, com o ícone próprio de cada versão (a barra inclinada enquanto ela não tiver). A série do camarim
+// fica de fora, porque o camarim é oculto. Fonte: src/data/versoes.json e notas/changelog.md (src/lib/versoes.ts).
+const site = serie('site');
+const mudancas = mudancasDoSite();
+const atual = mudancas[0];
+---
+<Base titulo="Versões" descricao="A versão do site da @bsurda e o que mudou em cada uma.">
+  <header class="abre abre-cima">
+    <h1 class="t-gigante ecoa ecoa-cima" data-eco="Versões">Versões</h1>
+    <p class="t-apoio">A versão do site e o que mudou em cada uma, da mais nova para a mais antiga.</p>
+  </header>
+
+  <div class="conteudo texto-versoes">
+    <section class="versao-atual" aria-labelledby="versao-atual-nome">
+      <span class="versao-icone versao-icone-grande" aria-hidden="true"><IconeVersao icone={atual.icone} /></span>
+      <div>
+        <h2 id="versao-atual-nome">{site.nome}</h2>
+        <p class="versao-numero">Versão {atual.versao}</p>
+        <p>Série {site.serie}</p>
+        {atual.data && <p><time datetime={atual.data}>{dataLonga(atual.data)}</time></p>}
+      </div>
+    </section>
+
+    <h2 class="versoes-titulo">O que mudou</h2>
+    <ol class="versoes-lista">
+      {mudancas.map((v) => (
+        <li>
+          <span class="versao-icone" aria-hidden="true"><IconeVersao icone={v.icone} /></span>
+          <div>
+            <h3 class="versao-numero">{v.versao}{v.data && <> · <time datetime={v.data}>{dataLonga(v.data)}</time></>}</h3>
+            {v.paragrafos.map((p) => <p set:html={p} />)}
+            {v.itens.length > 0 && <ul>{v.itens.map((i) => <li set:html={i} />)}</ul>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .texto-versoes { max-width: 44rem; }
+  .versao-atual { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem; border-radius: var(--raio-cartao); background: var(--texto); color: var(--fundo); }
+  .versao-atual > div > * + * { margin-top: 0.4rem; }
+  .versao-atual h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.02em; text-transform: none; }
+  .versao-numero { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .versao-icone { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--vivo); color: var(--sobre-vivo); font-size: 2.5rem; }
+  .versao-icone-grande { width: 5rem; height: 5rem; font-size: 3.4rem; border: 2px solid var(--fundo); }
+  .versoes-lista { list-style: none; padding: 0; }
+  .versoes-lista > li { display: flex; gap: 1rem; padding: 1.5rem 0; border-top: 1.5px solid var(--texto); }
+  .versoes-lista h3 { font-size: 1rem; font-weight: 700; }
+  .versoes-lista div > * + * { margin-top: 0.6rem; }
+  .versoes-lista ul { padding-left: 1.25rem; list-style: disc; }
+  .versoes-lista ul li + li { margin-top: 0.4rem; }
+  @media (max-width: 560px) { .versao-atual { flex-direction: column; align-items: flex-start; } }
+</style>
