@@ -615,3 +615,10 @@ Formato: `AAAA-MM-DD`: o que foi decidido. Por quê. (Onde mora.)
   site abre exceção à regra "sem script de terceiro" porque o Divã é do Gui, pesa cerca de 2 KB e não usa
   cookie. A festa à venda só muda no Divã a cada build, não na troca da Home. O merge desta mudança espera o
   Gui confirmar o Divã novo no ar em diva.bayara.design. (CLAUDE.md, "Divã" e "Leveza".)
+- **2026-12-08, versões do site e do camarim em séries separadas (Gui, regra "Versões" do gestao).**
+  Numeração MAIOR.MENOR.CORREÇÃO. O site está em 0.9.0 desde hoje; cada rodada para a `main` sobe a MENOR
+  (a próxima é a 0.10.0) e a rodada só de conserto sobe a CORREÇÃO; o 1.0.0 é o go-live. O camarim, que é
+  quase um produto dentro do site, tem série própria e começa em 0.1.0 na próxima rodada. Só a versão MAIOR
+  ganha nome. Tema da série do site: cartazes e lambes. Tema da série do camarim: objetos de camarim. Por
+  quê: o site ainda não foi divulgado e falta conteúdo, então não está no uso diário; o camarim tem ritmo e
+  público próprios. (CLAUDE.md, "Versões".)
