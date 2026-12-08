@@ -9,9 +9,9 @@ Prioridade: Alta, fora do foco atual da gestão (24/11); o camarim entrou por es
 
 Versões (Gui, 8/12): site 0.10.0 e camarim 0.1.0 desde a rodada de 8/12 para a main (a próxima do site é a 0.11.0). Regra e temas das séries (cartazes e lambes; objetos de camarim) no CLAUDE.md, seção "Versões".
 
-Selo da versão (PR #44, juntado em 8/12): selo no rodapé e na barra do camarim, cartão Sobre e página /versoes com versão e changelog juntos. As versões moram em `src/data/versoes.json` (campo `icone` por versão, barra inclinada enquanto não houver; SVG em `src/assets/versoes/`) e em notas/changelog.md. A rodada para a main põe a entrada nova nos dois (o build falha se faltar). Não conferido no WebKit: disparar o confere-site.yml na homologa antes da rodada.
+Selo da versão (PR #44, juntado em 8/12): selo no rodapé e na barra do camarim, cartão Sobre e página /versoes com versão e changelog juntos. As versões moram em `src/data/versoes.json` (campo `icone` por versão, barra inclinada enquanto não houver; SVG em `src/assets/versoes/`) e em notas/changelog.md. A rodada para a main põe a entrada nova nos dois (o build falha se faltar). Conferido no WebKit pelo confere-site (verde).
 
-Produção na main em 758e15b (ABS-29, 5/12). A homologa está à frente com a família Arroba (PR #36), o anel dos botões (PR #37, ABS-31, juntado em 6/12) e este painel. A rodada para a main (ABS-32) leva os dois numa vez só; antes dela, o confere-site.yml roda na homologa (disparo do Gui). Próximo número de sessão: ABS-33.
+Produção na main em dbb0bfe (rodada de 8/12, site 0.10.0): Arroba, anel dos botões, Divã e selo da versão. /versoes no ar. Próximo número de sessão: ABS-33.
 
 Família de ícones: a Arroba está na homologa, 114 de 114 SVGs iguais aos do desenho escolhido, versão 1.0.0. O anel é peça do site, fora do manifesto. O Espelho fica só com a grade de 24. A troca dentro do repo bastidor é do coordenador do Bastidores.
 
@@ -31,7 +31,6 @@ Achado da ABS-2 para depois: o recorte do crachá vivo em dois (decisão de apar
 
 ## O que espera o Gui
 
-- Disparar o confere-site.yml na homologa e dar o ok da rodada ABS-32 (thread própria).
 - Decisões: ícones de rede na página de pessoa (GUI-203), Parada (GUI-17, adiada em 5/12), regras da logo (GUI-19), que destravam o manual de marca (GUI-20). Detalhe e links em notas/a-fazer.md.
 - Limpeza (branches, PRs e sessões): lista em notas/a-fazer.md, "Limpeza".
 
