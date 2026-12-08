@@ -7,7 +7,7 @@ Prioridade: Alta, fora do foco atual da gestão (24/11); o camarim entrou por es
 
 ## Situação
 
-Versões (Gui, 8/12): site 0.9.0, camarim ainda sem versão e começa em 0.1.0 na próxima rodada (ABS-32 leva o site para 0.10.0). Regra e temas das séries (cartazes e lambes; objetos de camarim) no CLAUDE.md, seção "Versões".
+Versões (Gui, 8/12): site 0.10.0 e camarim 0.1.0 desde a rodada de 8/12 para a main (a próxima do site é a 0.11.0). Regra e temas das séries (cartazes e lambes; objetos de camarim) no CLAUDE.md, seção "Versões".
 
 Selo da versão (PR #44, juntado em 8/12): selo no rodapé e na barra do camarim, cartão Sobre e página /versoes com versão e changelog juntos. As versões moram em `src/data/versoes.json` (campo `icone` por versão, barra inclinada enquanto não houver; SVG em `src/assets/versoes/`) e em notas/changelog.md. A rodada para a main põe a entrada nova nos dois (o build falha se faltar). Não conferido no WebKit: disparar o confere-site.yml na homologa antes da rodada.
 

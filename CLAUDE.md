@@ -158,9 +158,9 @@ porque o camarim é quase um produto dentro do site.
 - **Numeração MAIOR.MENOR.CORREÇÃO.** MAIOR é mudança de conceito ou do jeito de usar e zera as outras
   duas. MENOR é funcionalidade nova que chega à produção numa rodada e zera a CORREÇÃO. CORREÇÃO é só
   conserto. Antes do 1.0 a versão é 0.x, porque ninguém usa o produto no dia a dia.
-- **Site: 0.9.0 desde 8 dez 2026.** Cada rodada para a `main` sobe a MENOR (a próxima é a 0.10.0). Rodada só
+- **Site: 0.10.0 desde 8 dez 2026 (0.9.0 era o ponto de partida).** Cada rodada para a `main` sobe a MENOR (a próxima é a 0.11.0). Rodada só
   de conserto sobe a CORREÇÃO. O 1.0.0 chega no go-live.
-- **Camarim: série própria, começa em 0.1.0 na próxima rodada.** Sobe a MENOR quando uma rodada traz algo
+- **Camarim: série própria, 0.1.0 desde 8 dez 2026.** Sobe a MENOR quando uma rodada traz algo
   novo no camarim (Arara, Manual ou Espelho) e a CORREÇÃO quando traz só conserto nele. Rodada que não
   mexe no camarim não mexe na versão dele. A versão da família de ícones (`manifesto.json`) é outra coisa
   e segue a regra da seção "Ícones".
