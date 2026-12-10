@@ -38,6 +38,9 @@ try {
     await pagina.clock.pauseAt(geradoEm + 1000);
     await pagina.goto(origem, { waitUntil: 'domcontentloaded' });
 
+    const paginaAgenda = await contexto.newPage();
+    await paginaAgenda.goto(origem + '/agenda');
+
     const agenda = pagina.locator('[data-agenda-home]');
     const destaque = agenda.locator('.ev-destaque');
     const aviso = agenda.locator('[data-agenda-vazia]');
@@ -54,6 +57,10 @@ try {
 
     async function confereEstado(i) {
       const vivos = exemplos.slice(i);
+      assert.deepEqual(await paginaAgenda.locator('.proximos-grade .cartao-nome').allTextContents(), vivos.map(e => e.nome));
+      assert.equal(await paginaAgenda.locator('[data-sem-proximos]').isVisible(), vivos.length === 0);
+      const contagem = vivos.length === 0 ? 'Nenhuma data anunciada no momento' : vivos.length === 1 ? '1 data pela frente' : `${vivos.length} datas pela frente`;
+      assert.equal(await paginaAgenda.locator('[data-contagem]').textContent(), contagem);
       const seguintes = vivos.slice(1, 4);
       const grandes = vivos.slice(0, seguintes.length === 1 ? 2 : 1);
       const cartoes = seguintes.length > 1 ? seguintes : [];
@@ -93,6 +100,7 @@ try {
 
     // Uma aba que já abre depois das festas também precisa se acertar de saída.
     await pagina.reload({ waitUntil: 'domcontentloaded' });
+    await paginaAgenda.reload();
     await confereEstado(exemplos.length);
     assert.deepEqual(erros, []);
     await contexto.close();

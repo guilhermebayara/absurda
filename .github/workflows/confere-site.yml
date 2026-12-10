@@ -89,5 +89,7 @@ jobs:
         run: npm run confere:contraste
       - name: Contraste do foco ao navegar por Tab
         run: npm run confere:foco
-      - name: Destaque da Home ao fim de cada festa
+      - name: Interações da Agenda, projetos, Camarim e Privacidade
+        run: npm run confere:interacoes
+      - name: Destaque da Home e Agenda ao fim de cada festa
         run: npm run confere:destaque
