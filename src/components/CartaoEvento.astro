@@ -10,8 +10,8 @@ import Arroba from './marca/Arroba.astro';
 import { foto } from '../lib/imagens';
 // "principal" troca a chamada para a versão primária (usada na Agenda, onde comprar
 // é a razão da seção). "selo" põe um rótulo acima do nome.
-interface Props { tituloComo?: 'h3' | 'h5'; evento: Evento; principal?: boolean; selo?: string }
-const { tituloComo: Titulo = 'h3', evento, principal = false, selo } = Astro.props;
+interface Props { tituloComo?: 'h3' | 'h5'; evento: Evento; principal?: boolean; selo?: string; termino?: number }
+const { tituloComo: Titulo = 'h3', evento, principal = false, selo, termino } = Astro.props;
 // Largura da capa na tela, medida em 23 nov 2026 na Home, na Agenda e no projeto @bsurda (de 360 a
 // 1920 px): até 85% da tela no celular, 73% na fila da Home até 820 px, 41% na Agenda até 1023 px e
 // uma coluna de quatro (25 a 27%) daí para cima. Antes dizia 34rem, e o desktop baixava o dobro.
@@ -32,7 +32,7 @@ const fontes = m ? m.cores : [evento.tema.texto];
 const media = fontes.map(canais).reduce((s, c) => s.map((v, i) => v + c[i] / fontes.length), [0, 0, 0]);
 const corMedia = '#' + media.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
 ---
-<article class="cartao" style={cores} data-media={corMedia} data-tinta={m ? m.texto : evento.tema.fundo} data-anima="surge">
+<article class="cartao" data-termino={termino} style={cores} data-media={corMedia} data-tinta={m ? m.texto : evento.tema.fundo} data-anima="surge">
   <a class="cartao-capa" href={evento.url} target="_blank" rel="noopener" {...sa} tabindex="-1" aria-hidden="true">
     {evento.capa
       ? <img {...foto(evento.capa, TAMANHO)} alt="" loading="lazy" />

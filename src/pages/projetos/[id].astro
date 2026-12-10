@@ -272,18 +272,20 @@ const anoDaSaida = saidaDoTrio ? new Date(proximoTrio()).getUTCFullYear() : null
       )}
       {contaPorAno && (
         <div class="conta" data-conta>
-          <p class="t-apoio bloco-texto" data-anima="surge">Toque num ano para ver as edições.</p>
-          <ul class="por-ano" data-anima="surge">
-            {r.porAno.map((a, i) => (
-              <li style={`--p:${a.n / maior}`}>
-                <button type="button" aria-pressed={i === r.porAno.length - 1 ? 'true' : 'false'} data-ano={a.ano}>
-                  <strong>{a.n}</strong><span>{a.ano}</span><span class="so-leitor"> {a.n === 1 ? 'edição' : 'edições'}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          {anos.map((a, i) => (
-            <div class="conta-ano" data-painel={a.ano} hidden={i !== 0}>
+          <div data-filtro-anos hidden>
+            <p class="t-apoio bloco-texto" data-anima="surge">Toque num ano para ver as edições.</p>
+            <ul class="por-ano" data-anima="surge">
+              {r.porAno.map((a, i) => (
+                <li style={`--p:${a.n / maior}`}>
+                  <button type="button" aria-pressed={i === r.porAno.length - 1 ? 'true' : 'false'} data-ano={a.ano}>
+                    <strong>{a.n}</strong><span>{a.ano}</span><span class="so-leitor"> {a.n === 1 ? 'edição' : 'edições'}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {anos.map((a) => (
+            <div class="conta-ano" data-painel={a.ano}>
               <h3 class="conta-titulo">{a.ano}<span>{a.eventos.length} {a.eventos.length === 1 ? 'edição' : 'edições'}</span></h3>
               <ul class="edicoes">
                 {a.eventos.map((e) => (
@@ -342,14 +344,20 @@ const anoDaSaida = saidaDoTrio ? new Date(proximoTrio()).getUTCFullYear() : null
 
 <script>
   // Conta por ano: cada coluna é um botão que mostra as edições daquele ano logo abaixo.
-  // Sem script, o ano mais recente já vem aberto e os outros ficam na Agenda.
+  // Sem script, todos os anos já estão disponíveis na página.
   document.querySelectorAll<HTMLElement>('[data-conta]').forEach((conta) => {
     const botoes = conta.querySelectorAll<HTMLButtonElement>('button[data-ano]');
     const paineis = conta.querySelectorAll<HTMLElement>('[data-painel]');
-    botoes.forEach((botao) => botao.addEventListener('click', () => {
+    const selecionar = (botao: HTMLButtonElement) => {
       botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
       paineis.forEach((p) => { p.hidden = p.dataset.painel !== botao.dataset.ano; });
-    }));
+    };
+    botoes.forEach((botao) => botao.addEventListener('click', () => selecionar(botao)));
+    const inicial = conta.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    if (inicial) {
+      selecionar(inicial);
+      conta.querySelector<HTMLElement>('[data-filtro-anos]')!.hidden = false;
+    }
   });
 </script>
 

@@ -143,7 +143,7 @@ Branch de sessão, de teste e de QA nasce sempre da `homologa` já igualada.
 3. `npm run confere:arquivo` passando.
 4. `npm run confere:calmo`, `npm run confere:parede`, `npm run confere:barra`,
    `npm run confere:pilha`, `npm run confere:contraste`, `npm run confere:foco` e
-   `npm run confere:destaque` passando. Os testes de navegador rodam fora da Cloudflare e o do
+   `npm run confere:destaque` e `npm run confere:interacoes` passando. Os testes de navegador rodam fora da Cloudflare e o do
    destaque usa um build com exemplos.
 5. Só em rodadas, depois do QA, com o ok do Gui na prévia da `homologa`. **Antes da rodada, a
    conversa dispara o `confere-site.yml` na `homologa`** ("Run workflow" na aba Actions, ou pela
@@ -247,7 +247,7 @@ tem cota mensal de minutos.
   anterior, os navegadores são restaurados no início e guardados no cache logo depois da
   instalação, antes dos testes (versão do Playwright na chave), e o trabalho tem `timeout-minutes`
   com folga para a rodada sem cache.
-- **Na máquina:** a sessão roda o build e as sete de navegador antes de cada push.
+- **Na máquina:** a sessão roda o build e as oito de navegador antes de cada push.
 - **Os outros fluxos:** `alarme-arquivo.yml` (cada push na `main`) e `escalacoes.yml` ficam como
   estavam (o alarme ganhou `timeout-minutes` e `paths-ignore` de documentação em 23 nov 2026, e
   fica sem `concurrency` de propósito: cada push é conferido). `atualiza-agenda.yml` é um trabalho
@@ -314,7 +314,12 @@ novo que o checklist deva olhar entra em `notas/manutencao.md` no mesmo PR.
   paletas do Camarim. Falha se faltar contorno ou se a razão medida ficar abaixo de 3:1.
   Pontos sobre foto ou degradê ficam fora da conta.
 
-- `npm run confere:destaque`: adianta o relógio da Home no Chromium a 390 e 1440 px. Confere a
+- `npm run confere:interacoes`: verifica o link para um ano da Agenda, o nome do seletor de tema,
+  a cópia permitida e recusada no Camarim, o histórico do I Hate Remix sem JavaScript e o título de
+  Privacidade a 320 px.
+
+- `npm run confere:destaque`: adianta o relógio da Home e da Agenda no Chromium a 390 e 1440 px. Confere a
+  retirada das datas encerradas e a contagem na Agenda. Na Home, confere a
   troca do destaque, o selo, os cartões, o painel único, o aviso vazio, a cor da abertura, o foco
   sem rolagem e a página sem JavaScript. Rode depois de `WORKERS_CI_BRANCH=tst-destaque-fim npm run
   build`, ou passe a URL de uma prévia com exemplos depois de `--`.

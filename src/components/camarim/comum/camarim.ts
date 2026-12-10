@@ -10,16 +10,35 @@ const raiz = document.documentElement;
 function copiar() {
   if (!navigator.clipboard) return;
   raiz.classList.add('copia');
-  const original = new WeakMap<Element, string>();
+  let aviso: HTMLElement | undefined;
+  let temporizador: number;
+  function limparAviso() {
+    clearTimeout(temporizador);
+    aviso?.remove();
+    aviso = undefined;
+  }
+  document.addEventListener('camarim:tema', limparAviso);
   document.addEventListener('click', async (evento) => {
     const botao = (evento.target as Element).closest<HTMLElement>('[data-copiar]');
     if (!botao) return;
     evento.preventDefault();
-    await navigator.clipboard.writeText(botao.dataset.copiar!).catch(() => {});
-    const rotulo = botao.querySelector('[data-copiado]') ?? botao;
-    if (!original.has(rotulo)) original.set(rotulo, rotulo.textContent ?? '');
-    rotulo.textContent = 'Copiado';
-    setTimeout(() => { rotulo.textContent = original.get(rotulo)!; }, 1400);
+    limparAviso();
+    const valor = botao.dataset.copiar!;
+    const retorno = document.createElement('span');
+    retorno.className = 'retorno-copia';
+    retorno.setAttribute('role', 'status');
+    botao.after(retorno);
+    aviso = retorno;
+    try {
+      await navigator.clipboard.writeText(valor);
+      if (aviso !== retorno) return;
+      retorno.textContent = 'Copiado';
+      temporizador = window.setTimeout(limparAviso, 1400);
+    } catch {
+      const codigo = document.createElement('code');
+      codigo.textContent = valor;
+      retorno.replaceChildren('Não foi possível copiar. Selecione o valor para copiar manualmente: ', codigo);
+    }
   });
 }
 

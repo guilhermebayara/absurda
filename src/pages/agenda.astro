@@ -14,8 +14,9 @@ import Faixa from '../components/Faixa.astro';
 import Botao from '../components/Botao.astro';
 import Icone from '../components/Icone.astro';
 import Aro from '../components/Aro.astro';
+import { contagemDaAgenda } from '../lib/contagem-da-agenda';
 import { SITE } from '../config';
-import { getEventos, partesDaData } from '../lib/eventos';
+import { fimDe, getEventos, partesDaData } from '../lib/eventos';
 import { atributo, TEMAS_DO_SITE } from '../lib/temas';
 import marcos from '../data/marcos.json';
 
@@ -47,25 +48,23 @@ for (const m of marcos) if (!anos.has(Number(m.ano))) anos.set(Number(m.ano), []
 const lista = [...anos].sort((a, b) => b[0] - a[0]);
 // Marcos da história, por ano (os mesmos da página Sobre).
 const marcosDe = (ano: number) => marcos.filter((m) => Number(m.ano) === ano);
-const plural = (n: number) => (n === 1 ? '1 data' : `${n} datas`);
 ---
 <Base titulo="Agenda" tema={temaInicial}>
   <header class="abre abre-cima" data-tema={atributo(temaInicial)}>
     <h1 class="t-gigante ecoa ecoa-cima" data-eco="Agenda">Agenda</h1>
     <p class="t-apoio">
-      {proximos.length > 0 ? `${plural(proximos.length)} pela frente` : 'Nenhuma data anunciada no momento'}, e o que já rolou desde 2009.
+      <span data-contagem>{contagemDaAgenda(proximos.length)}</span>, e o que já rolou desde 2009.
     </p>
   </header>
 
   <section class="proximos" aria-labelledby="t-proximos">
-    <h2 id="t-proximos" class="titulo-secao" data-anima="sobe">Vem aí</h2>
-    {proximos.length > 0
-      ? (
-        <div class="proximos-grade">
-          {proximos.map((e) => <CartaoEvento evento={e} />)}
-        </div>
-      )
-      : <p class="t-apoio">As próximas aparecem aqui assim que os ingressos abrirem. Até lá, a gente se fala pelo <a href={SITE.redes.instagram}>Instagram</a>.</p>}
+    <h2 id="t-proximos" tabindex="-1" class="titulo-secao" data-anima="sobe">Vem aí</h2>
+    {proximos.length > 0 && (
+      <div class="proximos-grade">
+        {proximos.map((e) => <CartaoEvento evento={e} termino={fimDe(e)} />)}
+      </div>
+    )}
+    <p class="t-apoio" data-sem-proximos hidden={proximos.length > 0}>As próximas aparecem aqui assim que os ingressos abrirem. Até lá, a gente se fala pelo <a href={SITE.redes.instagram}>Instagram</a>.</p>
   </section>
 
   {/* Listas e convites (pedido do Gui): são só regras, então moram aqui, no caminho de quem vai à
@@ -134,6 +133,45 @@ const plural = (n: number) => (n === 1 ? '1 data' : `${n} datas`);
 </Base>
 
 <script>
+  import { contagemDaAgenda } from '../lib/contagem-da-agenda';
+
+  function acompanharProximos(grade: HTMLElement) {
+    const contagem = document.querySelector<HTMLElement>('[data-contagem]')!;
+    const vazio = document.querySelector<HTMLElement>('[data-sem-proximos]')!;
+    const titulo = document.getElementById('t-proximos')!;
+    let relogio: number;
+    function atualizarProximos() {
+      window.clearTimeout(relogio);
+      if (document.hidden) return;
+      const agora = Date.now();
+      let proximoFim = Infinity;
+      let restantes = 0;
+      for (const cartao of grade.querySelectorAll<HTMLElement>('[data-termino]')) {
+        const fim = Number(cartao.dataset.termino);
+        if (fim < agora) {
+          if (cartao.contains(document.activeElement)) titulo.focus({ preventScroll: true });
+          cartao.remove();
+        } else {
+          restantes++;
+          proximoFim = Math.min(proximoFim, fim);
+        }
+      }
+      const resumo = contagemDaAgenda(restantes);
+      if (contagem.textContent !== resumo) contagem.textContent = resumo;
+      vazio.hidden = restantes > 0;
+      if (restantes === 0) {
+        grade.remove();
+        document.removeEventListener('visibilitychange', atualizarProximos);
+        return;
+      }
+      relogio = window.setTimeout(atualizarProximos, Math.min(60_000, proximoFim - agora + 1));
+    }
+    document.addEventListener('visibilitychange', atualizarProximos);
+    atualizarProximos();
+  }
+  const grade = document.querySelector<HTMLElement>('.proximos-grade');
+  if (grade) acompanharProximos(grade);
+
   // Abrir e fechar um ano: o corpo cresce ou encolhe e o conteúdo entra junto, de leve.
   // Abre em 0,45s e fecha um pouco mais rápido. Quem pede menos movimento fica com a troca seca.
   const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -237,17 +275,20 @@ const plural = (n: number) => (n === 1 ? '1 data' : `${n} datas`);
     const bloco = blocos.find((b) => { const r = b.getBoundingClientRect(); return r.top <= linha && r.bottom > linha; });
     if (bloco) pintar(bloco.id);
   };
+  const selecionarAno = (id: string) => {
+    const bloco = blocos.find((b) => b.id === id);
+    if (!bloco) return;
+    if (!bloco.open || bloco.classList.contains('fechando')) alternar(bloco, true);
+    pintar(bloco.id);
+    travaAte = performance.now() + 600;
+    setTimeout(medir, 650);
+  };
   for (const a of atalhos) {
-    a.addEventListener('click', () => {
-      const bloco = document.getElementById(`ano-${a.dataset.ano}`) as HTMLDetailsElement | null;
-      if (!bloco) return;
-      if (!bloco.open || bloco.classList.contains('fechando')) alternar(bloco, true);
-      // O ano tocado fica marcado na hora; a medição volta quando ele termina de abrir.
-      pintar(bloco.id);
-      travaAte = performance.now() + 600;
-      setTimeout(medir, 650);
-    });
+    a.addEventListener('click', () => selecionarAno(a.hash.slice(1)));
   }
+  const restaurarAno = () => selecionarAno(location.hash.slice(1));
+  restaurarAno();
+  window.addEventListener('hashchange', restaurarAno);
   if (blocos.length > 0) {
     const marca = new IntersectionObserver(medir, { rootMargin: '-25% 0px -70% 0px' });
     blocos.forEach((b) => marca.observe(b));

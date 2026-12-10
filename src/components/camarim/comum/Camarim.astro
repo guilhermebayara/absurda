@@ -50,11 +50,13 @@ const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({
         <ul class="lugares">
           {LUGARES.map(({ id, nome, href }) => <li><a href={href} aria-current={id === lugar ? 'page' : undefined}>{nome}</a></li>)}
         </ul>
-        <SeloVersao serie="camarim" class="selo-camarim" />
-        <button type="button" class="tema-botao" data-abre-temas aria-haspopup="dialog" hidden>
-          <span class="tom tom-atual" aria-hidden="true"></span>
-          <span class="tema-rotulo"><span class="so-leitor">Tema do camarim: </span><span data-tema-nome>{PRIMEIRO.nome}</span></span>
-        </button>
+        <div class="barra-acoes">
+          <SeloVersao serie="camarim" class="selo-camarim" />
+          <button type="button" class="tema-botao" data-abre-temas aria-haspopup="dialog" hidden>
+            <span class="tom tom-atual" aria-hidden="true"></span>
+            <span class="tema-rotulo"><span class="so-leitor">Tema do camarim: </span><span data-tema-nome>{PRIMEIRO.nome}</span></span>
+          </button>
+        </div>
       </div>
       <ul class="capitulos-barra" aria-label={`Nesta página: ${atual.nome}`}>
         {capitulos.map(({ id, titulo }) => <li><a href={'#' + id}>{titulo}</a></li>)}
@@ -99,10 +101,10 @@ const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({
   .camarim { padding-bottom: var(--e-5); }
   /* A barra comum. Com mouse fica presa por sticky; no toque, quem segura é a animação de
      Base.astro (pino-novo). Sem essa animação no toque, a barra rola com a página. */
-  .barra { position: sticky; top: 0; z-index: 5; display: grid; gap: 0.35rem; padding: 0.6rem var(--margem) 0; background: var(--fundo); border-bottom: 1.5px solid var(--texto); }
+  .barra { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; padding: 0.6rem var(--margem) 0; background: var(--fundo); border-bottom: 1.5px solid var(--texto); }
   :global(html.toque) .barra { position: relative; }
-  .barra-cima :global(.selo-camarim) { margin-left: auto; margin-right: 0.5rem; }
-  .barra-cima { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .barra-acoes { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; max-width: 100%; }
+  .barra-cima { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .lugares { display: flex; padding: 3px; border: 1.5px solid var(--texto); border-radius: 99rem; }
   .lugares a { display: grid; place-items: center; min-height: 2.75rem; padding: 0 clamp(0.85rem, 2.4vw, 1.5rem); border-radius: 99rem; font-size: clamp(0.875rem, 1.1vw, 1rem); font-weight: 800; letter-spacing: 0.04em; text-decoration: none; }
   .lugares a[aria-current] { background: var(--texto); color: var(--fundo); }
@@ -118,7 +120,7 @@ const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({
   .capitulos-barra a { display: flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-decoration: none; }
   .capitulos-barra a:focus-visible { outline-offset: -4px; }
   @media (hover: hover) { .capitulos-barra a:hover { color: var(--destaque-texto); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; } }
-  @media (max-width: 560px) { .tema-rotulo { display: none; } }
+  @media (max-width: 560px) { .tema-rotulo { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } }
 
   .abre { padding: var(--e-3) var(--margem) 0; }
   .titulo-camarim { margin-top: var(--e-1); font-size: clamp(2.75rem, 9vw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; }
@@ -152,6 +154,8 @@ const paraOScript = blocos.map(({ nome, temas }) => ({ nome, temas: temas.map(({
   .botao-p.cheio { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
   .botao-p.cheio:focus-visible { outline-color: var(--texto); }
   @media (hover: hover) { .botao-p:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+  .retorno-copia { grid-column: 1 / -1; font-size: 0.875rem; overflow-wrap: anywhere; }
+  .retorno-copia code { user-select: all; }
   html:not(.copia) [data-copiar].so-copia { display: none; }
 
   /* Rótulo de download: formato, tamanho e uso (da ABS-20). */
