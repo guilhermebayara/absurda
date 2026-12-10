@@ -146,7 +146,12 @@ const visita = async (contexto, tela, rota) => {
     await pagina.waitForTimeout(250);
     const altura = await pagina.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < altura; y += tela.altura * 0.85) {
-      await pagina.evaluate((yy) => scrollTo(0, yy), y);
+      await pagina.evaluate(async (yy) => {
+        scrollTo(0, yy);
+        // O WebKit pode entregar a rolagem depois de o timer vencer. Deixe o navegador
+        // pintar e os componentes responderem à rolagem antes de medir a página parada.
+        await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      }, y);
       await pagina.waitForTimeout(160);
       for (const a of await pagina.evaluate(olha, { deProposito: DE_PROPOSITO, ignoraMovimento: IGNORA_MOVIMENTO })) achados.add(a);
     }
